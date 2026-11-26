@@ -15,7 +15,7 @@ jobs:
         env:
           ARTIFACT_URLS: ${{ secrets.RELEASE_ARTIFACT_URLS }}
         run: |
-          mkdir -p archives
+          mkdir -p "$RUNNER_TEMP/archives"
           python3 - <<'PY'
           import concurrent.futures, hashlib, json, os, urllib.request
           from pathlib import Path
@@ -24,7 +24,7 @@ jobs:
               raise SystemExit('Unexpected platform set')
           def download(pair):
               key, entry = pair
-              out = Path('archives')/(key+'.zip')
+              out = (Path(os.environ['RUNNER_TEMP'])/'archives')/(key+'.zip')
               try:
                   with urllib.request.urlopen(entry['url'], timeout=120) as source, out.open('wb') as target:
                       import shutil
@@ -46,7 +46,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          import shutil
+          import os, shutil
           valid = {
               'windows': {'.exe'},
               'linux': {'.deb','.appimage'},
@@ -55,7 +55,7 @@ jobs:
           }
           expected = {'windows':1,'linux':2,'mac':2,'android':1}
           for key, extensions in valid.items():
-              with ZipFile('archives/'+key+'.zip') as archive:
+              with ZipFile(Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')) as archive:
                   files = [entry for entry in archive.infolist() if not entry.is_dir() and Path(entry.filename).suffix.lower() in extensions]
                   if len(files) != expected[key]:
                       raise SystemExit(f'Unexpected package count for {key}: {len(files)}')
