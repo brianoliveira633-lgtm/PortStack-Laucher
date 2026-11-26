@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentação · Git Laucher</title>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="assets/fox.png">
+</head>
+<body>
+<header class="bar"><div class="wrap top"><a class="brand" href="index.html"><img src="assets/fox.png" width="30" height="30" alt=""> Git Laucher</a><nav aria-label="Navegação"><a href="index.html#arquivos">Downloads</a><a href="#importar">ROMs</a><a href="#controle">Controles</a><a href="#integridade">Verificação</a></nav></div></header>
+<main class="wrap docs">
+<h1>Documentação</h1>
+<aside class="sheet docs-index" aria-label="Nesta página"><strong>Nesta página</strong><ul><li><a href="#importar">Importar outra ROM</a></li><li><a href="#formatos">Formatos aceitos</a></li><li><a href="#controle">Controle no Android</a></li><li><a href="#integridade">Verificar instaladores</a></li></ul></aside>
+<section class="section" id="importar">
+  <h2>Como posso usar outra ROM?</h2>
+  <p>Você pode usar um arquivo de jogo que tem autorização para usar. Antes de começar, confira a extensão na <a href="#formatos">lista de formatos</a>.</p>
+  <ol class="steps">
+    <li><strong>Abra o Git Laucher.</strong> Entre na conta local se quiser guardar o vínculo na biblioteca.</li>
+    <li><strong>Selecione seu arquivo.</strong> No PC, abra <strong>Biblioteca → Adicionar arquivo</strong>. Para vários jogos no PC, escolha <strong>Importar pasta de jogos</strong>. No celular, toque em <strong>Abrir ROM</strong> ou abra a ficha de um jogo e escolha o arquivo.</li>
+    <li><strong>Abra a partida.</strong> Use <strong>Jogar agora</strong> na ficha, ou <strong>Iniciar jogo</strong> no player Android. O núcleo pode precisar de internet na primeira abertura.</li>
+  </ol>
+  <figure class="guide-figure"><img src="assets/interface.webp" width="680" height="362" alt="Interface do Git Laucher com menu de navegação no topo."><figcaption>Use a aba Biblioteca no menu superior para acessar a coleção.</figcaption></figure>
+  <p>Leia também o <a href="Jogos/README.md">guia da pasta Jogos</a>.</p>
+</section>
+<section class="section" id="formatos">
+  <h2>Formatos aceitos</h2>
+  <ul><li>Nintendo 64 usa <code>.z64</code>, <code>.n64</code> e <code>.v64</code>.</li><li>Super Nintendo usa <code>.sfc</code>, <code>.smc</code>, <code>.fig</code> e <code>.swc</code>.</li><li>Mega Drive usa <code>.md</code>, <code>.gen</code> e <code>.smd</code>.</li><li>NES, Game Boy e Game Boy Advance usam <code>.nes</code>, <code>.gb</code>, <code>.gbc</code> ou <code>.gba</code>, conforme o sistema.</li><li>Jogos de Windows usam <code>.exe</code> na edição Windows.</li></ul>
+</section>
+<section class="section" id="controle">
+  <h2>Controle no Android</h2>
+  <p>Use o direcional ou o analógico para mover a seleção. Use o botão de ação para confirmar e o botão de voltar para fechar o painel aberto. Ao selecionar um campo de texto, o Android mostra o teclado do aparelho.</p>
+  <p>Durante uma partida, os botões assumem as funções do console emulado. O Guia permite voltar à biblioteca.</p>
+</section>
+<section class="section" id="integridade">
+  <h2>Verificar instaladores</h2>
+  <p>Encontre o arquivo de somas SHA-256 junto dos <a href="https://github.com/brianoliveira633-lgtm/git-laucher-downloads/releases">instaladores publicados</a> e compare o valor correspondente ao arquivo baixado.</p>
+  <p>No Windows, use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux, use <code>sha256sum arquivo</code>. No macOS, use <code>shasum -a 256 arquivo</code>.</p>
+  <p>O hash verifica se o download coincide com o publicado. Verifique também a origem e siga os alertas do sistema.</p>
+</section>
+</main>
+<footer class="wrap foot"><a href="index.html">Voltar ao site</a><a href="Termos.md">Termos de uso</a></footer>
+</body>
+</html>
