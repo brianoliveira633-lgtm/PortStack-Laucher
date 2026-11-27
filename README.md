@@ -2,11 +2,11 @@
 
 O Git Laucher organiza sua coleção local e permite jogar títulos de Nintendo 64, Super Nintendo e outros consoles compatíveis. A beta 1.4 está disponível para Windows x64, Android, Linux x64 e macOS.
 
-[Site oficial](https://brianoliveira633-lgtm.github.io/git-laucher-downloads/) · [Baixar a beta 1.4](https://github.com/brianoliveira633-lgtm/git-laucher-downloads/releases/tag/v1.4.0-beta.1) · [Guia ilustrado](https://brianoliveira633-lgtm.github.io/git-laucher-downloads/guia.html)
+[Site oficial](https://brianoliveira633-lgtm.github.io/git-laucher-downloads/) · [Android Beta 2](https://github.com/brianoliveira633-lgtm/git-laucher-downloads/releases/tag/v1.4.0-beta.2) · [Instaladores para desktop](https://github.com/brianoliveira633-lgtm/git-laucher-downloads/releases/tag/v1.4.0-beta.1) · [Guia ilustrado](https://brianoliveira633-lgtm.github.io/git-laucher-downloads/guia.html)
 
 ## O que mudou na 1.4
 
-- O Android ganhou interface em tela inteira, direcional, analógico e botões de toque desde o menu. A entrada de PIN por toque foi corrigida.
+- No Android Beta 2, o menu e o jogo ficam entre os controles na horizontal. Na vertical, os controles ficam abaixo da tela. Os botões ganharam acabamento verde e resposta visual ao toque.
 - O launcher ganhou pacotes para Linux x64 e macOS, incluindo versões para Intel e Apple Silicon.
 - O site ganhou um guia ilustrado para importar jogos e conferir a integridade dos instaladores.
 
