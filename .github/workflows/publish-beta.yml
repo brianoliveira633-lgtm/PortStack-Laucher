@@ -20,7 +20,8 @@ jobs:
           import concurrent.futures, hashlib, json, os, urllib.request
           from pathlib import Path
           data = json.loads(os.environ['ARTIFACT_URLS'])
-          if set(data) != {'windows','linux','mac','android'}:
+          required = {'windows','linux','android'}
+          if not required <= set(data) <= required | {'mac'}:
               raise SystemExit('Unexpected platform set')
           def download(pair):
               key, entry = pair
@@ -55,7 +56,10 @@ jobs:
           }
           expected = {'windows':2,'linux':2,'mac':2,'android':1}
           for key, extensions in valid.items():
-              with ZipFile(Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')) as archive:
+              artifact = Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')
+              if key == 'mac' and not artifact.exists():
+                  continue
+              with ZipFile(artifact) as archive:
                   files = [entry for entry in archive.infolist() if not entry.is_dir() and Path(entry.filename).suffix.lower() in extensions]
                   if len(files) != expected[key]:
                       raise SystemExit(f'Unexpected package count for {key}: {len(files)}')
@@ -89,7 +93,7 @@ jobs:
           (out/'update-channel.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PY
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack · Apollo Beta 1.1" --notes "Instalador e portátil para Windows x64, pacotes para Linux e macOS, e APK assinado para Android. O instalador inclui os novos termos, a pasta Jogos para importações e preserva dados locais. Os pacotes Windows ainda não têm assinatura de código e os DMGs não têm notarização. O canal automático a partir de 3 de dezembro depende do GitHub Pages."
+            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack · Apollo Beta 1.1" --notes "Instalador e portátil para Windows x64, pacotes para Linux e APK assinado para Android. O instalador inclui os novos termos, a pasta Jogos para importações e preserva dados locais. Os pacotes Windows ainda não têm assinatura de código. O canal automático a partir de 3 de dezembro depende do GitHub Pages."
           fi
           gh release upload "$RELEASE_TAG" out/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false --prerelease

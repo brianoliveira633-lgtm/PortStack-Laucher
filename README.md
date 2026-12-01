@@ -21,7 +21,7 @@ Os pacotes de teste para desktop e Android usam a marca **PortStack**.
 
 - **Windows x64** — instalador e versão portátil em `.exe`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
 - **Linux x64** — pacote `.deb` para distribuições compatíveis ou `.AppImage`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
-- **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os arquivos são prévias sem notarização. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
+- **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os arquivos são da prévia anterior e ainda não têm notarização. [Prévia para macOS](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-desktop-preview)
 - **Android** — APK para Android 8.0 ou posterior com WebView atualizado. Os controles podem ficar fora da imagem ou sobre o jogo. [Apollo Beta 1.1 para Android](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
 
 ## Biblioteca e conta
