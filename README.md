@@ -1,18 +1,20 @@
-# PortStack
+# PortStack 1.4 · Prévia desktop
+
+Launcher de jogos locais para Windows, Linux e macOS, com emulação integrada para Nintendo 64, Super Nintendo e outros consoles compatíveis.
+
+**[Site do PortStack](docs/index.html)** · [Baixar a prévia desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-desktop-preview) · [Documentação](docs/documentacao.html) · [Android Beta 2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.2)
+
+O link do site abre a página inicial em HTML no repositório enquanto o GitHub Pages estiver desativado.
 
 ![PortStack com seu símbolo branco sobre fundo preto e formas geométricas cinza](docs/assets/portstack-cover.png)
 
-PortStack é um launcher para organizar sua coleção local de jogos e jogar títulos de Nintendo 64, Super Nintendo e outros consoles compatíveis. Você pode importar um arquivo de jogo ou uma pasta, acessar a coleção pela biblioteca e navegar com teclado ou controle.
+## O que mudou na 1.4
 
-[Arquivos do site](docs/index.html) · [Documentação](docs/documentacao.html) · [Releases de teste](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases)
+- A nova identidade traz o nome **PortStack**, um novo símbolo e azul como cor de destaque.
+- Na **importação em lote**, selecione vários arquivos ou uma pasta com subpastas e revise a seleção antes de confirmar.
+- O **site** tem páginas para recursos, jogos, atualizações e downloads, com guias de instalação, contas e importação.
 
-## Atualização PortStack
-
-- O launcher passa a usar o nome **PortStack**, um novo símbolo e uma paleta de preto, branco e azul.
-- A biblioteca desktop permite selecionar vários arquivos ou revisar os jogos encontrados em uma pasta antes de importar.
-- O site tem páginas próprias para recursos, jogos, atualizações, downloads e documentação. A documentação explica a importação de jogos, o funcionamento das contas e a verificação dos instaladores.
-
-## Versões disponíveis para teste
+## Downloads para teste
 
 Os pacotes desktop abaixo já usam a marca **PortStack**. A edição Android ainda usa a marca **Git Laucher**.
 
