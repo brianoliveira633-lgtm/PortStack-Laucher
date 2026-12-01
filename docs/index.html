@@ -95,6 +95,7 @@
       <p>Acompanhe as mudanças do projeto e consulte os pacotes de teste disponíveis.</p>
     </header>
     <div class="timeline">
+      <article class="card"><p class="tag">Atualização Android</p><h2>Apollo Beta 1.2</h2><p>Selecione vários arquivos em uma única importação. O PortStack guarda os jogos no aparelho e disponibiliza o botão Jogar no cartão da biblioteca.</p><a href="#downloads">Baixar o APK</a></article>
       <article class="card"><p class="tag">3 de dezembro de 2026</p><h2>Apollo Beta 1.1</h2><p>O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.</p><a href="#downloads">Ver downloads</a></article>
       <article class="card"><p class="tag">Projeto atual</p><h2>PortStack</h2><p>O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.</p><a href="#documentacao">Consultar a documentação</a></article>
       <article class="card"><p class="tag">Atualização Android</p><h2>PortStack 1.4 Beta 5</h2><p>O menu abre na vertical e responde ao toque direto. Ao iniciar uma partida, o player vira para a horizontal e mostra o HUD ajustável.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-android-beta.5">Ver a versão Android</a></article>
@@ -132,6 +133,7 @@
         </section>
         <section class="section" id="importar">
           <h2>Importar seus jogos</h2>
+          <p>No Android, entre na sua conta, abra a <strong>Biblioteca</strong> e toque em <strong>Importar jogos</strong>. Selecione vários arquivos de uma vez. Depois, use <strong>Jogar</strong> no cartão para abrir a partida sem voltar ao seletor de arquivos.</p>
           <ol>
             <li>Confirme a extensão na lista de <a href="#formatos">formatos reconhecidos</a>. Use arquivos que você tem autorização para usar.</li>
             <li>No desktop, abra <strong>Biblioteca</strong>. Escolha <strong>Importar arquivos</strong> para selecionar um ou mais jogos, ou <strong>Importar pasta de jogos</strong> para procurar também nas subpastas. Em lote, revise os arquivos encontrados antes de confirmar.</li>
@@ -163,7 +165,7 @@
         </section>
         <section class="section" id="integridade">
           <h2>Verificar os pacotes</h2>
-          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/SHA256SUMS.txt">Somas oficiais da Apollo Beta 1.1</a></p>
+          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/SHA256SUMS.txt">Somas da edição desktop</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-android/SHA256-Android.txt">Soma do APK</a></p>
           <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
         </section>
       </div>
@@ -179,7 +181,7 @@
       <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Setup-Apollo-Beta-1.1-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Portable-Apollo-Beta-1.1-win-x64.exe">Baixar portátil</a></div></article>
       <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
       <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs da Apollo Beta 1.1 ainda não têm notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-x64.dmg">Intel</a></div></article>
-      <article class="card"><h2>Android</h2><p>Apollo Beta 1.1 com menu vertical e jogos em tela horizontal. Requer Android 8.0 ou mais recente e WebView atualizado.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-Android.apk">Baixar APK</a></article>
+      <article class="card"><h2>Android</h2><p>Apollo Beta 1.2 com importação em lote, botão Jogar na biblioteca e partidas na horizontal. Requer Android 8.0 ou mais recente e WebView atualizado.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-android/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a></article>
     </div>
     <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
 
