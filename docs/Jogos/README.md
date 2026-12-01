@@ -1,4 +1,4 @@
-# Seus jogos no Git Laucher
+# Seus jogos no PortStack
 
 Coloque aqui seus arquivos de jogos compatíveis, inclusive em subpastas. O launcher verifica esta pasta ao entrar. Você também pode usar **Adicionar arquivo** ou **Importar pasta de jogos** na Biblioteca.
 

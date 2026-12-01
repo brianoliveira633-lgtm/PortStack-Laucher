@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda a instalar o PortStack, organizar jogos, usar o PIN local e verificar os instaladores.">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="stylesheet" href="site.css">
+  <title>Documentação · PortStack</title>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap top">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>PortStack</a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="recursos.html">Recursos</a>
+        <a href="jogos.html">Jogos</a>
+        <a href="atualizacoes.html">Atualizações</a>
+        <a href="documentacao.html" aria-current="page">Documentação</a>
+        <a href="downloads.html">Downloads</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap">
+    <header class="page-heading">
+      <h1>Documentação</h1>
+      <p>Encontre o passo a passo para instalar, importar jogos e entender onde ficam sua conta, sua biblioteca e seus arquivos.</p>
+    </header>
+    <div class="docs-layout">
+      <aside aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <nav aria-label="Sumário">
+          <a href="#instalacao">Instalação</a>
+          <a href="#importar">Importar jogos</a>
+          <a href="#contas">Contas e biblioteca</a>
+          <a href="#controle">Controle no Android</a>
+          <a href="#integridade">Verificar os pacotes</a>
+        </nav>
+      </aside>
+      <div class="docs-content">
+        <section class="section" id="instalacao">
+          <h2>Instalação</h2>
+          <ol>
+            <li>Na página <a href="downloads.html">Downloads</a>, selecione o pacote da sua plataforma.</li>
+            <li>Windows usa o assistente do EXE. Linux pode instalar pelo DEB ou executar o AppImage após dar permissão de execução. No macOS, abra o DMG que corresponda ao processador e siga as instruções na janela. No Android, abra o APK no próprio aparelho.</li>
+            <li>Na primeira abertura, crie uma conta local ou escolha continuar como visitante. Prepare seus arquivos de jogos para a próxima etapa.</li>
+          </ol>
+        </section>
+        <section class="section" id="importar">
+          <h2>Importar seus jogos</h2>
+          <ol>
+            <li>Confirme a extensão na lista de <a href="jogos.html#formatos" id="formatos">formatos reconhecidos</a>. Use arquivos que você tem autorização para usar.</li>
+            <li>No desktop, abra <strong>Biblioteca</strong> e escolha <strong>Adicionar arquivo</strong> para um jogo ou <strong>Importar pasta de jogos</strong> para vincular vários. No Android, toque em <strong>Abrir ROM</strong> ou selecione o arquivo pela ficha do jogo.</li>
+            <li>Na ficha, escolha <strong>Jogar agora</strong>. Se aparecer o botão <strong>Iniciar jogo</strong>, toque nele. A primeira abertura de um núcleo pode precisar de internet.</li>
+          </ol>
+          <p>Mantenha os arquivos importados em uma pasta estável. Se você mover um jogo para outro local e o vínculo deixar de funcionar, importe o arquivo pelo novo caminho.</p>
+          <figure class="guide-figure"><img src="assets/interface.webp" width="680" height="362" loading="lazy" alt="Captura da edição anterior com a opção Biblioteca na barra superior."><figcaption>Na edição anterior, a biblioteca já ficava no menu superior.</figcaption></figure>
+          <p>Veja também as instruções da <a href="Jogos/README.md">pasta Jogos</a>.</p>
+        </section>
+        <section class="section" id="contas">
+          <h2>Contas e biblioteca</h2>
+          <p><strong>Conta local.</strong> O aplicativo guarda os dados da conta e o registro da biblioteca num banco SQLite no dispositivo. Para entrar, use o e-mail cadastrado e o PIN.</p>
+          <p><strong>Visitante.</strong> Você pode abrir jogos. Para guardar uma biblioteca, favoritos e avaliações, entre em uma conta.</p>
+          <p><strong>Em outro dispositivo.</strong> Nas betas disponíveis para download, a biblioteca da conta local permanece no dispositivo de origem. O login e a sincronização online dependem da ativação do serviço. Os arquivos dos jogos devem estar disponíveis no dispositivo onde você quer jogar.</p>
+          <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
+        </section>
+        <section class="section" id="controle">
+          <h2>Controle no Android</h2>
+          <p>Na Beta 2, o direcional e o analógico ficam à esquerda e os botões de ação à direita na horizontal. Na vertical, o controle fica abaixo da tela. Ao selecionar um campo de texto, aparece o teclado do aparelho.</p>
+          <p>Durante uma partida, os botões assumem as funções do console. Abra o Guia para voltar à biblioteca.</p>
+        </section>
+        <section class="section" id="integridade">
+          <h2>Verificar os pacotes</h2>
+          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/v1.4.0-beta.1/SHA256SUMS.txt">Somas do desktop</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/v1.4.0-beta.2/SHA256-Android.txt">Soma do Android</a></p>
+          <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    <span>PortStack · Projeto independente</span>
+    <nav aria-label="Sobre o projeto">
+      <a href="Termos.md">Termos das betas</a>
+      <a href="TERCEIROS.md">Créditos</a>
+      <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher">GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>
