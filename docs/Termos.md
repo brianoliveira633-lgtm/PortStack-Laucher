@@ -1,6 +1,6 @@
 # Termos de uso do PortStack
 
-**Versão 1.4.0 beta — 26 de novembro de 2026**
+**Versão 1.4.0 beta · 1 de dezembro de 2026**
 
 Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.
 
@@ -22,7 +22,7 @@ Alguns núcleos de emulação, componentes ou atualizações podem ser carregado
 
 ## 4. Conta e dados locais
 
-As preferências, a biblioteca e os salvamentos são armazenados no dispositivo. Quando o serviço de conta online estiver disponível, o aplicativo poderá usar seu e-mail para autenticação e enviar um código de acesso. O serviço guarda o e-mail e o nome de perfil da conta online. A coleção, os arquivos dos jogos e os salvamentos permanecem no dispositivo. Você é responsável por proteger o acesso ao seu computador e manter cópias de segurança dos dados importantes. Desinstalar o aplicativo não apaga necessariamente os dados locais da conta. As configurações de remoção de dados serão apresentadas quando disponíveis.
+As preferências, a biblioteca e os salvamentos ficam no dispositivo enquanto você usa a conta local. Se o serviço online estiver disponível e você entrar por e-mail, ele usa o endereço para enviar um código de acesso e guarda o e-mail e o nome do perfil, além dos títulos e favoritos do catálogo. O código expira em dez minutos e a sessão online em até doze horas. Se a sincronização de salvamentos estiver habilitada, o serviço guarda versões criptografadas dos até três estados recentes de jogos compatíveis. Os arquivos dos jogos e seus caminhos continuam no aparelho. O envio do código depende do serviço de e-mail, e os dados da conta online são guardados no MongoDB Atlas. Você pode entrar em contato para pedir acesso, correção ou exclusão dos dados da conta online. Mantenha uma cópia dos dados importantes.
 
 O aplicativo pode acessar os caminhos locais que você seleciona para biblioteca, capas, salvamentos e jogos. Não envie informações pessoais em campos públicos ou em arquivos que pretenda compartilhar.
 
@@ -46,6 +46,6 @@ Estes termos podem ser atualizados para acompanhar mudanças do produto ou da le
 
 ## 9. Contato e interpretação
 
-Os canais de contato e o repositório oficial devem ser indicados pelo publicador antes da distribuição pública. Estes termos devem ser interpretados conforme a legislação aplicável, preservando os direitos obrigatórios do usuário.
+O contato oficial do PortStack é portstack.official@gmail.com. Estes termos devem ser interpretados conforme a legislação aplicável, preservando os direitos obrigatórios do usuário.
 
 > Este texto é um modelo informativo e não substitui revisão jurídica. Antes de uma publicação comercial ou distribuição ampla, o responsável pelo projeto deve preencher os canais oficiais de contato e solicitar revisão profissional adequada à jurisdição em que distribuir o aplicativo.
