@@ -14,11 +14,11 @@ PortStack é um launcher para organizar sua coleção local de jogos e jogar tí
 
 ## Versões disponíveis para teste
 
-Os pacotes da beta 1.4 lançados antes da mudança de marca ainda aparecem como **Git Laucher**.
+Os pacotes desktop abaixo já usam a marca **PortStack**. A edição Android ainda usa a marca **Git Laucher**.
 
-- **Windows x64** — instalador `.exe`. [Beta desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.1)
-- **Linux x64** — pacote `.deb` para distribuições compatíveis ou `.AppImage`. [Beta desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.1)
-- **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os arquivos são prévias sem notarização. [Beta desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.1)
+- **Windows x64** — instalador e versão portátil em `.exe`. [Prévia desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-desktop-preview)
+- **Linux x64** — pacote `.deb` para distribuições compatíveis ou `.AppImage`. [Prévia desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-desktop-preview)
+- **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os arquivos são prévias sem notarização. [Prévia desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-desktop-preview)
 - **Android** — APK para Android 8.0 ou posterior com WebView atualizado. Na horizontal, o jogo fica entre os controles de toque. [Android Beta 2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.2)
 
 ## Biblioteca e conta
