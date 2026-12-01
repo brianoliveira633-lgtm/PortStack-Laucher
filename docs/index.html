@@ -14,29 +14,30 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <div id="terms-fallback" class="wrap terms-fallback"><h1>Termos de uso</h1><p><a href="termos.html">Leia os termos completos</a>. Ative o JavaScript para registrar o aceite e acessar o site.</p></div>
+  <div id="terms-fallback" class="wrap terms-fallback"><h1>Termos de uso</h1><p><a href="Termos.md">Leia os termos completos</a>. Ative o JavaScript para registrar o aceite e acessar o site.</p></div>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="wrap top">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>PortStack</a>
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>PortStack</a>
       <nav aria-label="Navegação principal">
-        <a href="index.html" aria-current="page">Início</a>
-        <a href="recursos.html">Recursos</a>
-        <a href="jogos.html">Jogos</a>
-        <a href="atualizacoes.html">Atualizações</a>
-        <a href="documentacao.html">Documentação</a>
-        <a href="downloads.html">Downloads</a>
+        <a href="#inicio">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#jogos">Jogos</a>
+        <a href="#atualizacoes">Atualizações</a>
+        <a href="#documentacao">Documentação</a>
+        <a href="#downloads">Downloads</a>
       </nav>
     </div>
   </header>
-  <main id="conteudo" class="wrap">
-    <section class="hero" aria-labelledby="home-title" id="inicio">
+    <main id="conteudo" class="wrap" tabindex="-1">
+    <section id="inicio" class="site-view" data-view>
+    <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">Seus jogos.<br><em>Um só lugar.</em></h1>
         <p>Reúna jogos de PC e de consoles em uma biblioteca, importe seus arquivos e encontre a próxima partida pela capa.</p>
         <div class="actions">
-          <a class="button primary" href="downloads.html">Ver downloads</a>
-          <a class="button" href="documentacao.html">Ler documentação</a>
+          <a class="button primary" href="#downloads">Ver downloads</a>
+          <a class="button" href="#documentacao">Ler documentação</a>
         </div>
       </div>
       <figure class="brand-cover"><img src="assets/portstack-cover.png" width="1920" height="1080" alt="Marca PortStack em branco sobre fundo preto com formas geométricas."></figure>
@@ -44,17 +45,180 @@
     <section class="section" aria-labelledby="explore">
       <h2 id="explore">Explore o PortStack</h2>
       <div class="grid three">
-        <a class="card link-card" href="recursos.html" id="recursos"><h3>Recursos</h3><p>Biblioteca local, emulação, controles e personalização.</p><span>Conhecer os recursos</span></a>
-        <a class="card link-card" href="jogos.html" id="jogos"><h3>Jogos</h3><p>Veja quais formatos pode importar da sua coleção.</p><span>Ver formatos</span></a>
-        <a class="card link-card" href="atualizacoes.html" id="versao"><h3>Atualizações</h3><p>Acompanhe o que mudou desde o Git Laucher.</p><span>Ver histórico</span></a>
+        <a class="card link-card" href="#recursos"><h3>Recursos</h3><p>Biblioteca local, emulação, controles e personalização.</p><span>Conhecer os recursos</span></a>
+        <a class="card link-card" href="#jogos"><h3>Jogos</h3><p>Veja quais formatos pode importar da sua coleção.</p><span>Ver formatos</span></a>
+        <a class="card link-card" href="#atualizacoes"><h3>Atualizações</h3><p>Acompanhe o que mudou desde o Git Laucher.</p><span>Ver histórico</span></a>
       </div>
-      <p class="section-link" id="arquivos"><a href="downloads.html">Ver instaladores por plataforma</a></p>
+      <p class="section-link"><a href="#downloads">Ver instaladores por plataforma</a></p>
+    </section>
+
+    </section>
+    <section id="recursos" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Recursos</h1>
+      <p>Organize seus arquivos, jogue com os controles de sua preferência e volte à biblioteca sem perder o fio da partida.</p>
+    </header>
+    <div class="grid two">
+      <article class="card"><h2>Biblioteca pessoal</h2><p>Adicione arquivos individuais ou importe uma pasta de jogos no desktop. O PortStack reúne a coleção e abre os arquivos a partir da localização vinculada.</p><a href="#importar">Como importar jogos</a></article>
+      <article class="card"><h2>Emulação integrada</h2><p>Abra jogos de sistemas compatíveis pelo launcher. O modo de execução varia conforme o console, o formato e a plataforma do aplicativo.</p><a href="#jogos">Ver sistemas e formatos</a></article>
+      <article class="card"><h2>Conta local</h2><p>Use um PIN para guardar o perfil e a biblioteca no dispositivo. O modo visitante serve para jogar sem salvar uma coleção na conta.</p><a href="#contas">Como funcionam as contas</a></article>
+      <article class="card"><h2>Controles e atalhos</h2><p>Navegue com teclado ou controle compatível. Durante a emulação, o Guia permite voltar aos menus, e Retomar reabre a sessão quando ela ainda está disponível.</p><a href="#controle">Consultar controles</a></article>
+      <article class="card"><h2>Interface personalizável</h2><p>Alterne entre temas, escolha a fonte e ajuste os efeitos sonoros e as animações nas configurações.</p></article>
+      <article class="card"><h2>Jogos de PC</h2><p>Na edição Windows, vincule executáveis de jogos instalados que você já usa no seu computador.</p><a href="#importar">Ver como adicionar um arquivo</a></article>
+    </div>
+
+    </section>
+    <section id="jogos" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Jogos</h1>
+      <p>Comece com arquivos da sua própria coleção. Alguns sistemas exigem BIOS ou emulador externo.</p>
+    </header>
+    <section class="card" id="formatos" aria-labelledby="formats">
+      <h2 id="formats">Formatos da biblioteca</h2>
+      <dl class="format-list">
+        <div><dt>Nintendo 64</dt><dd><code>.z64</code>, <code>.n64</code>, <code>.v64</code></dd></div>
+        <div><dt>Super Nintendo</dt><dd><code>.sfc</code>, <code>.smc</code>, <code>.fig</code>, <code>.swc</code></dd></div>
+        <div><dt>Mega Drive</dt><dd><code>.md</code>, <code>.gen</code>, <code>.smd</code></dd></div>
+        <div><dt>NES</dt><dd><code>.nes</code>, <code>.unf</code>, <code>.unif</code></dd></div>
+        <div><dt>Game Boy e Game Boy Color</dt><dd><code>.gb</code>, <code>.gbc</code></dd></div>
+        <div><dt>Game Boy Advance</dt><dd><code>.gba</code></dd></div>
+        <div><dt>PC Windows</dt><dd><code>.exe</code>, na edição Windows</dd></div>
+      </dl>
+      <p>Para títulos de PlayStation, confira a orientação na ficha do jogo. A compatibilidade depende do arquivo, do núcleo e do dispositivo.</p>
+      <a class="button primary" href="#importar">Aprender a importar</a>
+    </section>
+
+    </section>
+    <section id="atualizacoes" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Atualizações</h1>
+      <p>Acompanhe as mudanças do projeto e consulte os pacotes de teste disponíveis.</p>
+    </header>
+    <div class="timeline">
+      <article class="card"><p class="tag">3 de dezembro de 2026</p><h2>Apollo Beta 1.1</h2><p>O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.</p><a href="#downloads">Ver downloads</a></article>
+      <article class="card"><p class="tag">Projeto atual</p><h2>PortStack</h2><p>O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.</p><a href="#documentacao">Consultar a documentação</a></article>
+      <article class="card"><p class="tag">Atualização Android</p><h2>PortStack 1.4 Beta 5</h2><p>O menu abre na vertical e responde ao toque direto. Ao iniciar uma partida, o player vira para a horizontal e mostra o HUD ajustável.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-android-beta.5">Ver a versão Android</a></article>
+      <article class="card"><p class="tag">Compilação anterior</p><h2>Git Laucher 1.4 Beta 1 · Desktop</h2><p>Distribuições de teste para Windows x64, Linux x64 e macOS, com termos e pasta Jogos para importar a coleção.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.1">Ver a versão desktop</a></article>
+    </div>
+
+    </section>
+    <section id="documentacao" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Documentação</h1>
+      <p>Encontre o passo a passo para instalar, importar jogos e entender onde ficam sua conta, sua biblioteca e seus arquivos.</p>
+    </header>
+    <div class="docs-layout">
+      <aside aria-label="Nesta página">
+        <strong>Nesta página</strong>
+        <nav aria-label="Sumário">
+          <a href="#instalacao">Instalação</a>
+          <a href="#importar">Importar jogos</a>
+          <a href="#contas">Contas e biblioteca</a>
+          <a href="#controle">Controle no Android</a>
+          <a href="#salvamentos">Salvamentos</a>
+          <a href="#integridade">Verificar os pacotes</a>
+        </nav>
+      </aside>
+      <div class="docs-content">
+        <section class="section" id="instalacao">
+          <h2>Instalação</h2>
+          <ol>
+            <li>Na página <a href="#downloads">Downloads</a>, selecione o pacote da sua plataforma.</li>
+            <li>Windows usa o assistente do EXE. Linux pode instalar pelo DEB ou executar o AppImage após dar permissão de execução. No macOS, abra o DMG que corresponda ao processador e siga as instruções na janela. No Android, abra o APK no próprio aparelho.</li>
+            <li>Na primeira abertura, crie uma conta local ou escolha continuar como visitante. Prepare seus arquivos de jogos para a próxima etapa.</li>
+          </ol>
+          <figure class="guide-figure portrait"><img src="assets/android-entrada.webp" width="390" height="728" loading="lazy" alt="Seletor de conta e opção de entrar como visitante no Android."><figcaption>Tela de entrada do PortStack para Android.</figcaption></figure>
+          <p class="doc-note">No Android, mantenha o WebView atualizado. O APK assinado da mesma série pode ser instalado sobre a versão anterior.</p>
+        </section>
+        <section class="section" id="importar">
+          <h2>Importar seus jogos</h2>
+          <ol>
+            <li>Confirme a extensão na lista de <a href="#formatos">formatos reconhecidos</a>. Use arquivos que você tem autorização para usar.</li>
+            <li>No desktop, abra <strong>Biblioteca</strong>. Escolha <strong>Importar arquivos</strong> para selecionar um ou mais jogos, ou <strong>Importar pasta de jogos</strong> para procurar também nas subpastas. Em lote, revise os arquivos encontrados antes de confirmar.</li>
+            <li>Na ficha, escolha <strong>Jogar agora</strong>. Se aparecer o botão <strong>Iniciar jogo</strong>, toque nele. A primeira abertura de um núcleo pode precisar de internet. Na beta Android, use <strong>Abrir ROM</strong> ou a ficha de um jogo para selecionar o arquivo.</li>
+          </ol>
+          <p>Mantenha os arquivos importados em uma pasta estável. Se você mover um jogo para outro local e o vínculo deixar de funcionar, importe o arquivo pelo novo caminho.</p>
+          <figure class="guide-figure portrait"><img src="assets/android-catalogo.webp" width="390" height="728" loading="lazy" alt="Catálogo com capas, filtro de console e o botão Abrir ROM no canto inferior."><figcaption>Busque um título pela capa ou toque em Abrir ROM para selecionar um arquivo.</figcaption></figure>
+          <p>Veja também as instruções da <a href="Jogos/README.md">pasta Jogos</a>.</p>
+        </section>
+        <section class="section" id="contas">
+          <h2>Contas e biblioteca</h2>
+          <p><strong>Conta local.</strong> O aplicativo guarda os dados da conta e o registro da biblioteca num banco SQLite no dispositivo. Para entrar, use o e-mail cadastrado e o PIN.</p>
+          <p><strong>Visitante.</strong> Você pode abrir jogos. Para guardar uma biblioteca, favoritos e avaliações, entre em uma conta.</p>
+          <p><strong>Em outro dispositivo.</strong> A conta local permanece no aparelho de origem. Quando o serviço online for ativado, a entrada por código enviado por e-mail permitirá sincronizar títulos e favoritos do catálogo. ROMs, executáveis e entradas personalizadas continuam locais.</p>
+          <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
+        </section>
+        <section class="section" id="controle">
+          <h2>Controle no Android</h2>
+          <p>No Android, o menu abre na vertical e você toca diretamente nas opções. O jogo pede a orientação horizontal e ativa os botões de toque. Ao voltar pelo <strong>Guia</strong>, o aplicativo retorna à vertical.</p>
+          <figure class="guide-figure portrait"><img src="assets/android-menu.webp" width="390" height="728" loading="lazy" alt="Menu inicial na vertical com abas no topo e sem controles na tela."><figcaption>O menu vertical deixa espaço para a busca, as abas e os jogos.</figcaption></figure>
+          <p>Em <strong>Configurações → Controle → Mobile</strong>, ajuste posição, transparência, tamanho e lado do HUD. Durante a partida, <strong>Controles</strong> mostra ou oculta os botões.</p>
+          <figure class="guide-figure portrait"><img src="assets/android-hud.webp" width="390" height="728" loading="lazy" alt="Configuração do HUD com controles de posição, transparência, tamanho e inversão."><figcaption>Os ajustes do HUD ficam salvos no aparelho.</figcaption></figure>
+        </section>
+        <section class="section" id="salvamentos">
+          <h2>Salvamentos</h2>
+          <p>Jogue com o arquivo original. Quando o núcleo oferece salvamento rápido, o PortStack guarda o progresso no aparelho. O suporte varia por jogo e núcleo.</p>
+          <p>O serviço online ainda aguarda ativação. A primeira etapa de sincronização de saves é para Android, em partidas com a mesma ROM compatível. A beta guarda até três estados recentes por conta, com até 4 MiB por estado. Os arquivos dos jogos continuam no aparelho.</p>
+          <p class="doc-note">Se um jogo perder a ligação com o arquivo, selecione a mesma ROM antes de tentar retomar a partida.</p>
+        </section>
+        <section class="section" id="integridade">
+          <h2>Verificar os pacotes</h2>
+          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/SHA256SUMS.txt">Somas oficiais da Apollo Beta 1.1</a></p>
+          <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
+        </section>
+      </div>
+    </div>
+
+    </section>
+    <section id="downloads" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Downloads</h1>
+      <p>Escolha o pacote da sua plataforma. Enquanto o projeto estiver privado, entre no GitHub com uma conta autorizada para baixar.</p>
+    </header>
+    <div class="grid two">
+      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Setup-Apollo-Beta-1.1-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Portable-Apollo-Beta-1.1-win-x64.exe">Baixar portátil</a></div></article>
+      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
+      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os pacotes são prévias sem notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-x64.dmg">Intel</a></div></article>
+      <article class="card"><h2>Android</h2><p>Apollo Beta 1.1 com menu vertical e jogos em tela horizontal. Requer Android 8.0 ou mais recente e WebView atualizado.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-Android.apk">Baixar APK</a></article>
+    </div>
+    <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
+
+    </section>
+    <section id="termos" class="site-view terms-content" data-view hidden>
+    <h1>Termos de uso do PortStack</h1>
+    <p class="tag">Apollo Beta 1.1 · 3 de dezembro de 2026</p>
+    <p>Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.</p>
+    <p>O aceite do site fica registrado neste navegador. Este registro não cria conta nem contém seu e-mail.</p>
+    <h2>1. O aplicativo</h2>
+    <p>O PortStack é uma ferramenta para organizar uma biblioteca local, exibir informações de jogos e iniciar arquivos compatíveis por meio de emuladores integrados ou programas instalados pelo próprio usuário. Os recursos podem mudar entre versões. O aplicativo não é afiliado, patrocinado ou endossado por fabricantes de consoles ou publicadoras de jogos.</p>
+    <h2>2. Jogos, ROMs, BIOS e executáveis</h2>
+    <p>O PortStack não concede direitos sobre jogos, marcas, imagens, ROMs, BIOS, arquivos de disco ou executáveis de terceiros. O catálogo e os arquivos de imagem usados para identificar títulos não substituem uma licença de uso.</p>
+    <p>Você é responsável por selecionar, importar, manter e executar somente arquivos que tenha direito de usar, e por cumprir as leis aplicáveis e os termos dos respectivos titulares. Não use o aplicativo para obter, copiar, distribuir ou compartilhar conteúdo sem autorização. O pacote de distribuição não inclui ROMs comerciais nem BIOS. Uma cópia pessoal pode continuar sujeita a regras locais e aos termos do titular; possuir uma mídia não garante, por si só, autorização para criar ou usar qualquer cópia digital.</p>
+    <p>Executáveis de PC são iniciados a seu pedido e podem acessar arquivos, dispositivos e rede com os privilégios da sua conta do Windows. Instale e execute somente programas em que confie. O PortStack não analisa nem certifica a segurança de cada executável.</p>
+    <h2>3. Emuladores e serviços de terceiros</h2>
+    <p>Alguns núcleos de emulação, componentes ou atualizações podem ser carregados de serviços externos. Eles podem ter licenças, políticas, requisitos de rede e termos próprios. O uso desses componentes continua sujeito às respectivas licenças. O usuário deve obter por meios próprios qualquer BIOS ou arquivo que um sistema exija.</p>
+    <p>Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.</p>
+    <h2>4. Conta e dados locais</h2>
+    <p>As preferências, a biblioteca e os salvamentos ficam no dispositivo enquanto você usa a conta local. Se o serviço online estiver disponível e você entrar por e-mail, ele usa o endereço para enviar um código de acesso e guarda o e-mail e o nome do perfil, além dos títulos e favoritos do catálogo. O código expira em dez minutos e a sessão online em até doze horas. Se a sincronização de salvamentos estiver habilitada, o serviço guarda versões criptografadas dos até três estados recentes de jogos compatíveis. Os arquivos dos jogos e seus caminhos continuam no aparelho. O envio do código depende do serviço de e-mail, e os dados da conta online são guardados no MongoDB Atlas. Você pode entrar em contato para pedir acesso, correção ou exclusão dos dados da conta online. Mantenha uma cópia dos dados importantes.</p>
+    <p>O aplicativo pode acessar os caminhos locais que você seleciona para biblioteca, capas, salvamentos e jogos. Não envie informações pessoais em campos públicos ou em arquivos que pretenda compartilhar.</p>
+    <h2>5. Uso permitido e segurança</h2>
+    <p>Use o aplicativo de forma lícita e não tente contornar controles de acesso, danificar sistemas, distribuir malware, violar direitos de terceiros ou interferir no funcionamento de serviços. Mantenha o Windows, drivers e componentes externos atualizados e use uma proteção de segurança apropriada.</p>
+    <h2>6. Disponibilidade e responsabilidade</h2>
+    <p>O PortStack é fornecido no estado em que se encontra. O projeto não promete que todos os jogos, formatos, núcleos ou computadores funcionarão sem falhas. Faça cópias de segurança antes de alterar arquivos de jogos ou configurações.</p>
+    <p>Na máxima extensão permitida pela legislação aplicável, os responsáveis pelo PortStack não respondem por perdas indiretas, indisponibilidade de serviços externos, incompatibilidade, arquivos selecionados pelo usuário ou danos causados por programas de terceiros. Nada nestes termos exclui direitos ou responsabilidades que a lei não permita excluir, nem limita direitos obrigatórios do consumidor.</p>
+    <h2>7. Marcas, imagens e créditos</h2>
+    <p>Marcas, nomes, capas e capturas de jogos pertencem aos seus titulares. Quando incluídos, os créditos e fontes são apresentados na documentação do projeto ou nas informações do aplicativo. A inclusão de uma imagem não significa endosso nem transferência de direitos.</p>
+    <h2>8. Alterações e encerramento</h2>
+    <p>Estes termos podem ser atualizados para acompanhar mudanças do produto ou da legislação. A versão válida será identificada pela data e versão no início do documento. Você pode interromper o uso e desinstalar o aplicativo a qualquer momento.</p>
+    <h2>9. Contato e interpretação</h2>
+    <p>O contato oficial do PortStack é <a href="mailto:portstack.official@gmail.com">portstack.official@gmail.com</a>. Estes termos devem ser interpretados conforme a legislação aplicável, preservando os direitos obrigatórios do usuário.</p>
+
     </section>
   </main>
   <footer class="wrap site-footer">
-    <span>PortStack · Projeto independente</span>
+    <span>PortStack · Apollo Beta 1.1</span>
     <nav aria-label="Sobre o projeto">
-      <a href="termos.html">Termos de uso</a>
+      <a href="#termos">Termos de uso</a>
       <a href="mailto:portstack.official@gmail.com">Contato</a>
       <a href="TERCEIROS.md">Créditos</a>
       <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher">GitHub</a>

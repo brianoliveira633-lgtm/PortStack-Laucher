@@ -1,4 +1,4 @@
-name: Prepare PortStack desktop preview
+name: Prepare PortStack Apollo beta
 on:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RELEASE_TAG: portstack-1.4.0-desktop-preview
+      RELEASE_TAG: portstack-apollo-beta-1.1
     steps:
       - name: Download signed build artifacts
         env:
@@ -20,7 +20,7 @@ jobs:
           import concurrent.futures, hashlib, json, os, urllib.request
           from pathlib import Path
           data = json.loads(os.environ['ARTIFACT_URLS'])
-          if set(data) != {'windows','linux','mac'}:
+          if set(data) != {'windows','linux','mac','android'}:
               raise SystemExit('Unexpected platform set')
           def download(pair):
               key, entry = pair
@@ -36,7 +36,7 @@ jobs:
               if entry['digest'] and entry['digest'] != 'sha256:'+value:
                   raise RuntimeError('Artifact digest mismatch: '+key)
               print(key,out.stat().st_size)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               list(pool.map(download,data.items()))
           PY
       - uses: actions/checkout@v4
@@ -50,9 +50,10 @@ jobs:
           valid = {
               'windows': {'.exe'},
               'linux': {'.deb','.appimage'},
-              'mac': {'.dmg'}
+              'mac': {'.dmg'},
+              'android': {'.apk'}
           }
-          expected = {'windows':2,'linux':2,'mac':2}
+          expected = {'windows':2,'linux':2,'mac':2,'android':1}
           for key, extensions in valid.items():
               with ZipFile(Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')) as archive:
                   files = [entry for entry in archive.infolist() if not entry.is_dir() and Path(entry.filename).suffix.lower() in extensions]
@@ -60,14 +61,45 @@ jobs:
                       raise SystemExit(f'Unexpected package count for {key}: {len(files)}')
                   for entry in files:
                       name = Path(entry.filename).name
-                      if not name.startswith('PortStack-') or '1.4.0' not in name or entry.file_size < 1_000_000:
+                      if not name.startswith('PortStack-') or 'Apollo-Beta-1.1' not in name or entry.file_size < 1_000_000:
                           raise SystemExit('Unexpected asset name or size')
                       with archive.open(entry) as source, (Path('out')/name).open('xb') as target:
                           shutil.copyfileobj(source,target)
           PY
           (cd out; sha256sum PortStack-* > SHA256SUMS.txt)
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path('out')
+          installer, = out.glob('PortStack-Setup-*.exe')
+          apk, = out.glob('PortStack-*-Android.apk')
+          hashes = {name: value for value, name in (line.split() for line in (out/'SHA256SUMS.txt').read_text().splitlines())}
+          url = f"https://github.com/{os.environ['GH_REPO']}/releases/download/{os.environ['RELEASE_TAG']}"
+          manifest = {
+              'releaseName': 'Apollo Beta 1.1',
+              'availableFrom': '2026-12-03T00:00:00-03:00',
+              'version': '1.4.1',
+              'downloadUrl': f'{url}/{installer.name}',
+              'sha256': hashes[installer.name],
+              'mandatory': False,
+              'description': 'O PortStack Apollo Beta 1.1 está disponível.',
+              'releaseNotes': 'Assistente de instalação com a marca PortStack, termos revisados e suporte a verificação de atualizações.',
+              'android': {'versionCode': 1040101, 'downloadUrl': f'{url}/{apk.name}', 'sha256': hashes[apk.name]}
+          }
+          (out/'update-channel.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack 1.4 · Prévia desktop" --notes "Nova marca PortStack. Importe vários arquivos ou revise os jogos encontrados em uma pasta antes de adicioná-los. Versão de teste para Windows x64, Linux x64 e macOS Intel e Apple Silicon. Os DMGs não têm notarização. Contas online aguardam ativação. A edição Android anterior continua disponível na Beta 2."
+            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack · Apollo Beta 1.1" --notes "Instalador e portátil para Windows x64, pacotes para Linux e macOS, e APK assinado para Android. O instalador inclui os novos termos, a pasta Jogos para importações e preserva dados locais. Os pacotes Windows ainda não têm assinatura de código e os DMGs não têm notarização. O canal automático a partir de 3 de dezembro depende do GitHub Pages."
           fi
           gh release upload "$RELEASE_TAG" out/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false --prerelease
+      - name: Set the update channel from verified packages
+        run: |
+          cp out/update-channel.json docs/update-channel.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/update-channel.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Set the Apollo Beta 1.1 update manifest"
+            git push
+          fi

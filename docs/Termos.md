@@ -1,6 +1,6 @@
 # Termos de uso do PortStack
 
-**Versão 1.4.0 beta · 1 de dezembro de 2026**
+**Apollo Beta 1.1 · 3 de dezembro de 2026**
 
 Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.
 
@@ -19,6 +19,8 @@ Executáveis de PC são iniciados a seu pedido e podem acessar arquivos, disposi
 ## 3. Emuladores e serviços de terceiros
 
 Alguns núcleos de emulação, componentes ou atualizações podem ser carregados de serviços externos. Eles podem ter licenças, políticas, requisitos de rede e termos próprios. O uso desses componentes continua sujeito às respectivas licenças. O usuário deve obter por meios próprios qualquer BIOS ou arquivo que um sistema exija.
+
+Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.
 
 ## 4. Conta e dados locais
 

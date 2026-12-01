@@ -259,3 +259,12 @@ html[data-terms-gate] { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .button, .link-card { transition: none; }
 }
+.site-view.terms-content { margin-inline: auto; }
+.terms-dialog details { width: 100%; }
+.terms-dialog summary { cursor: pointer; color: var(--accent); }
+.terms-full { max-block-size: min(42vh, 26rem); overflow: auto; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.terms-full h2 { font-size: 1.1rem; margin-top: 1rem; }
+.terms-full p { margin-top: .55rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-view:not([hidden]) { animation: rise .24s ease-out both; }
+}
