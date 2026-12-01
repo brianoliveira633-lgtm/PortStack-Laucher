@@ -71,9 +71,7 @@ p, ol { color: var(--muted); }
   flex: 0 0 32px;
   width: 32px;
   height: 32px;
-  background: #000 url("assets/portstack-cover.png") 21% 50% / 592% auto no-repeat;
-  filter: contrast(3);
-  mix-blend-mode: screen;
+  background: url("assets/portstack-mark.png") center / contain no-repeat;
 }
 .top nav { flex-wrap: wrap; gap: .4rem clamp(.6rem, 2vw, 1.5rem); }
 .top nav a {

@@ -9,6 +9,7 @@ PortStack é um launcher para organizar sua coleção local de jogos e jogar tí
 ## Atualização PortStack
 
 - O launcher passa a usar o nome **PortStack**, um novo símbolo e uma paleta de preto, branco e azul.
+- A biblioteca desktop permite selecionar vários arquivos ou revisar os jogos encontrados em uma pasta antes de importar.
 - O site tem páginas próprias para recursos, jogos, atualizações, downloads e documentação. A documentação explica a importação de jogos, o funcionamento das contas e a verificação dos instaladores.
 
 ## Versões disponíveis para teste

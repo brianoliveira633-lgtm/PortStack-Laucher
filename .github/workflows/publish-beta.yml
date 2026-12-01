@@ -1,4 +1,4 @@
-name: Publish 1.4 beta installers
+name: Prepare PortStack desktop preview
 on:
   workflow_dispatch:
 permissions:
@@ -9,7 +9,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RELEASE_TAG: v1.4.0-beta.1
+      RELEASE_TAG: portstack-1.4.0-desktop-preview
     steps:
       - name: Download signed build artifacts
         env:
@@ -20,7 +20,7 @@ jobs:
           import concurrent.futures, hashlib, json, os, urllib.request
           from pathlib import Path
           data = json.loads(os.environ['ARTIFACT_URLS'])
-          if set(data) != {'windows','linux','mac','android'}:
+          if set(data) != {'windows','linux','mac'}:
               raise SystemExit('Unexpected platform set')
           def download(pair):
               key, entry = pair
@@ -36,7 +36,7 @@ jobs:
               if entry['digest'] and entry['digest'] != 'sha256:'+value:
                   raise RuntimeError('Artifact digest mismatch: '+key)
               print(key,out.stat().st_size)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
               list(pool.map(download,data.items()))
           PY
       - uses: actions/checkout@v4
@@ -50,10 +50,9 @@ jobs:
           valid = {
               'windows': {'.exe'},
               'linux': {'.deb','.appimage'},
-              'mac': {'.dmg'},
-              'android': {'.apk'}
+              'mac': {'.dmg'}
           }
-          expected = {'windows':1,'linux':2,'mac':2,'android':1}
+          expected = {'windows':2,'linux':2,'mac':2}
           for key, extensions in valid.items():
               with ZipFile(Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')) as archive:
                   files = [entry for entry in archive.infolist() if not entry.is_dir() and Path(entry.filename).suffix.lower() in extensions]
@@ -61,15 +60,14 @@ jobs:
                       raise SystemExit(f'Unexpected package count for {key}: {len(files)}')
                   for entry in files:
                       name = Path(entry.filename).name
-                      if not name.startswith('Git-Laucher-') or '1.4.0' not in name or entry.file_size < 1_000_000:
+                      if not name.startswith('PortStack-') or '1.4.0' not in name or entry.file_size < 1_000_000:
                           raise SystemExit('Unexpected asset name or size')
                       with archive.open(entry) as source, (Path('out')/name).open('xb') as target:
                           shutil.copyfileobj(source,target)
           PY
-          cp Termos.md TERCEIROS.md out/
-          (cd out; sha256sum Git-Laucher-* > SHA256SUMS.txt)
+          (cd out; sha256sum PortStack-* > SHA256SUMS.txt)
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --draft --prerelease --title "Git Laucher 1.4 Beta" --notes "Versão de teste para Windows x64, Linux x64, macOS Intel e Apple Silicon e Android. Os DMGs são prévias sem notarização. Traga seus próprios arquivos de jogos. Contas online aguardam ativação."
+            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack 1.4 · Prévia desktop" --notes "Nova marca PortStack. Importe vários arquivos ou revise os jogos encontrados em uma pasta antes de adicioná-los. Versão de teste para Windows x64, Linux x64 e macOS Intel e Apple Silicon. Os DMGs não têm notarização. Contas online aguardam ativação. A edição Android anterior continua disponível na Beta 2."
           fi
           gh release upload "$RELEASE_TAG" out/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false --prerelease
