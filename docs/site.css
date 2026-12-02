@@ -268,3 +268,4 @@ html[data-terms-gate] { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .site-view:not([hidden]) { animation: rise .24s ease-out both; }
 }
+.account-card { max-width: 42rem; }

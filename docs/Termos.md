@@ -22,11 +22,13 @@ Alguns núcleos de emulação, componentes ou atualizações podem ser carregado
 
 Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.
 
-## 4. Conta e dados locais
+## 4. Contas e dados
 
-As preferências, a biblioteca e os salvamentos ficam no dispositivo enquanto você usa a conta local. Se o serviço online estiver disponível e você entrar por e-mail, ele usa o endereço para enviar um código de acesso e guarda o e-mail e o nome do perfil, além dos títulos e favoritos do catálogo. O código expira em dez minutos e a sessão online em até doze horas. Se a sincronização de salvamentos estiver habilitada, o serviço guarda versões criptografadas dos até três estados recentes de jogos compatíveis. Os arquivos dos jogos e seus caminhos continuam no aparelho. O envio do código depende do serviço de e-mail, e os dados da conta online são guardados no MongoDB Atlas. Você pode entrar em contato para pedir acesso, correção ou exclusão dos dados da conta online. Mantenha uma cópia dos dados importantes.
+O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o resumo criptográfico da senha, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.
 
-O aplicativo pode acessar os caminhos locais que você seleciona para biblioteca, capas, salvamentos e jogos. Não envie informações pessoais em campos públicos ou em arquivos que pretenda compartilhar.
+O serviço guarda o nome, a plataforma, a data do primeiro e do último acesso e a identificação criptográfica dos dispositivos autorizados. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.
+
+Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.
 
 ## 5. Uso permitido e segurança
 

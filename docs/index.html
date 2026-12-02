@@ -10,8 +10,11 @@
   <meta property="og:image" content="https://brianoliveira633-lgtm.github.io/PortStack-Laucher/assets/portstack-cover.png">
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="device-account.css">
   <title>Sua biblioteca de jogos · PortStack</title>
   <script src="site.js" defer></script>
+  <script src="device-account.js" defer></script>
+  <script src="account.js" defer></script>
 </head>
 <body>
   <div id="terms-fallback" class="wrap terms-fallback"><h1>Termos de uso</h1><p><a href="Termos.md">Leia os termos completos</a>. Ative o JavaScript para registrar o aceite e acessar o site.</p></div>
@@ -25,6 +28,7 @@
         <a href="#jogos">Jogos</a>
         <a href="#atualizacoes">Atualizações</a>
         <a href="#documentacao">Documentação</a>
+        <a href="#dispositivos">Meus dispositivos</a>
         <a href="#downloads">Downloads</a>
       </nav>
     </div>
@@ -150,7 +154,10 @@
           <h2>Contas e biblioteca</h2>
           <p><strong>Conta local.</strong> O aplicativo guarda os dados da conta e o registro da biblioteca num banco SQLite no dispositivo. Para entrar, use o e-mail cadastrado e o PIN.</p>
           <p><strong>Visitante.</strong> Você pode abrir jogos. Para guardar uma biblioteca, favoritos e avaliações, entre em uma conta.</p>
-          <p><strong>Em outro dispositivo.</strong> A conta local permanece no aparelho de origem. Quando o serviço online for ativado, a entrada por código enviado por e-mail permitirá sincronizar títulos e favoritos do catálogo. ROMs, executáveis e entradas personalizadas continuam locais.</p>
+          <p><strong>Conta online.</strong> Crie um nome de usuário e uma senha. O primeiro dispositivo torna-se o principal. Use a mesma conta no Windows e no Android para sincronizar a biblioteca e os favoritos do catálogo. ROMs, executáveis e entradas personalizadas continuam locais.</p>
+          <p><strong>Primeiro acesso no site.</strong> Entre em Meus dispositivos com a mesma conta e confira a chave no perfil do dispositivo principal. Para aprovar outro aparelho, confira o nome e o horário no site ou no aparelho principal e digite nele a chave de seis caracteres exibida. A chave dura cinco minutos e vale para uma entrada.</p>
+          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Remover acesso também encerra as sessões dele. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. Guarde o novo código mostrado após a troca.</p>
+          <p><a href="#dispositivos">Abrir Meus dispositivos</a></p>
           <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
         </section>
         <section class="section" id="controle">
@@ -189,6 +196,13 @@
     <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
 
     </section>
+    <section id="dispositivos" class="site-view" data-view hidden>
+      <header class="page-heading"><h1>Meus dispositivos</h1>
+        <p>Autorize um novo aparelho ou remova o acesso de um dispositivo que você parou de usar.</p>
+      </header>
+      <div id="site-devices" class="card account-card"></div>
+      <p class="section-link"><a href="#contas">Como funciona o acesso em outro aparelho</a></p>
+    </section>
     <section id="termos" class="site-view terms-content" data-view hidden>
     <h1>Termos de uso do PortStack</h1>
     <p class="tag">Apollo · Termos atualizados em 2 de dezembro de 2026</p>
@@ -203,9 +217,10 @@
     <h2>3. Emuladores e serviços de terceiros</h2>
     <p>Alguns núcleos de emulação, componentes ou atualizações podem ser carregados de serviços externos. Eles podem ter licenças, políticas, requisitos de rede e termos próprios. O uso desses componentes continua sujeito às respectivas licenças. O usuário deve obter por meios próprios qualquer BIOS ou arquivo que um sistema exija.</p>
     <p>Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.</p>
-    <h2>4. Conta e dados locais</h2>
-    <p>As preferências, a biblioteca e os salvamentos ficam no dispositivo enquanto você usa a conta local. Se o serviço online estiver disponível e você entrar por e-mail, ele usa o endereço para enviar um código de acesso e guarda o e-mail e o nome do perfil, além dos títulos e favoritos do catálogo. O código expira em dez minutos e a sessão online em até doze horas. Se a sincronização de salvamentos estiver habilitada, o serviço guarda versões criptografadas dos até três estados recentes de jogos compatíveis. Os arquivos dos jogos e seus caminhos continuam no aparelho. O envio do código depende do serviço de e-mail, e os dados da conta online são guardados no MongoDB Atlas. Você pode entrar em contato para pedir acesso, correção ou exclusão dos dados da conta online. Mantenha uma cópia dos dados importantes.</p>
-    <p>O aplicativo pode acessar os caminhos locais que você seleciona para biblioteca, capas, salvamentos e jogos. Não envie informações pessoais em campos públicos ou em arquivos que pretenda compartilhar.</p>
+    <h2>4. Contas e dados</h2>
+    <p>O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o resumo criptográfico da senha, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.</p>
+    <p>O serviço guarda o nome, a plataforma, a data do primeiro e do último acesso e a identificação criptográfica dos dispositivos autorizados. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.</p>
+    <p>Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.</p>
     <h2>5. Uso permitido e segurança</h2>
     <p>Use o aplicativo de forma lícita e não tente contornar controles de acesso, danificar sistemas, distribuir malware, violar direitos de terceiros ou interferir no funcionamento de serviços. Mantenha o Windows, drivers e componentes externos atualizados e use uma proteção de segurança apropriada.</p>
     <h2>6. Disponibilidade e responsabilidade</h2>

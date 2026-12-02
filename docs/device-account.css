@@ -1,0 +1,36 @@
+.device-account {
+  --device-border: var(--line, #475467);
+  --device-muted: var(--muted, #a8b6c4);
+  --device-accent: var(--accent, #7bbde8);
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.device-account [hidden] { display: none !important; }
+.device-account form, .device-account label, .device-account section { display: grid; gap: .65rem; }
+.device-account input, .device-account button {
+  border: 1px solid var(--device-border);
+  border-radius: .75rem;
+  padding: .65rem .85rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  min-height: 44px;
+}
+.device-account input { width: 100%; min-width: 0; box-sizing: border-box; }
+.device-account button { cursor: pointer; }
+.device-account button:hover { border-color: var(--device-accent); }
+.device-account :is(button,input,summary):focus-visible { outline: 2px solid var(--device-accent); outline-offset: 3px; }
+.device-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.device-account p { margin: 0; }
+.device-item { border-top: 1px solid var(--device-border); padding: .85rem 0; }
+.device-item p { color: var(--device-muted); margin: .3rem 0 .55rem; }
+.device-account output { font-family: monospace; font-size: 1.15em; user-select: all; }
+.device-status { min-height: 1.4em; }
+.cloud-account-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  box-sizing: border-box;
+}
