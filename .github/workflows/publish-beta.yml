@@ -1,109 +1,95 @@
-name: Prepare PortStack Apollo beta
+name: Assemble PortStack Android collection
 on:
   workflow_dispatch:
+    inputs:
+      sha256:
+        required: true
+        type: string
 permissions:
   contents: write
 jobs:
-  release:
+  assemble:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      RELEASE_TAG: portstack-apollo-beta-1.1
+      EXPECTED_SHA: ${{ inputs.sha256 }}
+      RELEASE_ID: '466707166'
+      RELEASE_TAG: portstack-apollo-colecao-android
     steps:
-      - name: Download signed build artifacts
-        env:
-          ARTIFACT_URLS: ${{ secrets.RELEASE_ARTIFACT_URLS }}
+      - name: Assemble and verify the uploaded APK
         run: |
-          mkdir -p "$RUNNER_TEMP/archives"
           python3 - <<'PY'
-          import concurrent.futures, hashlib, json, os, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          import hashlib, json, os, re, shutil, urllib.request
           from pathlib import Path
-          data = json.loads(os.environ['ARTIFACT_URLS'])
-          required = {'windows','linux','android'}
-          if not required <= set(data) <= required | {'mac'}:
-              raise SystemExit('Unexpected platform set')
-          def download(pair):
-              key, entry = pair
-              out = (Path(os.environ['RUNNER_TEMP'])/'archives')/(key+'.zip')
+
+          env=os.environ
+          root=Path(env['RUNNER_TEMP'])/'portstack-collection'
+          root.mkdir()
+          token=env['GH_TOKEN']
+          expected=env['EXPECTED_SHA']
+          if not re.fullmatch(r'[0-9a-f]{64}',expected):
+              raise SystemExit('Invalid expected APK digest')
+          prefix=f"https://api.github.com/repos/{env['GH_REPO']}/releases"
+          headers={'Authorization':f'Bearer {token}', 'User-Agent':'PortStack-Release'}
+          def api(url):
+              request=urllib.request.Request(url,headers={**headers,'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(request,timeout=45) as response:
+                  return json.load(response)
+
+          release=api(f"{prefix}/{env['RELEASE_ID']}")
+          if release['tag_name'] != env['RELEASE_TAG'] or not release['draft']:
+              raise SystemExit('Unexpected destination release')
+          page=1
+          assets={}
+          while True:
+              batch=api(f"{prefix}/{env['RELEASE_ID']}/assets?per_page=100&page={page}")
+              assets.update((item['name'],item) for item in batch)
+              if len(batch)<100:
+                  break
+              page+=1
+
+          size=1884327688
+          piece=16*1024**2
+          count=(size+piece-1)//piece
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def download(index):
+              name=f'collection-transfer-{index:03d}.part'
+              entry=assets[name]
+              length=min(size-index*piece,piece)
+              if entry['size']!=length or entry['state']!='uploaded':
+                  raise ValueError(f'Invalid size for {name}')
+              request=urllib.request.Request(entry['url'],headers={**headers,'Accept':'application/octet-stream'})
               try:
-                  with urllib.request.urlopen(entry['url'], timeout=120) as source, out.open('wb') as target:
-                      import shutil
-                      shutil.copyfileobj(source,target)
-              except Exception as error:
-                  raise RuntimeError(f'Failed to download {key} ({type(error).__name__})') from None
-              with out.open('rb') as file:
-                  value = hashlib.file_digest(file,'sha256').hexdigest()
-              if entry['digest'] and entry['digest'] != 'sha256:'+value:
-                  raise RuntimeError('Artifact digest mismatch: '+key)
-              print(key,out.stat().st_size)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-              list(pool.map(download,data.items()))
+                  response=opener.open(request,timeout=90)
+              except urllib.error.HTTPError as error:
+                  location=error.headers.get('Location','')
+                  if error.code not in (301,302,303,307,308) or not location.startswith('https://'):
+                      raise ValueError(f'Invalid transfer response for {name}') from None
+                  response=urllib.request.urlopen(location,timeout=90)
+              file=root/name
+              with response, file.open('wb') as out:
+                  shutil.copyfileobj(response,out,length=1024**2)
+              with file.open('rb') as stream:
+                  digest=hashlib.file_digest(stream,'sha256').hexdigest()
+              if file.stat().st_size!=length or entry['digest']!='sha256:'+digest:
+                  raise ValueError(f'Hash mismatch for {name}')
+              return file
+
+          with ThreadPoolExecutor(max_workers=12) as pool:
+              with (root/'PortStack-Android.apk').open('wb') as combined:
+                  for part in pool.map(download,range(count)):
+                      with part.open('rb') as stream:
+                          shutil.copyfileobj(stream,combined,length=1024**2)
+          with (root/'PortStack-Android.apk').open('rb') as apk:
+              actual=hashlib.file_digest(apk,'sha256').hexdigest()
+          if (root/'PortStack-Android.apk').stat().st_size!=size or actual!=expected:
+              raise SystemExit('Reassembled APK differs from local signed file')
+          (root/'SHA256-Android.txt').write_bytes(f'{actual}  PortStack-Android.apk\r\n'.encode('ascii'))
+          print(f'APK verificado, {size} bytes.')
           PY
-      - uses: actions/checkout@v4
-      - name: Inspect and upload packages
-        run: |
-          mkdir -p out
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-          import os, shutil
-          valid = {
-              'windows': {'.exe'},
-              'linux': {'.deb','.appimage'},
-              'mac': {'.dmg'},
-              'android': {'.apk'}
-          }
-          expected = {'windows':2,'linux':2,'mac':2,'android':1}
-          for key, extensions in valid.items():
-              artifact = Path(os.environ['RUNNER_TEMP'])/'archives'/(key+'.zip')
-              if key == 'mac' and not artifact.exists():
-                  continue
-              with ZipFile(artifact) as archive:
-                  files = [entry for entry in archive.infolist() if not entry.is_dir() and Path(entry.filename).suffix.lower() in extensions]
-                  if len(files) != expected[key]:
-                      raise SystemExit(f'Unexpected package count for {key}: {len(files)}')
-                  for entry in files:
-                      name = Path(entry.filename).name
-                      if not name.startswith('PortStack-') or 'Apollo-Beta-1.1' not in name or entry.file_size < 1_000_000:
-                          raise SystemExit('Unexpected asset name or size')
-                      with archive.open(entry) as source, (Path('out')/name).open('xb') as target:
-                          shutil.copyfileobj(source,target)
-          PY
-          (cd out; sha256sum PortStack-* > SHA256SUMS.txt)
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          out = Path('out')
-          installer, = out.glob('PortStack-Setup-*.exe')
-          apk, = out.glob('PortStack-*-Android.apk')
-          hashes = {name: value for value, name in (line.split() for line in (out/'SHA256SUMS.txt').read_text().splitlines())}
-          url = f"https://github.com/{os.environ['GH_REPO']}/releases/download/{os.environ['RELEASE_TAG']}"
-          manifest = {
-              'releaseName': 'Apollo Beta 1.1',
-              'availableFrom': '2026-12-03T00:00:00-03:00',
-              'version': '1.4.1',
-              'downloadUrl': f'{url}/{installer.name}',
-              'sha256': hashes[installer.name],
-              'mandatory': False,
-              'description': 'O PortStack Apollo Beta 1.1 está disponível.',
-              'releaseNotes': 'Assistente de instalação com a marca PortStack, termos revisados e suporte a verificação de atualizações.',
-              'android': {'versionCode': 1040101, 'downloadUrl': f'{url}/{apk.name}', 'sha256': hashes[apk.name]}
-          }
-          (out/'update-channel.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          PY
-          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --draft --prerelease --title "PortStack · Apollo Beta 1.1" --notes "Instalador e portátil para Windows x64, pacotes para Linux e APK assinado para Android. O instalador inclui os novos termos, a pasta Jogos para importações e preserva dados locais. Os pacotes Windows ainda não têm assinatura de código. O canal automático a partir de 3 de dezembro depende do GitHub Pages."
-          fi
-          gh release upload "$RELEASE_TAG" out/* --clobber
-          gh release edit "$RELEASE_TAG" --draft=false --prerelease
-      - name: Set the update channel from verified packages
-        run: |
-          cp out/update-channel.json docs/update-channel.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/update-channel.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Set the Apollo Beta 1.1 update manifest"
-            git push
-          fi
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/portstack-collection/PortStack-Android.apk" "$RUNNER_TEMP/portstack-collection/SHA256-Android.txt"
