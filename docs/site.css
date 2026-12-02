@@ -269,3 +269,5 @@ html[data-terms-gate] { overflow: hidden; }
   .site-view:not([hidden]) { animation: rise .24s ease-out both; }
 }
 .account-card { max-width: 42rem; }
+.account-page .account-card { max-width: 28rem; margin-inline: auto; }
+.account-page .page-heading { text-align: center; }

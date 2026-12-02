@@ -1,7 +1,8 @@
 (() => {
   'use strict';
-  const root = document.getElementById('site-devices');
-  if (!root) return;
+  const root = document.getElementById('site-account');
+  const deviceView = document.getElementById('site-devices');
+  if (!root || !deviceView) return;
   let config;
 
   async function endpoint() {
@@ -34,5 +35,24 @@
     return result;
   }
 
-  window.PortStackDeviceAccount.mount(root, request);
+  const nav=document.querySelector('[data-account-link]');
+  const prompt=document.getElementById('devices-sign-in');
+  const signedIn=document.getElementById('account-signed-in');
+  deviceView.hidden=true;
+  window.PortStackDeviceAccount.mount(root, request, {
+    deviceView,
+    onLogin() {
+      deviceView.hidden=false;
+      prompt.hidden=root.hidden=true;
+      signedIn.hidden=false;
+      nav.textContent='Minha conta';
+      location.hash='dispositivos';
+    },
+    onLogout() {
+      deviceView.hidden=signedIn.hidden=true;
+      prompt.hidden=root.hidden=false;
+      nav.textContent='Entrar';
+      location.hash='conta';
+    }
+  });
 })();

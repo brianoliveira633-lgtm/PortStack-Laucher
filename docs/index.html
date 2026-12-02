@@ -29,6 +29,7 @@
         <a href="#atualizacoes">Atualizações</a>
         <a href="#documentacao">Documentação</a>
         <a href="#dispositivos">Meus dispositivos</a>
+        <a href="#conta" data-account-link>Entrar</a>
         <a href="#downloads">Downloads</a>
       </nav>
     </div>
@@ -156,7 +157,8 @@
           <p><strong>Visitante.</strong> Você pode abrir jogos. Para guardar uma biblioteca, favoritos e avaliações, entre em uma conta.</p>
           <p><strong>Conta online.</strong> Crie um nome de usuário e uma senha. O primeiro dispositivo torna-se o principal. Use a mesma conta no Windows e no Android para sincronizar a biblioteca e os favoritos do catálogo. ROMs, executáveis e entradas personalizadas continuam locais.</p>
           <p><strong>Primeiro acesso no site.</strong> Entre em Meus dispositivos com a mesma conta e confira a chave no perfil do dispositivo principal. Para aprovar outro aparelho, confira o nome e o horário no site ou no aparelho principal e digite nele a chave de seis caracteres exibida. A chave dura cinco minutos e vale para uma entrada.</p>
-          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Remover acesso também encerra as sessões dele. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. Guarde o novo código mostrado após a troca.</p>
+          <p><strong>Permissões.</strong> O dono pode marcar um dispositivo como assessor ou delegar o gerenciamento. Assessores e gerentes autorizam novos aparelhos e removem acessos comuns. O dono e seus assessores têm acesso protegido.</p>
+          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Remover acesso encerra as sessões dele. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. Guarde o novo código mostrado após a troca.</p>
           <p><a href="#dispositivos">Abrir Meus dispositivos</a></p>
           <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
         </section>
@@ -196,10 +198,18 @@
     <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
 
     </section>
+    <section id="conta" class="site-view account-page" data-view hidden>
+      <header class="page-heading"><h1>Conta PortStack</h1>
+        <p>Entre para usar a mesma conta no site, no PC e no celular.</p>
+      </header>
+      <div id="site-account" class="card account-card"></div>
+      <p id="account-signed-in" hidden>Você já entrou. <a href="#dispositivos">Abrir Meus dispositivos</a></p>
+    </section>
     <section id="dispositivos" class="site-view" data-view hidden>
       <header class="page-heading"><h1>Meus dispositivos</h1>
         <p>Autorize um novo aparelho ou remova o acesso de um dispositivo que você parou de usar.</p>
       </header>
+      <p id="devices-sign-in"><a class="button primary" href="#conta">Entrar para ver dispositivos</a></p>
       <div id="site-devices" class="card account-card"></div>
       <p class="section-link"><a href="#contas">Como funciona o acesso em outro aparelho</a></p>
     </section>
@@ -219,7 +229,7 @@
     <p>Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.</p>
     <h2>4. Contas e dados</h2>
     <p>O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o resumo criptográfico da senha, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.</p>
-    <p>O serviço guarda o nome, a plataforma, a data do primeiro e do último acesso e a identificação criptográfica dos dispositivos autorizados. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.</p>
+    <p>O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. A cidade ou região é fornecida opcionalmente pelo usuário e aparece para os dispositivos autorizados da conta. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.</p>
     <p>Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.</p>
     <h2>5. Uso permitido e segurança</h2>
     <p>Use o aplicativo de forma lícita e não tente contornar controles de acesso, danificar sistemas, distribuir malware, violar direitos de terceiros ou interferir no funcionamento de serviços. Mantenha o Windows, drivers e componentes externos atualizados e use uma proteção de segurança apropriada.</p>

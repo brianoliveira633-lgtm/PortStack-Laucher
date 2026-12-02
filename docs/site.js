@@ -5,7 +5,7 @@
   const views = [...main.querySelectorAll('[data-view]')];
   const nav = [...document.querySelectorAll('.site-header nav a')];
   const aliases = { versao: 'atualizacoes', arquivos: 'downloads' };
-  const termsVersion = 'apollo-dispositivos-2026-12-02';
+  const termsVersion = 'apollo-permissoes-2026-12-02';
   const key = 'portstack-site-terms';
   const fallback = document.getElementById('terms-fallback');
 

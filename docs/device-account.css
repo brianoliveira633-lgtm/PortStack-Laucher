@@ -7,9 +7,9 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.device-account [hidden] { display: none !important; }
+.device-account[hidden], .device-account [hidden] { display: none !important; }
 .device-account form, .device-account label, .device-account section { display: grid; gap: .65rem; }
-.device-account input, .device-account button {
+.device-account input, .device-account button, .device-account select {
   border: 1px solid var(--device-border);
   border-radius: .75rem;
   padding: .65rem .85rem;
@@ -19,6 +19,11 @@
   min-height: 44px;
 }
 .device-account input { width: 100%; min-width: 0; box-sizing: border-box; }
+.device-account .device-remember { display: flex; align-items: center; }
+.device-account .device-remember input { width: auto; min-height: auto; }
+.device-account button[aria-pressed="true"], .device-account [data-submit] { border-color: var(--device-accent); }
+.device-account h2 { margin: 0; }
+.device-item label { margin-block: .75rem .4rem; }
 .device-account button { cursor: pointer; }
 .device-account button:hover { border-color: var(--device-accent); }
 .device-account :is(button,input,summary):focus-visible { outline: 2px solid var(--device-accent); outline-offset: 3px; }

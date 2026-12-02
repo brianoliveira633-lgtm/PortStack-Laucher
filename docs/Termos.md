@@ -26,7 +26,7 @@ Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTP
 
 O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o resumo criptográfico da senha, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.
 
-O serviço guarda o nome, a plataforma, a data do primeiro e do último acesso e a identificação criptográfica dos dispositivos autorizados. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.
+O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. A cidade ou região é fornecida opcionalmente pelo usuário e aparece para os dispositivos autorizados da conta. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.
 
 Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.
 
