@@ -1,6 +1,6 @@
 # Termos de uso do PortStack
 
-**Apollo Beta 1.1 · 3 de dezembro de 2026**
+**Apollo · Termos atualizados em 2 de dezembro de 2026**
 
 Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.
 
@@ -12,7 +12,7 @@ O PortStack é uma ferramenta para organizar uma biblioteca local, exibir inform
 
 O PortStack não concede direitos sobre jogos, marcas, imagens, ROMs, BIOS, arquivos de disco ou executáveis de terceiros. O catálogo e os arquivos de imagem usados para identificar títulos não substituem uma licença de uso.
 
-Você é responsável por selecionar, importar, manter e executar somente arquivos que tenha direito de usar, e por cumprir as leis aplicáveis e os termos dos respectivos titulares. Não use o aplicativo para obter, copiar, distribuir ou compartilhar conteúdo sem autorização. O pacote de distribuição não inclui ROMs comerciais nem BIOS. Uma cópia pessoal pode continuar sujeita a regras locais e aos termos do titular; possuir uma mídia não garante, por si só, autorização para criar ou usar qualquer cópia digital.
+Você é responsável por selecionar, importar, manter e executar somente arquivos que tenha direito de usar, e por cumprir as leis aplicáveis e os termos dos respectivos titulares. Não use o aplicativo para obter, copiar, distribuir ou compartilhar conteúdo sem autorização. A edição PortStack Coleção para Android inclui jogos com distribuição autorizada. As edições de desktop usam arquivos importados pelo usuário. Uma cópia pessoal pode continuar sujeita a regras locais e aos termos do titular; possuir uma mídia não garante, por si só, autorização para criar ou usar qualquer cópia digital.
 
 Executáveis de PC são iniciados a seu pedido e podem acessar arquivos, dispositivos e rede com os privilégios da sua conta do Windows. Instale e execute somente programas em que confie. O PortStack não analisa nem certifica a segurança de cada executável.
 
