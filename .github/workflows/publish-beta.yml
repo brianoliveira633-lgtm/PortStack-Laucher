@@ -21,7 +21,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from concurrent.futures import ThreadPoolExecutor
-          import hashlib, json, os, re, shutil, urllib.request
+          import hashlib, json, os, re, shutil, time, urllib.request
           from pathlib import Path
 
           env=os.environ
@@ -57,7 +57,7 @@ jobs:
               def redirect_request(self,*args,**kwargs):
                   return None
           opener=urllib.request.build_opener(NoRedirect())
-          def download(index):
+          def download_once(index):
               name=f'collection-transfer-{index:03d}.part'
               entry=assets[name]
               length=min(size-index*piece,piece)
@@ -79,6 +79,15 @@ jobs:
               if file.stat().st_size!=length or entry['digest']!='sha256:'+digest:
                   raise ValueError(f'Hash mismatch for {name}')
               return file
+
+          def download(index):
+              for attempt in range(3):
+                  try:
+                      return download_once(index)
+                  except (OSError, ValueError) as error:
+                      if attempt==2:
+                          raise RuntimeError(f'Could not transfer part {index:03d}: {type(error).__name__}') from None
+                      time.sleep(2**attempt)
 
           with ThreadPoolExecutor(max_workers=12) as pool:
               with (root/'PortStack-Android.apk').open('wb') as combined:
