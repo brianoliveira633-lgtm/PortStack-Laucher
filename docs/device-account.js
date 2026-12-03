@@ -398,6 +398,11 @@
     changeMode('login',false);
     return {
       begin(mode='login') { pending=null; codeForm.reset(); changeMode(mode); },
+      async restorePrimary(token) {
+        const data = await api('/v2/devices',{},token);
+        if (!data.owner) throw Object.assign(new Error('Sessão principal encerrada.'), {status:403});
+        await accept({token,canRemember:true});
+      },
       async open() { if (session && !pending && recovery.hidden) { show(list); await act(refresh); } },
       async reset() { await logout(false); }
     };

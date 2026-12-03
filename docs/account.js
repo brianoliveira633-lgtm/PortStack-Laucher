@@ -51,6 +51,15 @@
   const profileForm=profileView.querySelector('[data-profile-form]');
   const profileStatus=profileView.querySelector('[data-profile-status]');
   let token, avatar='';
+  const primarySession='portstack-primary-session-v1';
+  function savedToken(value) {
+    try {
+      if (value === undefined) return sessionStorage.getItem(primarySession);
+      if (value) sessionStorage.setItem(primarySession,value);
+      else sessionStorage.removeItem(primarySession);
+    } catch { /* Account access still works without tab storage. */ }
+    return null;
+  }
 
   function renderProfile(data) {
     avatar=data.avatarData || '';
@@ -110,11 +119,12 @@
     root.append(message,link);
     return;
   }
-  window.PortStackDeviceAccount.mount(root, request, {
+  const account = window.PortStackDeviceAccount.mount(root, request, {
     deviceView,
     async onLogin(profile) {
       const data=await request('/v2/profile',{},profile.token);
       token=profile.token;
+      savedToken(profile.canRemember ? token : null);
       renderProfile(data);
       deviceView.hidden=profileView.hidden=false;
       prompt.hidden=root.hidden=profilePrompt.hidden=true;
@@ -122,10 +132,11 @@
       nav.href='#minha-conta';
       nav.setAttribute('aria-label','Minha conta');
       nav.title='Minha conta';
-      location.hash='minha-conta';
+      if (location.hash==='#conta') location.hash='minha-conta';
     },
     onLogout() {
       token=null;
+      savedToken(null);
       deviceView.hidden=signedIn.hidden=profileView.hidden=true;
       prompt.hidden=root.hidden=profilePrompt.hidden=false;
       nav.href='#conta';
@@ -133,5 +144,9 @@
       nav.title='Entrar na conta';
       location.hash='conta';
     }
+  });
+  const current = savedToken();
+  if (/^[a-f0-9]{64}$/.test(current || '')) account.restorePrimary(current).catch(error => {
+    if (error.status===401 || error.status===403) savedToken(null);
   });
 })();

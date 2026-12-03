@@ -2,9 +2,9 @@
 
 Launcher de jogos locais para Windows, Linux, macOS e Android, com emulação integrada para Nintendo 64, Super Nintendo e outros consoles compatíveis.
 
-**[Site do PortStack](docs/index.html)** · [Baixar Apollo Beta 1.1 para desktop](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1) · [Documentação](docs/index.html#documentacao) · [Apollo Coleção para Android](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-colecao-android)
+**[Site do PortStack](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/)** · [Downloads da Apollo Beta 1.1](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao)
 
-O [site publicado](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) fica disponível após a ativação do GitHub Pages.
+A edição beta oferece a mesma conta no Windows, no Android e no site. Cada conta nova começa com a biblioteca vazia.
 
 ![PortStack com seu símbolo branco sobre fundo preto e formas geométricas cinza](docs/assets/portstack-cover.png)
 
@@ -17,7 +17,7 @@ O [site publicado](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) f
 
 ## Novidades no Android
 
-- A Apollo Coleção inclui 141 jogos no APK. Abra a Biblioteca e toque em **Jogar**.
+- Consulte o catálogo online e adicione os títulos à biblioteca quando quiser. Para jogar, importe um arquivo compatível no aparelho.
 - A Apollo Beta 1.3 traz um ícone com fundo preto e símbolo branco centralizado.
 
 - Importe vários jogos de uma vez pela biblioteca. Depois da importação, abra cada jogo pelo botão **Jogar** no cartão. O PortStack guarda uma cópia local dos arquivos importados.
@@ -29,7 +29,7 @@ Os pacotes de teste para desktop e Android usam a marca **PortStack**.
 - **Windows x64** — instalador e versão portátil em `.exe`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
 - **Linux x64** — pacote `.deb` para distribuições compatíveis ou `.AppImage`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
 - **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os DMGs ainda não têm notarização. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
-- **Android** — APK de 1,88 GB com 141 jogos para Android 8.0 ou posterior e WebView atualizado. [Apollo Coleção para Android](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-colecao-android)
+- **Android** — APK padrão para Android 8.0 ou posterior e WebView atualizado. Abra o [setor de downloads do site](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads).
 
 ## Biblioteca e conta
 
