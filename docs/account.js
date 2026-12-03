@@ -4,9 +4,15 @@
   const deviceView = document.getElementById('site-devices');
   if (!root || !deviceView) return;
   let config;
+  const localFile=location.protocol==='file:';
 
   async function endpoint() {
-    const response = await fetch('account-service.json', {cache:'no-store', redirect:'error', signal:AbortSignal.timeout(5000)});
+    let response;
+    try {
+      response = await fetch('account-service.json', {cache:'no-store', redirect:'error', signal:AbortSignal.timeout(5000)});
+    } catch {
+      throw new Error('Não foi possível carregar a configuração da conta online.');
+    }
     if (!response.ok) throw new Error('A conta online está temporariamente indisponível.');
     const options = await response.json();
     if (!options.url || options.devices !== true ||
@@ -14,7 +20,9 @@
       throw new Error('A conta online ainda não foi ativada neste site.');
     }
     const url = new URL(options.url);
-    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    const localPreview=options.localPreview===true && url.origin===location.origin &&
+      location.protocol==='http:' && location.hostname==='127.0.0.1';
+    if ((!localPreview && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash) {
       throw new Error('O endereço do serviço de contas é inválido.');
     }
     return url;
@@ -39,6 +47,15 @@
   const prompt=document.getElementById('devices-sign-in');
   const signedIn=document.getElementById('account-signed-in');
   deviceView.hidden=true;
+  if (localFile) {
+    const message=document.createElement('p');
+    message.textContent='Para testar o login, abra o site pela prévia local.';
+    const link=document.createElement('a');
+    link.href='http://127.0.0.1:4177/index.html#conta';
+    link.textContent='Abrir a prévia local';
+    root.append(message,link);
+    return;
+  }
   window.PortStackDeviceAccount.mount(root, request, {
     deviceView,
     onLogin() {
