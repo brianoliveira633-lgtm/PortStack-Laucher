@@ -9,8 +9,8 @@
   "releaseNotes": "Conta do site no app, acesso por chave, visitante sem biblioteca e catálogo online.",
   "android": {
     "releaseName": "Apollo Beta 1.1",
-    "versionCode": 1040401,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-contas/PortStack-Apollo-Beta-1.1-Android.apk",
-    "sha256": "b534c155beb3058793d9a721ae746e69c8b81ce1a9dc53185399ef091fa58082"
+    "versionCode": 1040501,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/PortStack-Apollo-Beta-1.1-Android.apk",
+    "sha256": "94a7e1b4bbaf6514e65ff01032e53482496c1c18b13c025c5f7823b0359aa8c3"
   }
 }
