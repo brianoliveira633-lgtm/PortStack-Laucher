@@ -34,8 +34,9 @@
       </nav>
       <form class="device-form">
         <h2 data-auth-title>Entrar na conta</h2>
-        <label>Usuário<input name="username" autocomplete="username" required maxlength="24" pattern="[a-zA-Z0-9_]{3,24}"></label>
-        <label>Senha<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></label>
+        <label><span data-identifier-label>E-mail ou nome de usuário</span><input name="username" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+        <label data-register-email hidden>E-mail <small>(opcional)</small><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+        <label>Senha <small>(mínimo de 8 caracteres)</small><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
         <label>Nome do dispositivo <small>(opcional)</small><input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
         <label>Cidade ou região <small>(opcional)</small><input name="location" maxlength="80" placeholder="Ex.: Recife, PE"></label>
         <label class="device-remember"><input type="checkbox" name="remember"> Lembrar meu usuário neste dispositivo pessoal</label>
@@ -57,6 +58,14 @@
         <button type="button" data-continue>Guardei o código</button>
       </section>
       <section class="device-list" hidden>
+        <details data-email-settings hidden>
+          <summary>E-mail de entrada</summary>
+          <form data-email-form>
+            <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+            <button type="submit">Salvar e-mail</button>
+          </form>
+        </details>
         <div class="device-actions"><button type="button" data-refresh>Atualizar</button>
           <button type="button" data-signout>Sair</button></div>
         <div data-requests></div><div data-devices></div>
@@ -66,6 +75,8 @@
     const codeForm = root.querySelector('.device-code');
     const recovery = root.querySelector('.device-recovery');
     const list = root.querySelector('.device-list');
+    const emailSettings = list.querySelector('[data-email-settings]');
+    const emailForm = list.querySelector('[data-email-form]');
     const status = root.querySelector('.device-status');
     root.querySelector('.device-link').hidden = !allowLink;
     let session, pending, busy = false;
@@ -85,6 +96,12 @@
       form.reset();
       form.elements.username.readOnly=mode==='saved';
       form.elements.username.value=mode==='saved' ? saved : '';
+      form.elements.username.maxLength=mode==='register' ? 24 : 254;
+      if (mode==='register') form.elements.username.pattern='[a-zA-Z0-9_]{3,24}';
+      else form.elements.username.removeAttribute('pattern');
+      form.querySelector('[data-identifier-label]').textContent=mode==='login' ? 'E-mail ou nome de usuário' : 'Nome de usuário';
+      form.querySelector('[data-register-email]').hidden=mode!=='register';
+      form.elements.email.disabled=mode!=='register';
       form.elements.remember.checked=mode==='saved';
       form.elements.password.autocomplete=mode==='register' ? 'new-password' : 'current-password';
       form.querySelector('[data-auth-title]').textContent=mode==='register' ? 'Criar conta' : 'Entrar na conta';
@@ -140,6 +157,8 @@
       if (!current || list.hidden || !root.isConnected) return;
       const data = await api('/v2/devices', {}, current.token);
       if (session !== current) return;
+      emailSettings.hidden=!data.owner;
+      if (!emailSettings.open) emailForm.elements.email.value=data.email || '';
       const requests = list.querySelector('[data-requests]');
       const devices = list.querySelector('[data-devices]');
       requests.replaceChildren();
@@ -215,6 +234,8 @@
     async function logout(revoke = true) {
       if (revoke) await api('/v1/sign-out', {}, session.token);
       session = pending = localProfile = null;
+      emailForm.reset();
+      emailSettings.open=false;
       recovery.querySelector('output').textContent = '';
       form.reset();
       codeForm.reset();
@@ -233,7 +254,8 @@
       localProfile = fields.localEmail ? { email:fields.localEmail, pin:fields.localPin } : undefined;
       remember=form.elements.remember.checked;
       act(async () => {
-        const result = await api(route, {username:fields.username, password:fields.password, label:fields.label, location:fields.location, formFactor:formFactor(), deviceKey:installationKey()});
+        const identity=mode==='register' ? {username:fields.username,email:fields.email} : {identifier:fields.username};
+        const result = await api(route, {...identity, password:fields.password, label:fields.label, location:fields.location, formFactor:formFactor(), deviceKey:installationKey()});
         form.elements.password.value = form.elements.localPin.value = '';
         await advance(result);
       });
@@ -260,6 +282,21 @@
     });
     list.querySelector('[data-refresh]').onclick = () => act(refresh);
     list.querySelector('[data-signout]').onclick = () => act(() => logout());
+    emailForm.onsubmit=event=>{
+      event.preventDefault();
+      act(async()=>{
+        const {email,password}=Object.fromEntries(new FormData(emailForm));
+        try {
+          await api('/v2/account/email',{email,password},session.token);
+          emailSettings.open=false;
+          await refresh();
+          deviceStatus.textContent='E-mail de entrada salvo.';
+        } catch(error) {
+          if (error.status===401) deviceStatus.textContent=error.message;
+          else throw error;
+        } finally { emailForm.elements.password.value=''; }
+      });
+    };
     setInterval(() => {
       if (!document.hidden && list.getClientRects().length && !list.contains(document.activeElement) && session && !list.hidden) act(refresh);
     }, 15000);
