@@ -258,8 +258,8 @@
       await accept(profile);
       recovery.querySelector('output').textContent = '';
     });
-    root.querySelector('[data-refresh]').onclick = () => act(refresh);
-    root.querySelector('[data-signout]').onclick = () => act(() => logout());
+    list.querySelector('[data-refresh]').onclick = () => act(refresh);
+    list.querySelector('[data-signout]').onclick = () => act(() => logout());
     setInterval(() => {
       if (!document.hidden && list.getClientRects().length && !list.contains(document.activeElement) && session && !list.hidden) act(refresh);
     }, 15000);
