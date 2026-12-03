@@ -9,8 +9,8 @@
   "releaseNotes": "Entrada lado a lado, biblioteca vazia para novas contas e melhorias no emulador.",
   "android": {
     "releaseName": "Apollo Beta 1.1",
-    "versionCode": 1040501,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/PortStack-Apollo-Beta-1.1-Android.apk",
-    "sha256": "94a7e1b4bbaf6514e65ff01032e53482496c1c18b13c025c5f7823b0359aa8c3"
+    "versionCode": 1040601,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-loja-android/PortStack-Apollo-Beta-1.1-Android.apk",
+    "sha256": "bd8b850c76338652985e21a4aa37ccf27ce987ceb5322b170c6d3e75d7c0a83f"
   }
 }
