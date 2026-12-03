@@ -2,7 +2,6 @@
   'use strict';
 
   const keyName = 'portstack-device-key-v1';
-  const savedName = 'portstack-personal-account-v1';
   const roles = { trusted:'Confiável', manager:'Pode gerenciar', assessor:'Assessor do dono' };
   const dateTime = value => new Date(value).toLocaleString('pt-BR');
   function formFactor() {
@@ -15,6 +14,26 @@
     return [channel, type, entry.location_label || 'Local não informado'].join(' · ');
   }
 
+  async function detectDevice() {
+    if (window.GitLauncherDesktop?.deviceLabel) {
+      try { return await window.GitLauncherDesktop.deviceLabel(); } catch {}
+    }
+    const ua=navigator.userAgent;
+    const hints=navigator.userAgentData;
+    let values;
+    try { values=await hints?.getHighEntropyValues?.(['platformVersion','model']); } catch {}
+    if (/Android/i.test(ua) || hints?.platform==='Android') return values?.model ? 'Android · '+values.model : 'Celular Android';
+    if (/iPhone/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua)) return 'iPad';
+    if (/Windows/i.test(ua) || hints?.platform==='Windows') {
+      const major=Number(values?.platformVersion?.split('.')[0]);
+      return major>=13 ? 'PC Windows 11' : major>=1 && major<=10 ? 'PC Windows 10' : 'PC Windows';
+    }
+    if (/Macintosh/i.test(ua)) return 'Mac';
+    if (/Linux/i.test(ua)) return 'PC Linux';
+    return '';
+  }
+
   function installationKey() {
     let key = localStorage.getItem(keyName);
     if (!/^[a-f0-9]{64}$/.test(key || '')) {
@@ -24,32 +43,22 @@
     return key;
   }
 
-  function mount(root, api, { onLogin, onLogout, allowLink = false, deviceView = root } = {}) {
+  function mount(root, api, { onLogin, onLogout, fixedEntry = false, deviceView = root } = {}) {
     root.classList.add('device-account');
     root.innerHTML = `
       <nav class="device-entry device-actions" aria-label="Acesso à conta">
         <button type="button" data-mode="login">Entrar</button>
         <button type="button" data-mode="register">Criar conta</button>
         <button type="button" data-mode="key">Usar chave de acesso</button>
-        <button type="button" data-mode="saved" data-saved hidden></button>
       </nav>
       <form class="device-form">
         <h2 data-auth-title>Entrar na conta</h2>
         <label><span data-identifier-label>E-mail ou nome de usuário</span><input name="username" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
         <label data-register-email hidden>E-mail <small>(opcional)</small><input name="email" type="email" autocomplete="email" maxlength="254"></label>
-        <label>Senha <small>(mínimo de 8 caracteres)</small><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
-        <label data-entry-key hidden>Chave de acesso ou recuperação<input name="accessCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="32"></label>
-        <p data-key-help hidden>A chave aparece em Meus dispositivos depois da primeira tentativa de entrada neste aparelho.</p>
-        <details><summary>Opções deste aparelho</summary>
-          <label>Nome do dispositivo<input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
-          <label>Cidade ou região<input name="location" maxlength="80" placeholder="Ex.: Recife, PE"></label>
-          <label class="device-remember"><input type="checkbox" name="remember"> Lembrar meu usuário neste dispositivo pessoal</label>
-        </details>
-        <details class="device-link" hidden><summary>Vincular uma biblioteca local</summary>
-          <label>E-mail do perfil local<input name="localEmail" type="email" maxlength="254"></label>
-          <label>PIN ou senha local<input name="localPin" type="password" maxlength="128"></label>
-        </details>
-        <div class="device-actions"><button type="submit" data-submit>Entrar</button><button type="button" data-forget hidden>Esquecer conta salva</button></div>
+        <label data-password>Senha <small>(mínimo de 8 caracteres)</small><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+        <label data-entry-key hidden>Chave de entrada<input name="accessCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="32"></label>
+        <div class="device-actions"><button type="submit" data-submit>Entrar</button></div>
+        <label data-device-name>Dispositivo<input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
       </form>
       <form class="device-code" hidden>
         <p>Abra <strong>Meus dispositivos</strong> em uma sessão autorizada. Se estiver entrando no site pela primeira vez, consulte o dispositivo principal.</p>
@@ -63,6 +72,16 @@
         <button type="button" data-continue>Guardei o código</button>
       </section>
       <section class="device-list" hidden>
+        <details data-access-settings hidden>
+          <summary>Gerar chave de entrada</summary>
+          <p>Use seu e-mail e esta chave para entrar em outro aparelho. Ela vale por cinco minutos e só pode ser usada uma vez.</p>
+          <form data-access-form>
+            <label data-access-email hidden>E-mail para usar com a chave<input name="email" type="email" maxlength="254"></label>
+            <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+            <button type="submit">Gerar chave de entrada</button>
+          </form>
+          <output data-access-output></output>
+        </details>
         <details data-key-settings hidden>
           <summary>Gerar chave de recuperação</summary>
           <p>A chave e a senha atual permitem recuperar a conta em outro aparelho. Gerar uma chave invalida a anterior.</p>
@@ -96,44 +115,50 @@
     const transferForm=list.querySelector('[data-transfer-form]');
     const keyOutput=list.querySelector('[data-new-key]');
     const status = root.querySelector('.device-status');
-    root.querySelector('.device-link').hidden = !allowLink;
     let session, pending, busy = false;
     const entry = root.querySelector('.device-entry');
-    const savedButton = root.querySelector('[data-saved]');
-    const forgetButton = root.querySelector('[data-forget]');
     const deviceStatus = deviceView===root ? status : status.cloneNode();
     if (deviceView!==root) {
       deviceView.classList.add('device-account');
       deviceView.append(list, deviceStatus);
     }
-    let localProfile, remember=false, mode='login', saved='';
-    try { saved=localStorage.getItem(savedName) || ''; } catch {}
+    const accessSettings=list.querySelector('[data-access-settings]');
+    const accessForm=list.querySelector('[data-access-form]');
+    const accessEmail=list.querySelector('[data-access-email]');
+    const accessOutput=list.querySelector('[data-access-output]');
+    let mode='login', detectedLabel='';
+    detectDevice().then(label=>{
+      detectedLabel=label.slice(0,48);
+      if (detectedLabel && !form.elements.label.value) form.elements.label.value=detectedLabel;
+    }).catch(()=>{});
 
     function changeMode(next, focus=true) {
       mode=next;
       form.reset();
-      form.elements.username.readOnly=mode==='saved';
-      form.elements.username.value=mode==='saved' ? saved : '';
-      form.elements.username.maxLength=mode==='register' ? 24 : 254;
-      if (mode==='register') form.elements.username.pattern='[a-zA-Z0-9_]{3,24}';
+      const signup=mode==='register', withKey=mode==='key';
+      form.elements.username.type=withKey ? 'email' : 'text';
+      form.elements.username.maxLength=signup ? 24 : 254;
+      if (signup) form.elements.username.pattern='[a-zA-Z0-9_]{3,24}';
       else form.elements.username.removeAttribute('pattern');
-      form.querySelector('[data-identifier-label]').textContent=['login','key'].includes(mode) ? 'E-mail ou nome de usuário' : 'Nome de usuário';
-      form.querySelector('[data-register-email]').hidden=mode!=='register';
-      form.elements.email.disabled=mode!=='register';
-      form.querySelector('[data-entry-key]').hidden=mode!=='key';
-      form.querySelector('[data-key-help]').hidden=mode!=='key';
-      form.elements.accessCode.disabled=mode!=='key';
-      form.elements.accessCode.required=mode==='key';
-      form.elements.remember.checked=mode==='saved';
-      form.elements.password.autocomplete=mode==='register' ? 'new-password' : 'current-password';
-      form.querySelector('[data-auth-title]').textContent=mode==='register' ? 'Criar conta' : mode==='key' ? 'Entrar com chave de acesso' : 'Entrar na conta';
-      form.querySelector('[data-submit]').textContent=mode==='register' ? 'Criar conta' : 'Entrar';
-      savedButton.hidden=!saved;
-      savedButton.textContent=saved ? 'Conta salva · '+saved : '';
-      forgetButton.hidden=mode!=='saved';
-      for (const button of entry.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+      form.querySelector('[data-identifier-label]').textContent=signup ? 'Nome de usuário' : withKey ? 'E-mail' : 'E-mail ou nome de usuário';
+      form.querySelector('[data-register-email]').hidden=!signup;
+      form.elements.email.disabled=!signup;
+      form.querySelector('[data-password]').hidden=withKey;
+      form.elements.password.disabled=withKey;
+      form.querySelector('[data-entry-key]').hidden=!withKey;
+      form.elements.accessCode.disabled=!withKey;
+      form.elements.accessCode.required=withKey;
+      form.querySelector('[data-device-name]').hidden=withKey;
+      form.elements.label.value=detectedLabel;
+      form.elements.password.autocomplete=signup ? 'new-password' : 'current-password';
+      form.querySelector('[data-auth-title]').textContent=signup ? 'Criar conta' : withKey ? 'Entrar com chave de acesso' : 'Entrar na conta';
+      form.querySelector('[data-submit]').textContent=signup ? 'Criar conta' : 'Entrar';
+      for (const button of entry.querySelectorAll('[data-mode]')) {
+        button.hidden=fixedEntry && (signup || button.dataset.mode==='register' || button.dataset.mode===mode);
+        button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+      }
       show(form);
-      if (focus) (mode==='saved' ? form.elements.password : form.elements.username).focus();
+      if (focus) form.elements.username.focus();
     }
 
     function show(section) {
@@ -179,6 +204,11 @@
       if (!current || list.hidden || !root.isConnected) return;
       const data = await api('/v2/devices', {}, current.token);
       if (session !== current) return;
+      accessSettings.hidden=!data.owner;
+      accessEmail.hidden=Boolean(data.email) || Boolean(accessOutput.textContent);
+      accessForm.elements.email.disabled=accessEmail.hidden;
+      accessForm.elements.email.required=!accessEmail.hidden;
+      if (!data.owner) { accessSettings.open=false; accessOutput.textContent=''; }
       keySettings.hidden=!data.owner;
       if (!data.owner) {
         keySettings.open=false;
@@ -260,10 +290,7 @@
     }
 
     async function accept(profile) {
-      if (onLogin) await onLogin(profile, localProfile);
-      if (remember && profile.canRemember) {
-        try { localStorage.setItem(savedName,profile.username); saved=profile.username; } catch {}
-      }
+      if (onLogin) await onLogin(profile);
       session = profile;
       pending = null;
       show(list);
@@ -292,7 +319,10 @@
 
     async function logout(revoke = true) {
       if (revoke) await api('/v1/sign-out', {}, session.token);
-      session = pending = localProfile = null;
+      session = pending = null;
+      accessForm.reset();
+      accessSettings.open=false;
+      accessOutput.textContent='';
       keyForm.reset();
       transferForm.reset();
       keyOutput.textContent='';
@@ -307,19 +337,15 @@
     form.onsubmit = event => {
       event.preventDefault();
       const fields = Object.fromEntries(new FormData(form));
-      const route = mode==='register' ? '/v2/register' : '/v2/login';
-      if (fields.localEmail && !fields.localPin) {
-        status.textContent = 'Informe o PIN ou a senha do perfil local.';
-        return;
-      }
-      localProfile = fields.localEmail ? { email:fields.localEmail, pin:fields.localPin } : undefined;
-      remember=form.elements.remember.checked;
       act(async () => {
-        const identity=mode==='register' ? {username:fields.username,email:fields.email} : {identifier:fields.username};
-        const result = await api(route, {...identity, password:fields.password, label:fields.label, location:fields.location, formFactor:formFactor(), deviceKey:installationKey()});
-        form.elements.password.value = form.elements.localPin.value = form.elements.accessCode.value = '';
+        const device={label:fields.label || detectedLabel,formFactor:formFactor(),deviceKey:installationKey()};
+        const result=mode==='key'
+          ? await api('/v2/key-login',{email:fields.username,code:fields.accessCode,...device})
+          : mode==='register'
+          ? await api('/v2/register',{username:fields.username,email:fields.email,password:fields.password,...device})
+          : await api('/v2/login',{identifier:fields.username,password:fields.password,...device});
+        form.elements.password.value=form.elements.accessCode.value='';
         await advance(result);
-        if (result.requestId && fields.accessCode) await submitAccessKey(fields.accessCode.trim());
       });
     };
     codeForm.onsubmit = event => {
@@ -327,11 +353,6 @@
       act(() => submitAccessKey(codeForm.elements.code.value.trim()));
     };
     for (const button of entry.querySelectorAll('[data-mode]')) button.onclick=()=>changeMode(button.dataset.mode);
-    forgetButton.onclick=()=>{
-      try { localStorage.removeItem(savedName); } catch {}
-      saved='';
-      changeMode('login');
-    };
     root.querySelector('[data-back]').onclick = () => { pending = null; codeForm.reset(); changeMode(mode); };
     root.querySelector('[data-continue]').onclick = () => act(async () => {
       const {recoveryCode, ...profile} = session;
@@ -353,6 +374,14 @@
         });
       };
     }
+    submitSecurity(accessForm,'/v2/devices/access-key',result=>{
+      accessOutput.textContent=result.accessKey;
+      accessEmail.hidden=true;
+      accessForm.elements.email.disabled=true;
+      accessForm.elements.email.required=false;
+      deviceStatus.textContent='Copie a chave antes de fechar o painel.';
+    });
+    accessSettings.addEventListener('toggle',()=>{ if (!accessSettings.open) accessOutput.textContent=''; });
     submitSecurity(keyForm,'/v2/devices/recovery-key',result=>{
       keyOutput.textContent=result.recoveryCode;
       deviceStatus.textContent='Guarde esta chave antes de fechar o painel.';
