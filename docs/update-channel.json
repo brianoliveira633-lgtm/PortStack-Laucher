@@ -1,12 +1,12 @@
 {
   "releaseName": "PortStack · Apollo Beta 1.1",
   "availableFrom": "2026-12-03T00:00:00-03:00",
-  "version": "1.4.2",
-  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-contas/PortStack-Setup-Apollo-Beta-1.1-win-x64.exe",
-  "sha256": "e605aa6627c62a91c350d3d161b5fe1fda4a287f1ad7a18b4bb5a5a58f5aefc5",
+  "version": "1.4.3",
+  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/PortStack-Setup-Apollo-Beta-1.1-win-x64.exe",
+  "sha256": "f389327a598e1a69ef2289aebc5c9949c810364a1aa0354a8e9fcaa52c856576",
   "mandatory": false,
   "description": "O PortStack Apollo Beta 1.1 está disponível.",
-  "releaseNotes": "Conta do site no app, acesso por chave, visitante sem biblioteca e catálogo online.",
+  "releaseNotes": "Entrada lado a lado, biblioteca vazia para novas contas e melhorias no emulador.",
   "android": {
     "releaseName": "Apollo Beta 1.1",
     "versionCode": 1040501,
