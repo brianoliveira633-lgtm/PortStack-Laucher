@@ -271,3 +271,7 @@ html[data-terms-gate] { overflow: hidden; }
 .account-card { max-width: 42rem; }
 .account-page .account-card { max-width: 28rem; margin-inline: auto; }
 .account-page .page-heading { text-align: center; }
+.site-account-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid var(--line,#465466); border-radius: 50%; color: inherit; }
+.site-account-icon:hover, .site-account-icon[aria-current="page"] { border-color: currentColor; }
+.site-profile-title { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.site-profile-title img { object-fit: cover; border-radius: 50%; }

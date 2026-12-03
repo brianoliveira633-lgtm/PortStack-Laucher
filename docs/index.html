@@ -21,6 +21,9 @@
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="wrap top">
+      <a class="site-account-icon" href="#conta" data-account-link aria-label="Entrar na conta" title="Entrar na conta">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+      </a>
       <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>PortStack</a>
       <nav aria-label="Navegação principal">
         <a href="#inicio">Início</a>
@@ -29,7 +32,6 @@
         <a href="#atualizacoes">Atualizações</a>
         <a href="#documentacao">Documentação</a>
         <a href="#dispositivos">Meus dispositivos</a>
-        <a href="#conta" data-account-link>Entrar</a>
         <a href="#downloads">Downloads</a>
       </nav>
     </div>
@@ -155,10 +157,10 @@
           <h2>Contas e biblioteca</h2>
           <p><strong>Conta local.</strong> O aplicativo guarda os dados da conta e o registro da biblioteca num banco SQLite no dispositivo. Para entrar, use o e-mail cadastrado e o PIN.</p>
           <p><strong>Visitante.</strong> Você pode abrir jogos. Para guardar uma biblioteca, favoritos e avaliações, entre em uma conta.</p>
-          <p><strong>Conta online.</strong> Crie um nome de usuário com uma senha de pelo menos oito caracteres. Você pode cadastrar um e-mail para entrar com ele ou com o nome de usuário. Se sua conta já existe, adicione o e-mail em <strong>Meus dispositivos → E-mail de entrada</strong> no aparelho principal. Use a mesma conta no Windows e no Android para sincronizar os jogos do catálogo e favoritos.</p>
+          <p><strong>Conta online.</strong> Crie um nome de usuário com uma senha de pelo menos oito caracteres. Você pode cadastrar um e-mail para entrar com ele ou com o nome de usuário. Use a mesma conta no Windows e no Android para sincronizar os jogos do catálogo e favoritos.</p>
           <p><strong>Primeiro acesso no site.</strong> Entre em Meus dispositivos com a mesma conta e confira a chave no perfil do dispositivo principal. Para aprovar outro aparelho, confira o nome e o horário no site ou no aparelho principal e digite nele a chave de seis caracteres exibida. A chave dura cinco minutos e vale para uma entrada.</p>
           <p><strong>Permissões.</strong> O dono pode marcar um dispositivo como assessor ou delegar o gerenciamento. Assessores e gerentes autorizam novos aparelhos e removem acessos comuns. O dono e seus assessores têm acesso protegido.</p>
-          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Remover acesso encerra as sessões dele. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. Guarde o novo código mostrado após a troca.</p>
+          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Desconectar encerra as sessões do aparelho. Bloquear também impede novas entradas até o desbloqueio. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. O dispositivo principal pode gerar uma nova chave ou transferir a posse para um aparelho confiável. Guarde a chave em local privado.</p>
           <p><a href="#dispositivos">Abrir Meus dispositivos</a></p>
           <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
         </section>
@@ -203,7 +205,25 @@
         <p>Entre para usar a mesma conta no site, no PC e no celular.</p>
       </header>
       <div id="site-account" class="card account-card"></div>
-      <p id="account-signed-in" hidden>Você já entrou. <a href="#dispositivos">Abrir Meus dispositivos</a></p>
+      <p id="account-signed-in" hidden>Você já entrou. <a href="#minha-conta">Abrir Minha conta</a></p>
+    </section>
+    <section id="minha-conta" class="site-view" data-view hidden>
+      <header class="page-heading"><h1>Minha conta</h1></header>
+      <p id="profile-sign-in"><a class="button primary" href="#conta">Entrar na conta</a></p>
+      <div class="card account-card device-account" id="site-profile" hidden>
+        <div class="site-profile-title"><img alt="" width="72" height="72" hidden><div><h2 data-profile-name></h2><p data-profile-user></p></div></div>
+        <details><summary>Editar perfil</summary>
+          <form data-profile-form>
+            <label>Nome exibido<input name="name" required minlength="2" maxlength="32"></label>
+            <label>Foto<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="device-remember"><input name="remove" type="checkbox"> Remover foto atual</label>
+            <button type="submit">Salvar perfil</button>
+          </form>
+        </details>
+        <section><h3>Jogos da biblioteca</h3><ul data-profile-games></ul><p data-no-games hidden>Nenhum jogo do catálogo na biblioteca.</p></section>
+        <p role="status" data-profile-status></p>
+        <a class="button" href="#dispositivos">Meus dispositivos</a>
+      </div>
     </section>
     <section id="dispositivos" class="site-view" data-view hidden>
       <header class="page-heading"><h1>Meus dispositivos</h1>
@@ -228,8 +248,8 @@
     <p>Alguns núcleos de emulação, componentes ou atualizações podem ser carregados de serviços externos. Eles podem ter licenças, políticas, requisitos de rede e termos próprios. O uso desses componentes continua sujeito às respectivas licenças. O usuário deve obter por meios próprios qualquer BIOS ou arquivo que um sistema exija.</p>
     <p>Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.</p>
     <h2>4. Contas e dados</h2>
-    <p>O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail opcional usado para entrar, o resumo criptográfico da senha, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.</p>
-    <p>O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. A cidade ou região é fornecida opcionalmente pelo usuário e aparece para os dispositivos autorizados da conta. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. Guarde seu código de recuperação em um local privado.</p>
+    <p>O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail opcional usado para entrar, o resumo criptográfico da senha, o nome e a foto de perfil que você fornece, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.</p>
+    <p>O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. A cidade ou região é fornecida opcionalmente pelo usuário e aparece para os dispositivos autorizados da conta. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. A lista de dispositivos registra bloqueios e datas de acesso. Guarde sua chave de recuperação em um local privado.</p>
     <p>Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.</p>
     <h2>5. Uso permitido e segurança</h2>
     <p>Use o aplicativo de forma lícita e não tente contornar controles de acesso, danificar sistemas, distribuir malware, violar direitos de terceiros ou interferir no funcionamento de serviços. Mantenha o Windows, drivers e componentes externos atualizados e use uma proteção de segurança apropriada.</p>

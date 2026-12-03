@@ -29,7 +29,10 @@
 .device-account :is(button,input,summary):focus-visible { outline: 2px solid var(--device-accent); outline-offset: 3px; }
 .device-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .device-account p { margin: 0; }
-.device-item { border-top: 1px solid var(--device-border); padding: .85rem 0; }
+.device-item { border: 1px solid var(--device-border); border-radius: .85rem; margin-block: .6rem; padding: .85rem; position: relative; }
+.device-item button + button { margin-inline-start: .45rem; }
+.device-permissions { margin-top: .5rem; }
+.device-permissions summary { cursor: pointer; width: fit-content; font-weight: 700; font-size: 1.2rem; }
 .device-item p { color: var(--device-muted); margin: .3rem 0 .55rem; }
 .device-account output { font-family: monospace; font-size: 1.15em; user-select: all; }
 .device-status { min-height: 1.4em; }

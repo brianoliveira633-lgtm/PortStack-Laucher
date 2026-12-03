@@ -58,25 +58,38 @@
         <button type="button" data-continue>Guardei o código</button>
       </section>
       <section class="device-list" hidden>
-        <details data-email-settings hidden>
-          <summary>E-mail de entrada</summary>
-          <form data-email-form>
-            <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <details data-key-settings hidden>
+          <summary>Gerar chave de recuperação</summary>
+          <p>A chave e a senha atual permitem recuperar a conta em outro aparelho. Gerar uma chave invalida a anterior.</p>
+          <form data-key-form>
             <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
-            <button type="submit">Salvar e-mail</button>
+            <button type="submit">Gerar chave</button>
+          </form>
+          <output data-new-key></output>
+        </details>
+        <details data-transfer-settings hidden>
+          <summary>Transferir dispositivo principal</summary>
+          <p>O novo aparelho principal poderá gerar uma chave de recuperação.</p>
+          <form data-transfer-form>
+            <label>Dispositivo confiável<select name="id" required></select></label>
+            <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+            <button type="submit">Transferir posse</button>
           </form>
         </details>
         <div class="device-actions"><button type="button" data-refresh>Atualizar</button>
           <button type="button" data-signout>Sair</button></div>
-        <div data-requests></div><div data-devices></div>
+        <div data-requests></div><div data-devices></div><div data-blocked></div>
       </section>
       <p class="device-status" role="status" aria-live="polite"></p>`;
     const form = root.querySelector('.device-form');
     const codeForm = root.querySelector('.device-code');
     const recovery = root.querySelector('.device-recovery');
     const list = root.querySelector('.device-list');
-    const emailSettings = list.querySelector('[data-email-settings]');
-    const emailForm = list.querySelector('[data-email-form]');
+    const keySettings=list.querySelector('[data-key-settings]');
+    const transferSettings=list.querySelector('[data-transfer-settings]');
+    const keyForm=list.querySelector('[data-key-form]');
+    const transferForm=list.querySelector('[data-transfer-form]');
+    const keyOutput=list.querySelector('[data-new-key]');
     const status = root.querySelector('.device-status');
     root.querySelector('.device-link').hidden = !allowLink;
     let session, pending, busy = false;
@@ -157,12 +170,23 @@
       if (!current || list.hidden || !root.isConnected) return;
       const data = await api('/v2/devices', {}, current.token);
       if (session !== current) return;
-      emailSettings.hidden=!data.owner;
-      if (!emailSettings.open) emailForm.elements.email.value=data.email || '';
+      keySettings.hidden=!data.owner;
+      if (!data.owner) {
+        keySettings.open=false;
+        keyOutput.textContent='';
+      }
+      const eligible=data.devices.filter(item=>!item.primary_device && !item.blocked_at);
+      const candidates=transferForm.elements.id;
+      const selected=candidates.value;
+      candidates.replaceChildren(...eligible.map(item=>new Option(item.label,item.id)));
+      if (eligible.some(item=>item.id===selected)) candidates.value=selected;
+      transferSettings.hidden=!data.owner || !eligible.length;
       const requests = list.querySelector('[data-requests]');
       const devices = list.querySelector('[data-devices]');
       requests.replaceChildren();
       devices.replaceChildren();
+      const blocked=list.querySelector('[data-blocked]');
+      blocked.replaceChildren();
       if (data.requests.length) {
         const heading=document.createElement('h3');
         heading.textContent='Pedidos de acesso';
@@ -184,11 +208,30 @@
       for (const entry of data.devices) {
         const own = entry.id === data.current;
         const role = entry.access_role || 'trusted';
-        const canRevoke = !entry.primary_device && (data.owner || role==='trusted' && (data.manager || own));
+        const canManage = !entry.primary_device && (data.owner || role==='trusted' && data.manager);
+        if (entry.blocked_at) {
+          if (!blocked.childElementCount) {
+            const title=document.createElement('h3');
+            title.textContent='Bloqueados';
+            blocked.append(title);
+          }
+          appendItem(blocked,entry.label,deviceInfo(entry)+' · Bloqueado em '+dateTime(entry.blocked_at),
+            canManage ? [['Desbloquear',change('unblock',entry.id)]] : []);
+          continue;
+        }
+        const actions=[];
+        if (own || canManage) actions.push(['Desconectar a conta',change('disconnect',entry.id)]);
+        if (canManage && !own) actions.push(['Bloquear',change('block',entry.id)]);
         const item = appendItem(devices, entry.label+' · '+(entry.primary_device ? 'Dono' : roles[role])+(own ? ' · Atual' : ''),
           deviceInfo(entry)+' · Autorizado em '+dateTime(entry.created_at)+' · Último acesso '+dateTime(entry.last_seen_at),
-          canRevoke ? [[own ? 'Sair e esquecer dispositivo' : 'Remover acesso', change('revoke', entry.id)]] : []);
+          actions);
         if (data.owner && !entry.primary_device) {
+          const menu=document.createElement('details');
+          menu.className='device-permissions';
+          const summary=document.createElement('summary');
+          summary.textContent='⋯';
+          summary.setAttribute('aria-label','Permissões de '+entry.label);
+          menu.append(summary);
           const label=document.createElement('label');
           label.textContent='Permissão';
           const select=document.createElement('select');
@@ -201,7 +244,8 @@
             await refresh();
           });
           label.append(select);
-          item.append(label,save);
+          menu.append(label,save);
+          item.append(menu);
         }
       }
     }
@@ -234,8 +278,10 @@
     async function logout(revoke = true) {
       if (revoke) await api('/v1/sign-out', {}, session.token);
       session = pending = localProfile = null;
-      emailForm.reset();
-      emailSettings.open=false;
+      keyForm.reset();
+      transferForm.reset();
+      keyOutput.textContent='';
+      keySettings.open=transferSettings.open=false;
       recovery.querySelector('output').textContent = '';
       form.reset();
       codeForm.reset();
@@ -282,21 +328,29 @@
     });
     list.querySelector('[data-refresh]').onclick = () => act(refresh);
     list.querySelector('[data-signout]').onclick = () => act(() => logout());
-    emailForm.onsubmit=event=>{
-      event.preventDefault();
-      act(async()=>{
-        const {email,password}=Object.fromEntries(new FormData(emailForm));
-        try {
-          await api('/v2/account/email',{email,password},session.token);
-          emailSettings.open=false;
-          await refresh();
-          deviceStatus.textContent='E-mail de entrada salvo.';
-        } catch(error) {
-          if (error.status===401) deviceStatus.textContent=error.message;
-          else throw error;
-        } finally { emailForm.elements.password.value=''; }
-      });
-    };
+    function submitSecurity(form,route,acceptResult) {
+      form.onsubmit=event=>{
+        event.preventDefault();
+        act(async()=>{
+          try {
+            const fields=Object.fromEntries(new FormData(form));
+            const result=await api(route,fields,session.token);
+            await acceptResult(result);
+          } catch(error) { deviceStatus.textContent=error.message; }
+          finally { form.elements.password.value=''; }
+        });
+      };
+    }
+    submitSecurity(keyForm,'/v2/devices/recovery-key',result=>{
+      keyOutput.textContent=result.recoveryCode;
+      deviceStatus.textContent='Guarde esta chave antes de fechar o painel.';
+    });
+    keySettings.addEventListener('toggle',()=>{ if (!keySettings.open) keyOutput.textContent=''; });
+    submitSecurity(transferForm,'/v2/devices/transfer',async()=>{
+      transferSettings.open=false;
+      await refresh();
+      deviceStatus.textContent='Posse transferida. O aparelho escolhido já pode gerar uma nova chave.';
+    });
     setInterval(() => {
       if (!document.hidden && list.getClientRects().length && !list.contains(document.activeElement) && session && !list.hidden) act(refresh);
     }, 15000);
