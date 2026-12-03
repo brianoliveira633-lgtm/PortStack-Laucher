@@ -7,7 +7,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.device-account[hidden], .device-account [hidden] { display: none !important; }
+.device-account[hidden], .device-account [hidden], .cloud-account-dialog [hidden] { display: none !important; }
 .device-account form, .device-account label, .device-account section { display: grid; gap: .65rem; }
 .device-account input, .device-account button, .device-account select {
   border: 1px solid var(--device-border);

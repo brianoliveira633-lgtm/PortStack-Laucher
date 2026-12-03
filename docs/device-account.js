@@ -30,6 +30,7 @@
       <nav class="device-entry device-actions" aria-label="Acesso à conta">
         <button type="button" data-mode="login">Entrar</button>
         <button type="button" data-mode="register">Criar conta</button>
+        <button type="button" data-mode="key">Usar chave de acesso</button>
         <button type="button" data-mode="saved" data-saved hidden></button>
       </nav>
       <form class="device-form">
@@ -37,9 +38,13 @@
         <label><span data-identifier-label>E-mail ou nome de usuário</span><input name="username" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
         <label data-register-email hidden>E-mail <small>(opcional)</small><input name="email" type="email" autocomplete="email" maxlength="254"></label>
         <label>Senha <small>(mínimo de 8 caracteres)</small><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
-        <label>Nome do dispositivo <small>(opcional)</small><input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
-        <label>Cidade ou região <small>(opcional)</small><input name="location" maxlength="80" placeholder="Ex.: Recife, PE"></label>
-        <label class="device-remember"><input type="checkbox" name="remember"> Lembrar meu usuário neste dispositivo pessoal</label>
+        <label data-entry-key hidden>Chave de acesso ou recuperação<input name="accessCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="32"></label>
+        <p data-key-help hidden>A chave aparece em Meus dispositivos depois da primeira tentativa de entrada neste aparelho.</p>
+        <details><summary>Opções deste aparelho</summary>
+          <label>Nome do dispositivo<input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
+          <label>Cidade ou região<input name="location" maxlength="80" placeholder="Ex.: Recife, PE"></label>
+          <label class="device-remember"><input type="checkbox" name="remember"> Lembrar meu usuário neste dispositivo pessoal</label>
+        </details>
         <details class="device-link" hidden><summary>Vincular uma biblioteca local</summary>
           <label>E-mail do perfil local<input name="localEmail" type="email" maxlength="254"></label>
           <label>PIN ou senha local<input name="localPin" type="password" maxlength="128"></label>
@@ -48,7 +53,7 @@
       </form>
       <form class="device-code" hidden>
         <p>Abra <strong>Meus dispositivos</strong> em uma sessão autorizada. Se estiver entrando no site pela primeira vez, consulte o dispositivo principal.</p>
-        <label>Código de acesso ou de recuperação<input name="code" autocomplete="one-time-code" autocapitalize="characters" required maxlength="32"></label>
+        <label>Chave de acesso ou recuperação<input name="code" autocomplete="one-time-code" autocapitalize="characters" required maxlength="32"></label>
         <div class="device-actions"><button type="submit">Autorizar acesso</button><button type="button" data-back>Voltar</button></div>
       </form>
       <section class="device-recovery" hidden>
@@ -112,12 +117,16 @@
       form.elements.username.maxLength=mode==='register' ? 24 : 254;
       if (mode==='register') form.elements.username.pattern='[a-zA-Z0-9_]{3,24}';
       else form.elements.username.removeAttribute('pattern');
-      form.querySelector('[data-identifier-label]').textContent=mode==='login' ? 'E-mail ou nome de usuário' : 'Nome de usuário';
+      form.querySelector('[data-identifier-label]').textContent=['login','key'].includes(mode) ? 'E-mail ou nome de usuário' : 'Nome de usuário';
       form.querySelector('[data-register-email]').hidden=mode!=='register';
       form.elements.email.disabled=mode!=='register';
+      form.querySelector('[data-entry-key]').hidden=mode!=='key';
+      form.querySelector('[data-key-help]').hidden=mode!=='key';
+      form.elements.accessCode.disabled=mode!=='key';
+      form.elements.accessCode.required=mode==='key';
       form.elements.remember.checked=mode==='saved';
       form.elements.password.autocomplete=mode==='register' ? 'new-password' : 'current-password';
-      form.querySelector('[data-auth-title]').textContent=mode==='register' ? 'Criar conta' : 'Entrar na conta';
+      form.querySelector('[data-auth-title]').textContent=mode==='register' ? 'Criar conta' : mode==='key' ? 'Entrar com chave de acesso' : 'Entrar na conta';
       form.querySelector('[data-submit]').textContent=mode==='register' ? 'Criar conta' : 'Entrar';
       savedButton.hidden=!saved;
       savedButton.textContent=saved ? 'Conta salva · '+saved : '';
@@ -275,6 +284,12 @@
       }
     }
 
+    async function submitAccessKey(code) {
+      const result=await api('/v2/device-code',{requestId:pending,code,deviceKey:installationKey()});
+      codeForm.reset();
+      await advance(result);
+    }
+
     async function logout(revoke = true) {
       if (revoke) await api('/v1/sign-out', {}, session.token);
       session = pending = localProfile = null;
@@ -302,17 +317,14 @@
       act(async () => {
         const identity=mode==='register' ? {username:fields.username,email:fields.email} : {identifier:fields.username};
         const result = await api(route, {...identity, password:fields.password, label:fields.label, location:fields.location, formFactor:formFactor(), deviceKey:installationKey()});
-        form.elements.password.value = form.elements.localPin.value = '';
+        form.elements.password.value = form.elements.localPin.value = form.elements.accessCode.value = '';
         await advance(result);
+        if (result.requestId && fields.accessCode) await submitAccessKey(fields.accessCode.trim());
       });
     };
     codeForm.onsubmit = event => {
       event.preventDefault();
-      act(async () => {
-        const result = await api('/v2/device-code', {requestId:pending, code:codeForm.elements.code.value, deviceKey:installationKey()});
-        codeForm.reset();
-        await advance(result);
-      });
+      act(() => submitAccessKey(codeForm.elements.code.value.trim()));
     };
     for (const button of entry.querySelectorAll('[data-mode]')) button.onclick=()=>changeMode(button.dataset.mode);
     forgetButton.onclick=()=>{
@@ -356,6 +368,7 @@
     }, 15000);
     changeMode('login',false);
     return {
+      begin(mode='login') { pending=null; codeForm.reset(); changeMode(mode); },
       async open() { if (session && !pending && recovery.hidden) { show(list); await act(refresh); } },
       async reset() { await logout(false); }
     };
