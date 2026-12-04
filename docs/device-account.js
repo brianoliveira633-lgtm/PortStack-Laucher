@@ -43,40 +43,51 @@
     return key;
   }
 
-  function mount(root, api, { onLogin, onLogout, fixedEntry = false, deviceView = root } = {}) {
+  function mount(root, api, { onLogin, onLogout, onPinEnabled, fixedEntry = false, deviceView = root } = {}) {
     root.classList.add('device-account');
     root.innerHTML = `
       <nav class="device-entry device-actions" aria-label="Acesso à conta">
         <button type="button" data-mode="login">Entrar</button>
         <button type="button" data-mode="register">Criar conta</button>
         <button type="button" data-mode="key">Usar chave de acesso</button>
+        <button type="button" data-mode="recover">Recuperar conta</button>
       </nav>
       <form class="device-form">
         <h2 data-auth-title>Entrar na conta</h2>
-        <label><span data-identifier-label>E-mail ou nome de usuário</span><input name="username" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+        <label data-identifier><span data-identifier-label>E-mail ou nome de usuário</span><input name="username" autocomplete="username" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
         <label data-register-email hidden>E-mail <small>(opcional)</small><input name="email" type="email" autocomplete="email" maxlength="254"></label>
         <label data-password>Senha <small>(mínimo de 8 caracteres)</small><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
-        <label data-entry-key hidden>Chave de entrada<input name="accessCode" autocomplete="one-time-code" autocapitalize="characters" maxlength="32"></label>
+        <label data-entry-key hidden><span data-key-label>Chave de acesso ou de dispositivos</span><input name="accessCode" autocomplete="one-time-code" autocapitalize="characters" minlength="32" maxlength="36"></label>
         <div class="device-actions"><button type="submit" data-submit>Entrar</button></div>
         <label data-device-name>Dispositivo<input name="label" maxlength="48" placeholder="Ex.: meu notebook"></label>
       </form>
-      <form class="device-code" hidden>
-        <p>Abra <strong>Meus dispositivos</strong> em uma sessão autorizada. Se estiver entrando no site pela primeira vez, consulte o dispositivo principal.</p>
-        <label>Chave de acesso ou recuperação<input name="code" autocomplete="one-time-code" autocapitalize="characters" required maxlength="32"></label>
-        <div class="device-actions"><button type="submit">Autorizar acesso</button><button type="button" data-back>Voltar</button></div>
+      <form class="device-pin-reset" hidden>
+        <h2>Crie um novo PIN</h2>
+        <p data-recovery-name></p>
+        <label>Novo PIN<input name="pin" type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{8,32}" minlength="8" maxlength="32" required></label>
+        <label>Confirme o PIN<input name="confirmPin" type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{8,32}" minlength="8" maxlength="32" required></label>
+        <div class="device-actions"><button type="submit">Redefinir PIN</button><button type="button" data-reset-back>Voltar</button></div>
       </form>
       <section class="device-recovery" hidden>
         <h3>Guarde seu código de recuperação</h3>
-        <p>Ele permite trocar o dispositivo principal e encerra os acessos anteriores.</p>
+        <p>Guarde a chave em lugar seguro. Quem tiver essa chave pode assumir a conta. Para compartilhar o acesso, gere uma chave de entrada em Meus dispositivos.</p>
         <output></output>
         <button type="button" data-continue>Guardei o código</button>
       </section>
       <section class="device-list" hidden>
+        <details data-pin-settings hidden>
+          <summary>Configurar PIN neste aparelho</summary>
+          <p>Use o PIN para entrar pelo atalho da conta salva. Ele funciona somente neste aparelho.</p>
+          <form data-pin-form>
+            <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+            <label>PIN de 8 a 32 dígitos<input name="pin" type="password" autocomplete="new-password" inputmode="numeric" pattern="[0-9]{8,32}" minlength="8" maxlength="32" required></label>
+            <button type="submit">Salvar PIN</button>
+          </form>
+        </details>
         <details data-access-settings hidden>
           <summary>Gerar chave de entrada</summary>
-          <p>Use seu e-mail e esta chave para entrar em outro aparelho. Ela vale por cinco minutos e só pode ser usada uma vez.</p>
+          <p>Use apenas esta chave para entrar em outro aparelho. Ela vale por cinco minutos e só pode ser usada uma vez.</p>
           <form data-access-form>
-            <label data-access-email hidden>E-mail para usar com a chave<input name="email" type="email" maxlength="254"></label>
             <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
             <button type="submit">Gerar chave de entrada</button>
           </form>
@@ -84,7 +95,7 @@
         </details>
         <details data-key-settings hidden>
           <summary>Gerar chave de recuperação</summary>
-          <p>A chave e a senha atual permitem recuperar a conta em outro aparelho. Gerar uma chave invalida a anterior.</p>
+          <p>A chave permite recuperar a conta em outro aparelho e redefinir o PIN. Gerar uma chave invalida a anterior.</p>
           <form data-key-form>
             <label>Senha atual<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
             <button type="submit">Gerar chave</button>
@@ -106,16 +117,18 @@
       </section>
       <p class="device-status" role="status" aria-live="polite"></p>`;
     const form = root.querySelector('.device-form');
-    const codeForm = root.querySelector('.device-code');
     const recovery = root.querySelector('.device-recovery');
+    const pinReset = root.querySelector('.device-pin-reset');
     const list = root.querySelector('.device-list');
+    const pinSettings=list.querySelector('[data-pin-settings]');
+    const pinForm=list.querySelector('[data-pin-form]');
     const keySettings=list.querySelector('[data-key-settings]');
     const transferSettings=list.querySelector('[data-transfer-settings]');
     const keyForm=list.querySelector('[data-key-form]');
     const transferForm=list.querySelector('[data-transfer-form]');
     const keyOutput=list.querySelector('[data-new-key]');
     const status = root.querySelector('.device-status');
-    let session, pending, busy = false;
+    let session, recoveryTicket, busy = false;
     const entry = root.querySelector('.device-entry');
     const deviceStatus = deviceView===root ? status : status.cloneNode();
     if (deviceView!==root) {
@@ -124,7 +137,6 @@
     }
     const accessSettings=list.querySelector('[data-access-settings]');
     const accessForm=list.querySelector('[data-access-form]');
-    const accessEmail=list.querySelector('[data-access-email]');
     const accessOutput=list.querySelector('[data-access-output]');
     let mode='login', detectedLabel='';
     detectDevice().then(label=>{
@@ -132,39 +144,57 @@
       if (detectedLabel && !form.elements.label.value) form.elements.label.value=detectedLabel;
     }).catch(()=>{});
 
-    function changeMode(next, focus=true) {
+    function changeMode(next, focus=true, identifier='') {
       mode=next;
+      recoveryTicket=null;
       form.reset();
-      const signup=mode==='register', withKey=mode==='key';
-      form.elements.username.type=withKey ? 'email' : 'text';
-      form.elements.username.maxLength=signup ? 24 : 254;
-      if (signup) form.elements.username.pattern='[a-zA-Z0-9_]{3,24}';
-      else form.elements.username.removeAttribute('pattern');
-      form.querySelector('[data-identifier-label]').textContent=signup ? 'Nome de usuário' : withKey ? 'E-mail' : 'E-mail ou nome de usuário';
+      pinReset.reset();
+      const signup=mode==='register', withKey=mode==='key' || mode==='recover', withPin=mode==='pin';
+      const user=form.elements.username;
+      user.value=identifier;
+      user.readOnly=withPin;
+      user.disabled=withKey;
+      form.querySelector('[data-identifier]').hidden=user.disabled;
+      user.maxLength=signup ? 24 : 254;
+      if (signup) user.pattern='[a-zA-Z0-9_]{3,24}';
+      else user.removeAttribute('pattern');
+      form.querySelector('[data-identifier-label]').textContent=signup ? 'Nome de usuário' : 'E-mail ou nome de usuário';
       form.querySelector('[data-register-email]').hidden=!signup;
       form.elements.email.disabled=!signup;
+      const password=form.elements.password;
       form.querySelector('[data-password]').hidden=withKey;
-      form.elements.password.disabled=withKey;
+      form.querySelector('[data-password]').firstChild.textContent=withPin ? 'PIN ' : 'Senha ';
+      password.disabled=withKey;
+      password.inputMode=withPin ? 'numeric' : 'text';
+      password.maxLength=withPin ? 32 : 128;
+      if(withPin) password.pattern='[0-9]{8,32}';
+      else password.removeAttribute('pattern');
       form.querySelector('[data-entry-key]').hidden=!withKey;
+      form.querySelector('[data-key-label]').textContent=mode==='recover' ? 'Chave de recuperação' : 'Chave de acesso ou de dispositivos';
       form.elements.accessCode.disabled=!withKey;
       form.elements.accessCode.required=withKey;
-      form.querySelector('[data-device-name]').hidden=withKey;
+      form.querySelector('[data-device-name]').hidden=withKey || withPin;
       form.elements.label.value=detectedLabel;
-      form.elements.password.autocomplete=signup ? 'new-password' : 'current-password';
-      form.querySelector('[data-auth-title]').textContent=signup ? 'Criar conta' : withKey ? 'Entrar com chave de acesso' : 'Entrar na conta';
-      form.querySelector('[data-submit]').textContent=signup ? 'Criar conta' : 'Entrar';
+      password.autocomplete=signup ? 'new-password' : 'current-password';
+      const titles={register:'Criar conta',key:'Entrar com chave de acesso',recover:'Recuperar conta',pin:'Entrar com PIN'};
+      form.querySelector('[data-auth-title]').textContent=titles[mode] || 'Entrar na conta';
+      form.querySelector('[data-submit]').textContent=signup ? 'Criar conta' : mode==='recover' ? 'Verificar chave' : 'Entrar';
       for (const button of entry.querySelectorAll('[data-mode]')) {
         button.hidden=fixedEntry && (signup || button.dataset.mode==='register' || button.dataset.mode===mode);
         button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
       }
       show(form);
-      if (focus) form.elements.username.focus();
+      if (focus) (withKey ? form.elements.accessCode : withPin || identifier ? password : user).focus();
     }
 
     function show(section) {
-      for (const panel of [form, codeForm, recovery, list]) panel.hidden = panel !== section;
+      for (const panel of [form, recovery, pinReset, list]) panel.hidden = panel !== section;
       entry.hidden=section!==form;
       status.textContent = deviceStatus.textContent = '';
+    }
+
+    function device(label=detectedLabel) {
+      return {label, formFactor:formFactor(), deviceKey:installationKey()};
     }
 
     async function act(callback) {
@@ -204,11 +234,9 @@
       if (!current || list.hidden || !root.isConnected) return;
       const data = await api('/v2/devices', {}, current.token);
       if (session !== current) return;
-      accessSettings.hidden=!data.owner;
-      accessEmail.hidden=Boolean(data.email) || Boolean(accessOutput.textContent);
-      accessForm.elements.email.disabled=accessEmail.hidden;
-      accessForm.elements.email.required=!accessEmail.hidden;
-      if (!data.owner) { accessSettings.open=false; accessOutput.textContent=''; }
+      accessSettings.hidden=!data.canCreateAccessKey;
+      pinSettings.hidden=!fixedEntry;
+      if (!data.canCreateAccessKey) { accessSettings.open=false; accessOutput.textContent=''; }
       keySettings.hidden=!data.owner;
       if (!data.owner) {
         keySettings.open=false;
@@ -292,17 +320,12 @@
     async function accept(profile) {
       if (onLogin) await onLogin(profile);
       session = profile;
-      pending = null;
       show(list);
       await refresh();
     }
 
     async function advance(result) {
-      if (result.requestId) {
-        pending = result.requestId;
-        show(codeForm);
-        codeForm.elements.code.focus();
-      } else if (result.recoveryCode) {
+      if (result.recoveryCode) {
         show(recovery);
         session = result;
         recovery.querySelector('output').textContent = result.recoveryCode;
@@ -311,15 +334,11 @@
       }
     }
 
-    async function submitAccessKey(code) {
-      const result=await api('/v2/device-code',{requestId:pending,code,deviceKey:installationKey()});
-      codeForm.reset();
-      await advance(result);
-    }
-
     async function logout(revoke = true) {
       if (revoke) await api('/v1/sign-out', {}, session.token);
-      session = pending = null;
+      session = recoveryTicket = null;
+      pinForm.reset();
+      pinSettings.open=false;
       accessForm.reset();
       accessSettings.open=false;
       accessOutput.textContent='';
@@ -329,7 +348,6 @@
       keySettings.open=transferSettings.open=false;
       recovery.querySelector('output').textContent = '';
       form.reset();
-      codeForm.reset();
       changeMode('login',false);
       onLogout?.();
     }
@@ -338,22 +356,44 @@
       event.preventDefault();
       const fields = Object.fromEntries(new FormData(form));
       act(async () => {
-        const device={label:fields.label || detectedLabel,formFactor:formFactor(),deviceKey:installationKey()};
-        const result=mode==='key'
-          ? await api('/v2/key-login',{email:fields.username,code:fields.accessCode,...device})
-          : mode==='register'
-          ? await api('/v2/register',{username:fields.username,email:fields.email,password:fields.password,...device})
-          : await api('/v2/login',{identifier:fields.username,password:fields.password,...device});
-        form.elements.password.value=form.elements.accessCode.value='';
-        await advance(result);
+        try {
+          const details=device(fields.label || detectedLabel);
+          const identifier=fields.username;
+          if(mode==='recover') {
+            const result=await api('/v2/recovery/start',{code:fields.accessCode,...details});
+            recoveryTicket=result.ticket;
+            pinReset.querySelector('[data-recovery-name]').textContent='Conta: '+result.name+' (@'+result.username+')';
+            show(pinReset);
+            pinReset.elements.pin.focus();
+            return;
+          }
+          const result=mode==='pin'
+            ? await api('/v2/pin-login',{identifier,pin:fields.password,...details})
+            : mode==='key'
+            ? await api('/v2/key-login',{code:fields.accessCode,...details})
+            : mode==='register'
+            ? await api('/v2/register',{username:identifier,email:fields.email,password:fields.password,...details})
+            : await api('/v2/login',{identifier,password:fields.password,...details});
+          await advance(result);
+        } finally {
+          form.elements.password.value=form.elements.accessCode.value='';
+        }
       });
     };
-    codeForm.onsubmit = event => {
+    pinReset.onsubmit=event=>{
       event.preventDefault();
-      act(() => submitAccessKey(codeForm.elements.code.value.trim()));
+      act(async()=>{
+        const fields=pinReset.elements;
+        try {
+          if(fields.pin.value!==fields.confirmPin.value) throw new Error('Os PINs precisam ser iguais.');
+          const result=await api('/v2/recovery/finish',{ticket:recoveryTicket,pin:fields.pin.value,...device()});
+          recoveryTicket=null;
+          await advance(result);
+        } finally { pinReset.reset(); }
+      });
     };
+    root.querySelector('[data-reset-back]').onclick=()=>changeMode('recover');
     for (const button of entry.querySelectorAll('[data-mode]')) button.onclick=()=>changeMode(button.dataset.mode);
-    root.querySelector('[data-back]').onclick = () => { pending = null; codeForm.reset(); changeMode(mode); };
     root.querySelector('[data-continue]').onclick = () => act(async () => {
       const {recoveryCode, ...profile} = session;
       await accept(profile);
@@ -370,16 +410,18 @@
             const result=await api(route,fields,session.token);
             await acceptResult(result);
           } catch(error) { deviceStatus.textContent=error.message; }
-          finally { form.elements.password.value=''; }
+          finally { form.elements.password.value=''; if(form.elements.pin) form.elements.pin.value=''; }
         });
       };
     }
     submitSecurity(accessForm,'/v2/devices/access-key',result=>{
       accessOutput.textContent=result.accessKey;
-      accessEmail.hidden=true;
-      accessForm.elements.email.disabled=true;
-      accessForm.elements.email.required=false;
       deviceStatus.textContent='Copie a chave antes de fechar o painel.';
+    });
+    submitSecurity(pinForm,'/v2/devices/save-pin',()=>{
+      session.pinEnabled=true;
+      onPinEnabled?.(session);
+      deviceStatus.textContent='PIN salvo neste aparelho.';
     });
     accessSettings.addEventListener('toggle',()=>{ if (!accessSettings.open) accessOutput.textContent=''; });
     submitSecurity(keyForm,'/v2/devices/recovery-key',result=>{
@@ -396,16 +438,7 @@
       if (!document.hidden && list.getClientRects().length && !list.contains(document.activeElement) && session && !list.hidden) act(refresh);
     }, 15000);
     changeMode('login',false);
-    return {
-      begin(mode='login') { pending=null; codeForm.reset(); changeMode(mode); },
-      async restorePrimary(token) {
-        const data = await api('/v2/devices',{},token);
-        if (!data.owner) throw Object.assign(new Error('Sessão principal encerrada.'), {status:403});
-        await accept({token,canRemember:true});
-      },
-      async open() { if (session && !pending && recovery.hidden) { show(list); await act(refresh); } },
-      async reset() { await logout(false); }
-    };
+    return { deviceKey:installationKey, resume:accept };
   }
 
   window.PortStackDeviceAccount = { mount };

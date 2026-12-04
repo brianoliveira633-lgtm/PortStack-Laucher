@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://br-small-lab-be0wtnle-portstack.compute.c-9.us-east-2.aws.neon.tech; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Organize seus jogos de PC e console em uma biblioteca local com o PortStack.">
-  <meta name="theme-color" content="#0b0c0f">
+  <meta name="theme-color" content="#000521">
   <meta property="og:title" content="PortStack · Sua biblioteca de jogos">
   <meta property="og:description" content="Organize seus jogos e abra suas partidas pelo PortStack. Veja os downloads e a documentação.">
   <meta property="og:image" content="https://brianoliveira633-lgtm.github.io/PortStack-Laucher/assets/portstack-cover.png">
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="device-account.css">
-  <title>Sua biblioteca de jogos · PortStack</title>
+  <title>PortStack · Apollo Beta 1.2</title>
   <script src="site.js" defer></script>
   <script src="device-account.js" defer></script>
   <script src="account.js" defer></script>
@@ -41,6 +41,7 @@
     <section id="inicio" class="site-view" data-view>
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
+        <p class="preview-tag">Apollo Beta 1.2</p>
         <h1 id="home-title">Seus jogos.<br><em>Um só lugar.</em></h1>
         <p>Reúna jogos de PC e de consoles em uma biblioteca, importe seus arquivos e encontre a próxima partida pela capa.</p>
         <div class="actions">
@@ -81,6 +82,7 @@
       <h1>Jogos</h1>
       <p>Comece com arquivos da sua própria coleção. Alguns sistemas exigem BIOS ou emulador externo.</p>
     </header>
+<p class="doc-note"><strong>Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar nesta beta. A correção completa do N64 fica para uma atualização futura.</p>
     <section class="card" id="formatos" aria-labelledby="formats">
       <h2 id="formats">Formatos da biblioteca</h2>
       <dl class="format-list">
@@ -103,9 +105,7 @@
       <p>Acompanhe as mudanças do projeto e consulte os pacotes de teste disponíveis.</p>
     </header>
     <div class="timeline">
-      <article class="card"><p class="tag">Android</p><h2>Apollo Beta 1.1</h2><p>Abra a loja para consultar o catálogo online. Escolha os arquivos dos jogos que deseja jogar, sem trazer a coleção inteira na instalação.</p><a href="#downloads">Baixar o APK</a></article>
-      <article class="card"><p class="tag">Atualização Android</p><h2>Apollo Beta 1.3</h2><p>O ícone do PortStack tem fundo preto e o símbolo branco centralizado para ficar visível em fundos claros.</p><a href="#downloads">Baixar o APK</a></article>
-      <article class="card"><p class="tag">Atualização Android</p><h2>Apollo Beta 1.2</h2><p>Selecione vários arquivos em uma única importação. O PortStack guarda os jogos no aparelho e disponibiliza o botão Jogar no cartão da biblioteca.</p><a href="#downloads">Baixar o APK</a></article>
+      <article class="card"><p class="tag">4 de dezembro de 2026</p><h2>Apollo Beta 1.2</h2><ul><li>Temas azuis, dois fundos animados e HUD móvel ajustável por botão.</li><li>Amizades online por nome de usuário com convites e aceite.</li><li>Atalhos de conta sincronizados com a autorização do aparelho, sessão lembrada no site e chaves separadas para login e gerenciamento.</li><li>Salvamento do Nintendo 64 nas pausas e na saída para reduzir engasgos, além do primeiro IPA de integração.</li></ul><p><strong>Status do Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar. A revisão dedicada a corrigir esses travamentos será lançada depois.</p><a href="#downloads">Ver pacotes da Beta 1.2</a></article>
       <article class="card"><p class="tag">3 de dezembro de 2026</p><h2>Apollo Beta 1.1</h2><p>O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.</p><a href="#downloads">Ver downloads</a></article>
       <article class="card"><p class="tag">Projeto atual</p><h2>PortStack</h2><p>O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.</p><a href="#documentacao">Consultar a documentação</a></article>
       <article class="card"><p class="tag">Atualização Android</p><h2>PortStack 1.4 Beta 5</h2><p>O menu abre na vertical e responde ao toque direto. Ao iniciar uma partida, o player vira para a horizontal e mostra o HUD ajustável.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-android-beta.5">Ver a versão Android</a></article>
@@ -139,7 +139,7 @@
             <li>Na primeira abertura, entre com sua conta PortStack, crie uma nova conta ou escolha continuar como visitante.</li>
           </ol>
           <figure class="guide-figure portrait"><img src="assets/android-entrada.webp" width="390" height="728" loading="lazy" alt="Seletor de conta e opção de entrar como visitante no Android."><figcaption>Tela de entrada do PortStack para Android.</figcaption></figure>
-          <p class="doc-note">No Android, mantenha o WebView atualizado. O APK assinado da mesma série pode ser instalado sobre a versão anterior.</p>
+          <p class="doc-note">No Android, mantenha o WebView atualizado. O APK usa a mesma identidade e assinatura da série pública. O IPA de integração precisa de assinatura e provisionamento Apple para ser instalado no iPhone.</p>
           <p>O APK padrão consulta o catálogo pela internet e abre arquivos compatíveis selecionados no aparelho. O visitante pode abrir um jogo sem criar uma biblioteca.</p>
         </section>
         <section class="section" id="importar">
@@ -158,9 +158,9 @@
           <h2>Contas e biblioteca</h2>
           <p><strong>Uma conta para site e app.</strong> Informe seu e-mail ou nome de usuário e a senha. A conta sincroniza os títulos e favoritos. Para jogar em outro aparelho, importe seu arquivo compatível naquele dispositivo.</p>
           <p><strong>Visitante.</strong> Escolha um arquivo do aparelho para jogar. A sessão de visitante começa sem biblioteca e não guarda a coleção.</p>
-          <p><strong>Chave de acesso.</strong> Quando um aparelho novo informar a senha correta, o PortStack cria um pedido. Abra <strong>Meus dispositivos</strong> no aparelho principal, confira o nome e o horário e digite a chave de seis caracteres no aparelho novo. Para entrar direto com e-mail e chave, gere uma chave de entrada em <strong>Meus dispositivos</strong> no aparelho principal e use <strong>Usar chave de acesso</strong> no novo aparelho. Essa chave é de uso único e vale por cinco minutos.</p>
-          <p><strong>Permissões.</strong> O dono pode marcar um dispositivo como assessor ou delegar o gerenciamento. Assessores e gerentes autorizam novos aparelhos e removem acessos comuns. O dono e seus assessores têm acesso protegido.</p>
-          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Desconectar encerra as sessões do aparelho. Bloquear também impede novas entradas até o desbloqueio. Se perder o dispositivo principal, entre no aparelho novo e use o código de recuperação. O dispositivo principal pode gerar uma nova chave ou transferir a posse para um aparelho confiável. Guarde a chave em local privado.</p>
+          <p><strong>Chave de acesso.</strong> O dono gera essa chave no site, em <strong>Meus dispositivos</strong>. Ela permite entrar usando apenas o código uma vez, dentro de cinco minutos. Para autorizar o site pelo aplicativo, gere uma <strong>Chave de dispositivos</strong> na aba Avançado do aparelho principal e insira o código em <strong>Usar chave de acesso</strong> no site.</p>
+          <p><strong>Permissões.</strong> O dono pode marcar um dispositivo como assessor ou delegar o gerenciamento. Assessores e gerentes podem administrar acessos comuns conforme suas permissões. O dono e seus assessores têm acesso protegido.</p>
+          <p><strong>Troca ou perda do aparelho.</strong> Sair mantém o dispositivo confiável. Desconectar encerra as sessões do aparelho. Bloquear também impede novas entradas até o desbloqueio. Se perder o dispositivo principal, escolha Recuperar conta, informe a chave de recuperação e crie um novo PIN. O dispositivo principal pode gerar uma nova chave ou transferir a posse para um aparelho confiável. Guarde a chave em local privado.</p>
           <p><a href="#dispositivos">Abrir Meus dispositivos</a></p>
           <p>Se usar o recurso de backup do desktop, exporte o SQLite pelas configurações da conta e guarde o arquivo em um local particular.</p>
         </section>
@@ -174,12 +174,12 @@
         <section class="section" id="salvamentos">
           <h2>Salvamentos</h2>
           <p>Jogue com o arquivo original. Quando o núcleo oferece salvamento rápido, o PortStack guarda o progresso no aparelho. O suporte varia por jogo e núcleo.</p>
-          <p>O serviço online ainda aguarda ativação. A primeira etapa de sincronização de saves é para Android, em partidas com a mesma ROM compatível. A beta guarda até três estados recentes por conta, com até 4 MiB por estado. Os arquivos dos jogos continuam no aparelho.</p>
+          <p>Os estados desta edição ficam no aparelho. No Nintendo 64, o save completo é gravado ao pausar ou sair da partida para reduzir interrupções.</p>
           <p class="doc-note">Se um jogo perder a ligação com o arquivo, selecione a mesma ROM antes de tentar retomar a partida.</p>
         </section>
         <section class="section" id="integridade">
           <h2>Verificar os pacotes</h2>
-          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/SHA256SUMS.txt">Somas da edição Windows</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-loja-android/SHA256-Android.txt">Soma do APK</a></p>
+          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256SUMS.txt">Somas de todas as plataformas</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256-Android.txt">Soma do APK</a></p>
           <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
         </section>
       </div>
@@ -189,20 +189,22 @@
     <section id="downloads" class="site-view" data-view hidden>
     <header class="page-heading">
       <h1>Downloads</h1>
-      <p>Escolha o pacote da sua plataforma. Os links também estão disponíveis no GitHub Releases.</p>
+      <p>Apollo Beta 1.2 está disponível para teste em Windows, Linux, macOS e Android. Também há um IPA de integração para iOS.</p>
     </header>
     <div class="grid two">
-      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/PortStack-Setup-Apollo-Beta-1.1-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-publico/PortStack-Portable-Apollo-Beta-1.1-win-x64.exe">Baixar portátil</a></div></article>
-      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
-      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs da Apollo Beta 1.1 ainda não têm notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1/PortStack-Apollo-Beta-1.1-macOS-x64.dmg">Intel</a></div></article>
-      <article class="card"><h2>Android</h2><p>O APK do Apollo Beta 1.1 requer Android 8.0 ou posterior, com WebView atualizado. A loja e o primeiro carregamento do emulador podem precisar de internet.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.1-loja-android/PortStack-Apollo-Beta-1.1-Android.apk">Baixar APK</a></article>
+      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Portable-Apollo-Beta-1.2-win-x64.exe">Baixar portátil</a></div></article>
+      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
+      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs desta beta ainda aguardam notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-x64.dmg">Intel</a></div></article>
+      <article class="card"><h2>Android</h2><p>O APK da Apollo Beta 1.2 requer Android 8.0 ou posterior, com WebView atualizado. A loja e o primeiro carregamento do emulador podem precisar de internet.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a></article>
+      <article class="card"><h2>iOS · integração</h2><p>O app passou no simulador. O IPA de integração exige assinatura e perfil de provisionamento Apple para instalar em um iPhone físico.</p><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-iOS-unsigned.ipa">Baixar IPA sem assinatura</a></article>
     </div>
+<p class="doc-note"><strong>Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar nesta beta. A correção completa do N64 fica para uma atualização futura.</p>
     <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
 
     </section>
     <section id="conta" class="site-view account-page" data-view hidden>
       <header class="page-heading"><h1>Conta PortStack</h1>
-        <p>Use a mesma conta no site, no PC e no celular. No navegador que criou a conta, a sessão principal permanece disponível nesta aba até sair ou expirar.</p>
+        <p>Use a mesma conta no site, no PC e no celular. Neste navegador, sua conta pode ser reaberta por até 30 dias. Clique em Sair para cancelar o acesso salvo.</p>
       </header>
       <div id="site-account" class="card account-card"></div>
       <p id="account-signed-in" hidden>Você já entrou. <a href="#minha-conta">Abrir Minha conta</a></p>
@@ -249,7 +251,8 @@
     <p>Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.</p>
     <h2>4. Contas e dados</h2>
     <p>O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail opcional usado para entrar, o resumo criptográfico da senha, o nome e a foto de perfil que você fornece, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.</p>
-    <p>O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. O nome do aparelho pode ser preenchido automaticamente com informações do sistema ou navegador, como “PC Windows 11” ou o modelo Android quando disponível. Você pode editar esse nome. O PortStack não usa GPS para identificá-lo. Usa as informações do aparelho para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. Os pedidos de acesso expiram em cinco minutos e as sessões duram até doze horas. A lista de dispositivos registra bloqueios e datas de acesso. Guarde sua chave de recuperação em um local privado.</p>
+    <p>Nas amizades online, outras contas podem encontrar seu nome de usuário exato e ver o nome de perfil e uma prévia da foto, quando disponível. As contas envolvidas podem remover a amizade.</p>
+    <p>O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. O nome do aparelho pode ser preenchido automaticamente com informações do sistema ou navegador, como “PC Windows 11” ou o modelo Android quando disponível. Você pode editar esse nome. O PortStack não usa GPS para identificá-lo. Usa as informações do aparelho para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. As chaves de acesso e de dispositivos expiram em cinco minutos. O site pode manter a sessão neste navegador por até 30 dias, até que você saia ou revogue o acesso. A lista de dispositivos registra bloqueios e datas de acesso. Guarde sua chave de recuperação em um local privado.</p>
     <p>Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.</p>
     <h2>5. Uso permitido e segurança</h2>
     <p>Use o aplicativo de forma lícita e não tente contornar controles de acesso, danificar sistemas, distribuir malware, violar direitos de terceiros ou interferir no funcionamento de serviços. Mantenha o Windows, drivers e componentes externos atualizados e use uma proteção de segurança apropriada.</p>
@@ -266,7 +269,7 @@
     </section>
   </main>
   <footer class="wrap site-footer">
-    <span>PortStack · Apollo Beta 1.1</span>
+    <span>PortStack · Apollo Beta 1.2</span>
     <nav aria-label="Sobre o projeto">
       <a href="#termos">Termos de uso</a>
       <a href="mailto:portstack.official@gmail.com">Contato</a>

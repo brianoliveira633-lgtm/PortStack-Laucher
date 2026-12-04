@@ -20,9 +20,7 @@
       throw new Error('A conta online ainda não foi ativada neste site.');
     }
     const url = new URL(options.url);
-    const localPreview=options.localPreview===true && url.origin===location.origin &&
-      location.protocol==='http:' && location.hostname==='127.0.0.1';
-    if ((!localPreview && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash) {
+    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
       throw new Error('O endereço do serviço de contas é inválido.');
     }
     return url;
@@ -51,14 +49,30 @@
   const profileForm=profileView.querySelector('[data-profile-form]');
   const profileStatus=profileView.querySelector('[data-profile-status]');
   let token, avatar='';
-  const primarySession='portstack-primary-session-v1';
-  function savedToken(value) {
-    try {
-      if (value === undefined) return sessionStorage.getItem(primarySession);
-      if (value) sessionStorage.setItem(primarySession,value);
-      else sessionStorage.removeItem(primarySession);
-    } catch { /* Account access still works without tab storage. */ }
-    return null;
+  const recordId='active-account';
+  function savedDevice(operation,value) {
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open('portstack-website-session',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('session');
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result;
+        const transaction=db.transaction('session',operation==='get' ? 'readonly' : 'readwrite');
+        const store=transaction.objectStore('session');
+        const result=operation==='put' ? store.put(value,recordId) : store[operation](recordId);
+        transaction.oncomplete=()=>{db.close();resolve(result.result);};
+        transaction.onabort=()=>{db.close();reject(transaction.error);};
+      };
+    });
+  }
+
+  const base64url=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+
+  async function remember(token) {
+    const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+    const publicKey=base64url(await crypto.subtle.exportKey('spki',pair.publicKey));
+    const {deviceId}=await request('/v2/web-session/remember',{publicKey},token);
+    await savedDevice('put',{deviceId,key:pair.privateKey});
   }
 
   function renderProfile(data) {
@@ -112,10 +126,10 @@
   deviceView.hidden=true;
   if (localFile) {
     const message=document.createElement('p');
-    message.textContent='Para testar o login, abra o site pela prévia local.';
+    message.textContent='Abra o site oficial para acessar sua conta.';
     const link=document.createElement('a');
-    link.href='http://127.0.0.1:4177/index.html#conta';
-    link.textContent='Abrir a prévia local';
+    link.href='https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#conta';
+    link.textContent='Abrir o site oficial';
     root.append(message,link);
     return;
   }
@@ -124,7 +138,7 @@
     async onLogin(profile) {
       const data=await request('/v2/profile',{},profile.token);
       token=profile.token;
-      savedToken(profile.canRemember ? token : null);
+      if(!profile.restored) await remember(token).catch(()=>{});
       renderProfile(data);
       deviceView.hidden=profileView.hidden=false;
       prompt.hidden=root.hidden=profilePrompt.hidden=true;
@@ -136,7 +150,7 @@
     },
     onLogout() {
       token=null;
-      savedToken(null);
+      savedDevice('delete').catch(()=>{});
       deviceView.hidden=signedIn.hidden=profileView.hidden=true;
       prompt.hidden=root.hidden=profilePrompt.hidden=false;
       nav.href='#conta';
@@ -145,8 +159,19 @@
       location.hash='conta';
     }
   });
-  const current = savedToken();
-  if (/^[a-f0-9]{64}$/.test(current || '')) account.restorePrimary(current).catch(error => {
-    if (error.status===401 || error.status===403) savedToken(null);
+  async function restore() {
+    const saved=await savedDevice('get');
+    if(!saved?.deviceId || !saved.key) return;
+    const device={deviceId:saved.deviceId,deviceKey:account.deviceKey()};
+    const {nonce}=await request('/v2/web-session/challenge',device);
+    const message=new TextEncoder().encode('portstack-web-session-v1:'+saved.deviceId+':'+nonce);
+    const signature=base64url(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},saved.key,message));
+    const profile=await request('/v2/web-session/resume',{...device,nonce,signature});
+    if(!token) await account.resume({...profile,restored:true});
+  }
+
+  try { sessionStorage.removeItem('portstack-primary-session-v1'); } catch {}
+  restore().catch(error=>{
+    if(error.status===401 || error.status===403) savedDevice('delete').catch(()=>{});
   });
 })();

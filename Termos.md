@@ -12,7 +12,7 @@ O PortStack é uma ferramenta para organizar uma biblioteca local, exibir inform
 
 O PortStack não concede direitos sobre jogos, marcas, imagens, ROMs, BIOS, arquivos de disco ou executáveis de terceiros. O catálogo e os arquivos de imagem usados para identificar títulos não substituem uma licença de uso.
 
-Você é responsável por selecionar, importar, manter e executar somente arquivos que tenha direito de usar, e por cumprir as leis aplicáveis e os termos dos respectivos titulares. Não use o aplicativo para obter, copiar, distribuir ou compartilhar conteúdo sem autorização. A edição PortStack Coleção para Android inclui jogos com distribuição autorizada. As edições de desktop usam arquivos importados pelo usuário. Uma cópia pessoal pode continuar sujeita a regras locais e aos termos do titular; possuir uma mídia não garante, por si só, autorização para criar ou usar qualquer cópia digital.
+Você é responsável por selecionar, importar, manter e executar somente arquivos que tenha direito de usar, e por cumprir as leis aplicáveis e os termos dos respectivos titulares. Não use o aplicativo para obter, copiar, distribuir ou compartilhar conteúdo sem autorização. A edição padrão para Android e as edições de desktop permitem importar arquivos próprios. O catálogo online é carregado separadamente. Uma cópia pessoal pode continuar sujeita a regras locais e aos termos do titular; possuir uma mídia não garante, por si só, autorização para criar ou usar qualquer cópia digital.
 
 Executáveis de PC são iniciados a seu pedido e podem acessar arquivos, dispositivos e rede com os privilégios da sua conta do Windows. Instale e execute somente programas em que confie. O PortStack não analisa nem certifica a segurança de cada executável.
 
@@ -22,11 +22,15 @@ Alguns núcleos de emulação, componentes ou atualizações podem ser carregado
 
 Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTPS do projeto. No Windows instalado, o PortStack verifica a integridade do instalador baixado. A instalação exige confirmação do usuário.
 
-## 4. Conta e dados locais
+## 4. Contas e dados
 
-As preferências, a biblioteca e os salvamentos ficam no dispositivo enquanto você usa a conta local. Se o serviço online estiver disponível e você entrar por e-mail, ele usa o endereço para enviar um código de acesso e guarda o e-mail e o nome do perfil, além dos títulos e favoritos do catálogo. O código expira em dez minutos e a sessão online em até doze horas. Se a sincronização de salvamentos estiver habilitada, o serviço guarda versões criptografadas dos até três estados recentes de jogos compatíveis. Os arquivos dos jogos e seus caminhos continuam no aparelho. O envio do código depende do serviço de e-mail, e os dados da conta online são guardados no MongoDB Atlas. Você pode entrar em contato para pedir acesso, correção ou exclusão dos dados da conta online. Mantenha uma cópia dos dados importantes.
+O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail opcional usado para entrar, o resumo criptográfico da senha, o nome e a foto de perfil que você fornece, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.
 
-O aplicativo pode acessar os caminhos locais que você seleciona para biblioteca, capas, salvamentos e jogos. Não envie informações pessoais em campos públicos ou em arquivos que pretenda compartilhar.
+As amizades online usam seu nome de usuário, nome de perfil e uma prévia da foto quando disponível. Outras contas autenticadas podem encontrar esse perfil ao buscar seu nome de usuário exato. O serviço registra a data do convite e do aceite. As duas contas envolvidas podem ver a amizade e removê-la a qualquer momento.
+
+O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. O nome do aparelho pode ser preenchido automaticamente com informações do sistema ou navegador, como “PC Windows 11” ou o modelo Android quando disponível. Você pode editar esse nome. O PortStack não usa GPS para identificá-lo. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. As chaves de acesso e de dispositivos expiram em cinco minutos. O site pode reconhecer o navegador por até 30 dias usando uma chave privada armazenada nele. Sair ou desconectar o aparelho invalida esse acesso salvo. A lista de dispositivos registra bloqueios e datas de acesso. O PIN opcional é protegido por um hash no servidor e se aplica ao aparelho autorizado. O aplicativo guarda o nome de usuário para exibir o atalho de entrada. Guarde sua chave de recuperação em um local privado. O uso dessa chave redefine o PIN e encerra as sessões anteriores.
+
+Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.
 
 ## 5. Uso permitido e segurança
 

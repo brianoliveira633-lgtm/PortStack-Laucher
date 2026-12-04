@@ -1,40 +1,28 @@
-# PortStack · Apollo Beta
+# PortStack · Apollo Beta 1.2
 
-Launcher de jogos locais para Windows, Linux, macOS e Android, com emulação integrada para Nintendo 64, Super Nintendo e outros consoles compatíveis.
+PortStack reúne jogos de PC e console em uma biblioteca e abre sistemas compatíveis pelo emulador integrado. A mesma conta funciona no app e no site.
 
-**[Site do PortStack](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/)** · [Downloads da Apollo Beta 1.1](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao)
+[Site do PortStack](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) · [Pacotes da Apollo Beta 1.2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.2-publico) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao)
 
-A edição beta oferece a mesma conta no Windows, no Android e no site. Cada conta nova começa com a biblioteca vazia.
+![Identidade visual do PortStack](docs/assets/portstack-cover.png)
 
-![PortStack com seu símbolo branco sobre fundo preto e formas geométricas cinza](docs/assets/portstack-cover.png)
+## Novidades
 
-## O que mudou na Apollo Beta 1.1
+- Temas azuis, fundos em vídeo e controles móveis com ajustes individuais.
+- Amizades online por nome de usuário, com convites e aceite dos dois lados.
+- Contas salvas no aparelho confirmadas pelo serviço de contas. Sessão lembrada no site e chaves separadas para entrar e gerenciar dispositivos.
+- Salvamento completo do Nintendo 64 nas pausas e na saída para reduzir engasgos.
 
-- A nova identidade traz o nome **PortStack**, um novo símbolo e azul como cor de destaque.
-- Na **importação em lote**, selecione vários arquivos ou uma pasta com subpastas e revise a seleção antes de confirmar.
-- O **site** reúne recursos, jogos, atualizações e downloads em um único HTML, com guias de instalação, contas e importação.
-- O **PortStack para Android** abre o menu em pé, com toque direto. Na partida, o player vira para a horizontal e mostra o HUD ajustável.
+**Nintendo 64.** Alguns jogos ainda podem engasgar ou travar. Uma revisão dedicada a resolver os travamentos será lançada depois.
 
-## Novidades no Android
+## Pacotes de teste
 
-- Consulte o catálogo online e adicione os títulos à biblioteca quando quiser. Para jogar, importe um arquivo compatível no aparelho.
-- A Apollo Beta 1.3 traz um ícone com fundo preto e símbolo branco centralizado.
+| Plataforma | Modelos |
+| --- | --- |
+| Windows x64 | Instalador e portátil |
+| Linux x64 | DEB e AppImage |
+| macOS | DMG para Intel e Apple Silicon, com notarização pendente |
+| Android | APK assinado para Android 8.0 ou posterior |
+| iOS | IPA sem assinatura para integração. A instalação em iPhone físico exige assinatura e provisionamento Apple. |
 
-- Importe vários jogos de uma vez pela biblioteca. Depois da importação, abra cada jogo pelo botão **Jogar** no cartão. O PortStack guarda uma cópia local dos arquivos importados.
-
-## Downloads para teste
-
-Os pacotes de teste para desktop e Android usam a marca **PortStack**.
-
-- **Windows x64** — instalador e versão portátil em `.exe`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
-- **Linux x64** — pacote `.deb` para distribuições compatíveis ou `.AppImage`. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
-- **macOS** — pacote `.dmg` para Intel ou Apple Silicon. Os DMGs ainda não têm notarização. [Apollo Beta 1.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.1)
-- **Android** — APK padrão para Android 8.0 ou posterior e WebView atualizado. Abra o [setor de downloads do site](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads).
-
-## Biblioteca e conta
-
-Importe arquivos de jogos que você tem autorização para usar. No desktop, o launcher guarda o vínculo com o arquivo de origem. No Android, o arquivo importado fica salvo no aplicativo. A compatibilidade depende do console e do formato, e alguns sistemas exigem BIOS ou emulador externo. [Guia da pasta Jogos](Jogos/README.md)
-
-Na Apollo Beta 1.1, a conta e a biblioteca são locais ao dispositivo.
-
-[Termos de uso](Termos.md) · [Créditos](TERCEIROS.md)
+[Somas SHA-256](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256SUMS.txt) · [Guia da pasta Jogos](Jogos/README.md) · [Termos de uso](Termos.md) · [Créditos](TERCEIROS.md)
