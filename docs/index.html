@@ -12,10 +12,10 @@
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
 
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=2">
   <title>PortStack · Apollo Beta 1.2</title>
-  <script src="site.js" defer></script>
-  <script src="studio.js" defer></script>
+  <script src="translations.js" defer></script><script src="site.js?v=2" defer></script>
+  <script src="studio.js?v=2" defer></script>
 
 
 </head>
@@ -30,14 +30,19 @@
         <a href="#inicio">Início</a>
         <a href="#documentacao">Documentação</a>
         <a href="#jogos">Jogos</a>
-        <a href="#extensoes">Extensões</a>
         <a href="#dados">Dados</a>
         <a href="#atualizacoes">Atualizações</a>
-        <a href="#dispositivos" >Meus dispositivos</a>
+
         <a href="#downloads">Downloads</a>
-        <a href="#enterprise">Equipe</a><a href="#github">GitHub</a>
+        <a href="#enterprise">Equipe</a>
       </nav>
       <div class="site-accessories">
+        <label class="site-language"><span>Idioma</span><select id="site-language">
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+          <option value="en-US" lang="en-US">English (US)</option>
+          <option value="es-ES" lang="es-ES">Español (España)</option>
+        </select></label>
         <button class="theme-switch" type="button" data-theme-toggle aria-pressed="false">Tema claro</button>
 
       </div>
@@ -77,28 +82,13 @@
   </div><button class="showcase-switch" type="button" aria-pressed="false" aria-label="Alternar a apresentação de Biblioteca">Trocar vista</button>
 </figure><h2>Biblioteca</h2><p>Explore o catálogo e importe arquivos dos consoles compatíveis.</p><div class="showcase-actions"><a class="showcase-download" href="#jogos">Ver formatos</a><a class="showcase-more" href="#importar">Guia de importação</a></div></article>
 </section>
-<section class="section github-panel" id="github" aria-labelledby="github-title"><h2 id="github-title">GitHub</h2><div><p>O repositório público do PortStack reúne os instaladores, as notas de versão e a documentação. Você pode acompanhar o projeto, sugerir melhorias ou relatar problemas por lá.</p><div class="actions"><a class="showcase-download" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher#repo-stars-counter-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.9-6.1-3.3-6.1 3.3 1.2-6.9-5-4.9 6.9-1z"/></svg>Dar estrela no GitHub</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/issues">Relatar problema</a></div></div></section>
+
 <section class="section faq" aria-labelledby="faq"><h2 id="faq">Perguntas frequentes</h2>
 <details><summary>Como instalar o PortStack?</summary><p>Em <a href="#downloads">Downloads</a>, escolha a plataforma. No Windows, abra o instalador e siga o assistente. No Android, abra a pasta Downloads pelo app Arquivos, toque no APK e confirme a instalação. No iOS, o pacote precisa estar assinado para seu aparelho.</p></details>
 <details><summary>Quais tipos de arquivos podem ser importados?</summary><p>N64 (.z64, .n64, .v64), SNES (.sfc, .smc, .fig, .swc), Mega Drive (.md, .gen, .smd), NES (.nes, .unf, .unif), Game Boy e Color (.gb, .gbc), GBA (.gba) e executáveis Windows (.exe). O espaço do aparelho limita a coleção.</p></details>
 <details><summary>Como os jogos são escolhidos?</summary><p>A recepção da comunidade vem primeiro. Avaliações públicas, como as do Metacritic, e a memória afetiva dos jogadores ajudam a orientar a seleção.</p></details>
 <details><summary>Como são as atualizações?</summary><p>As versões se chamam Apollo. A meta é lançar na sexta-feira, com sábado como alternativa quando houver atraso. O app consulta o canal ao abrir e a instalação segue o fluxo do sistema. Atualizações normais preservam os dados locais.</p></details>
 <details><summary>O que tem no GitHub do projeto?</summary><p>O <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher">GitHub público</a> reúne os instaladores publicados, documentação, novidades, termos e créditos. Os guias explicam como importar arquivos de jogos que você pode usar.</p></details></section>
-
-    </section>
-    <section id="recursos" class="site-view" data-view hidden>
-    <header class="page-heading">
-      <h1>Recursos</h1>
-      <p>Organize seus arquivos, jogue com os controles de sua preferência e volte à biblioteca sem perder o fio da partida.</p>
-    </header>
-    <div class="grid two">
-      <article class="card"><h2>Biblioteca pessoal</h2><p>Adicione arquivos individuais ou importe uma pasta de jogos no desktop. O PortStack reúne a coleção e abre os arquivos a partir da localização vinculada.</p><a href="#importar">Como importar jogos</a></article>
-      <article class="card"><h2>Emulação integrada</h2><p>Abra jogos de sistemas compatíveis pelo launcher. O modo de execução varia conforme o console, o formato e a plataforma do aplicativo.</p><a href="#jogos">Ver sistemas e formatos</a></article>
-      <article class="card"><h2>Gerenciar dispositivos</h2><p>Veja e gerencie os aparelhos conectados à conta no aplicativo PortStack.</p><a href="#dispositivos">Abrir Meus dispositivos</a></article>
-      <article class="card"><h2>Controles e atalhos</h2><p>Navegue com teclado ou controle compatível. Durante a emulação, o Guia permite voltar aos menus, e Retomar reabre a sessão quando ela ainda está disponível.</p><a href="#controle">Consultar controles</a></article>
-      <article class="card"><h2>Interface personalizável</h2><p>Alterne entre temas, escolha a fonte e ajuste os efeitos sonoros e as animações nas configurações.</p></article>
-      <article class="card"><h2>Jogos de PC</h2><p>Na edição Windows, vincule executáveis de jogos instalados que você já usa no seu computador.</p><a href="#importar">Ver como adicionar um arquivo</a></article>
-    </div>
 
     </section>
     <section id="jogos" class="site-view" data-view hidden>
@@ -159,7 +149,7 @@
           <a href="#contas">Contas e biblioteca</a>
           <a href="#controle">Controle no Android</a>
           <a href="#salvamentos">Salvamentos</a>
-          <a href="#integridade">Verificar os pacotes</a><a href="#instrucoes-privacidade">Privacidade e LGPD</a>
+          <a href="#integridade">Verificar os pacotes</a><a href="#instrucoes-privacidade">Privacidade e LGPD</a><a href="#recursos">Recursos</a><a href="#extensoes">Extensões</a><a href="#dispositivos">Meus dispositivos</a><a href="#github">GitHub</a><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade</a><a href="#creditos">Créditos e licenças</a>
         </nav>
       </aside>
       <div class="docs-content">
@@ -220,29 +210,25 @@
           <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256SUMS.txt">Somas de todas as plataformas</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256-Android.txt">Soma do APK</a></p>
           <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
         </section>
-      </div>
-    </div>
-
-    </section>
-    <section id="downloads" class="site-view" data-view hidden>
-    <header class="page-heading">
-      <h1>Downloads</h1>
-      <p>Apollo Beta 1.2 está disponível para teste em Windows, Linux, macOS e Android. Também há um IPA de integração para iOS.</p>
+<section class="section github-panel" id="github" aria-labelledby="github-title"><h2 id="github-title">GitHub</h2><div><p>O repositório público do PortStack reúne os instaladores, as notas de versão e a documentação. Você pode acompanhar o projeto, sugerir melhorias ou relatar problemas por lá.</p><div class="actions"><a class="showcase-download" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher#repo-stars-counter-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.9-6.1-3.3-6.1 3.3 1.2-6.9-5-4.9 6.9-1z"/></svg>Dar estrela no GitHub</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/issues">Relatar problema</a></div></div></section>
+<section id="recursos" class="section">
+    <header class="docs-subheading">
+      <h2>Recursos</h2>
+      <p>Organize seus arquivos, jogue com os controles de sua preferência e volte à biblioteca sem perder o fio da partida.</p>
     </header>
     <div class="grid two">
-      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Portable-Apollo-Beta-1.2-win-x64.exe">Baixar portátil</a></div></article>
-      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
-      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs desta beta ainda aguardam notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-x64.dmg">Intel</a></div></article>
-      <article class="card"><h2>Android</h2><p>O APK da Apollo Beta 1.2 requer Android 8.0 ou posterior, com WebView atualizado. A loja e o primeiro carregamento do emulador podem precisar de internet.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a></article>
-      <article class="card"><h2>iOS · integração</h2><p>O app passou no simulador. O IPA de integração exige assinatura e perfil de provisionamento Apple para instalar em um iPhone físico.</p><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-iOS-unsigned.ipa">Baixar IPA sem assinatura</a></article>
+      <article class="card"><h2>Biblioteca pessoal</h2><p>Adicione arquivos individuais ou importe uma pasta de jogos no desktop. O PortStack reúne a coleção e abre os arquivos a partir da localização vinculada.</p><a href="#importar">Como importar jogos</a></article>
+      <article class="card"><h2>Emulação integrada</h2><p>Abra jogos de sistemas compatíveis pelo launcher. O modo de execução varia conforme o console, o formato e a plataforma do aplicativo.</p><a href="#jogos">Ver sistemas e formatos</a></article>
+      <article class="card"><h2>Gerenciar dispositivos</h2><p>Veja e gerencie os aparelhos conectados à conta no aplicativo PortStack.</p><a href="#dispositivos">Abrir Meus dispositivos</a></article>
+      <article class="card"><h2>Controles e atalhos</h2><p>Navegue com teclado ou controle compatível. Durante a emulação, o Guia permite voltar aos menus, e Retomar reabre a sessão quando ela ainda está disponível.</p><a href="#controle">Consultar controles</a></article>
+      <article class="card"><h2>Interface personalizável</h2><p>Alterne entre temas, escolha a fonte e ajuste os efeitos sonoros e as animações nas configurações.</p></article>
+      <article class="card"><h2>Jogos de PC</h2><p>Na edição Windows, vincule executáveis de jogos instalados que você já usa no seu computador.</p><a href="#importar">Ver como adicionar um arquivo</a></article>
     </div>
-<p class="doc-note"><strong>Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar nesta beta. A correção completa do N64 fica para uma atualização futura.</p>
-    <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
 
     </section>
-    <section id="dispositivos" class="site-view" data-view hidden><header class="page-heading"><h1>Meus dispositivos</h1><p>O gerenciamento de dispositivos está disponível somente no aplicativo PortStack.</p></header><section class="section"><h2>Onde encontrar</h2><ol><li>Abra o PortStack no seu aparelho e entre na sua conta.</li><li>Vá à área da conta e abra Meus dispositivos.</li><li>Veja quais aparelhos têm acesso. As ações disponíveis dependem das permissões da conta.</li></ol><div class="actions"><a class="button primary" href="#downloads">Baixar PortStack</a><a href="#contas">Como funciona a conta</a></div></section></section>
-    <section id="termos" class="site-view terms-content" data-view hidden>
-    <h1>Termos de uso do PortStack</h1>
+<section id="dispositivos" class="section"><header class="docs-subheading"><h2>Meus dispositivos</h2><p>O gerenciamento de dispositivos está disponível somente no aplicativo PortStack.</p></header><section class="section"><h2>Onde encontrar</h2><ol><li>Abra o PortStack no seu aparelho e entre na sua conta.</li><li>Vá à área da conta e abra Meus dispositivos.</li><li>Veja quais aparelhos têm acesso. As ações disponíveis dependem das permissões da conta.</li></ol><div class="actions"><a class="button primary" href="#downloads">Baixar PortStack</a><a href="#contas">Como funciona a conta</a></div></section></section>
+<section id="termos" class="section terms-content">
+    <h2>Termos de uso do PortStack</h2>
     <p class="tag">Apollo · Termos atualizados em 4 de dezembro de 2026</p>
     <p>Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.</p>
     <p>O aceite do site fica registrado neste navegador. Este registro não cria conta nem contém seu e-mail.</p>
@@ -273,7 +259,37 @@
     <p>O contato oficial do PortStack é <a href="mailto:portstack.official@gmail.com">portstack.official@gmail.com</a>. Estes termos devem ser interpretados conforme a legislação aplicável, preservando os direitos obrigatórios do usuário.</p>
 
     </section>
-<section id="dados" class="site-view" data-view hidden>
+<section id="extensoes" class="section">
+<header class="docs-subheading"><h2>Extensões</h2><p>Na seção Extensões do app, cada ficha explica o que a ferramenta faz e abre o recurso correspondente. As opções listadas fazem parte da edição de teste que prepara esse catálogo. A disponibilidade depende da versão instalada.</p></header>
+<div class="info-list">
+<section><h2>Interface e controles</h2><dl><dt>Temas Essenciais</dt><dd>Altera tema, fonte e contraste da interface.</dd><dt>Layouts de Controle</dt><dd>Mostra comandos e ajustes do HUD, como tamanho e transparência no celular.</dd><dt>Perfis de Áudio</dt><dd>Ajusta o volume do player e os sons do menu.</dd><dt>Acessibilidade</dt><dd>Reúne ajustes de fonte, tema e redução de animações.</dd></dl></section>
+<section><h2>Biblioteca e partidas</h2><dl><dt>Organizador de Coleção</dt><dd>Filtra e ordena jogos por plataforma, gênero e data.</dd><dt>Galeria de Capturas</dt><dd>Abre as imagens disponíveis na ficha de cada jogo.</dd><dt>Notas de Jogo</dt><dd>Guarda observações da partida no aparelho.</dd><dt>Gerenciador de Saves</dt><dd>Abre recursos de gravação e retomada nos núcleos compatíveis.</dd><dt>Perfil N64</dt><dd>Leva aos ajustes de resolução e desempenho do Nintendo 64.</dd></dl></section>
+<section><h2>Comunidade</h2><dl><dt>Curadoria Comunitária</dt><dd>Abre o compartilhamento para enviar uma sugestão de jogo para análise da equipe.</dd></dl><p>O catálogo reúne ferramentas da equipe PortStack. A edição atual não aceita instalação de código de terceiros.</p></section>
+</div><p><a class="button primary" href="#downloads">Baixar o app</a></p></section>
+<section id="privacidade" class="section"><h2>Privacidade e preferências</h2><h2>Conta e aparelho</h2><p>O serviço usa os dados da conta, como nome e e-mail cadastrado, e registros de aparelhos e sessões para identificação, recuperação e controle de acesso. Recursos da conta online podem sincronizar metadados da biblioteca e salvamentos.</p><h2>Armazenamento no navegador</h2><p>O navegador guarda a escolha de tema, o aceite dos termos e as preferências. O site não mantém uma sessão da conta PortStack. Você pode limpar os dados pelos controles do navegador.</p><button class="button" type="button" data-storage-open>Gerenciar armazenamento</button><h2>Direitos e contato</h2><p>A equipe PortStack Brasil atende pedidos sobre dados, direitos autorais e licenças em <a href="mailto:portstack.official@gmail.com">portstack.official@gmail.com</a>. Consulte os <a href="TERCEIROS.md">créditos e licenças</a> dos componentes de terceiros e as <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">orientações da ANPD para titulares</a>.</p></section>
+<section id="creditos" class="section"><h2>Créditos e licenças</h2><p>PortStack Brasil mantém o projeto. O app usa Electron no computador e EmulatorJS em sistemas compatíveis. O site usa IBM Plex Mono e DM Sans.</p><p>O arquivo de créditos identifica componentes, licenças e fontes de imagens. As artes dos jogos pertencem aos titulares de seus direitos.</p><p><a href="TERCEIROS.md">Ler os créditos completos</a> · <a href="mailto:portstack.official@gmail.com">Contato sobre créditos e direitos autorais</a></p></section>
+
+      </div>
+    </div>
+
+    </section>
+    <section id="downloads" class="site-view" data-view hidden>
+    <header class="page-heading">
+      <h1>Downloads</h1>
+      <p>Apollo Beta 1.2 está disponível para teste em Windows, Linux, macOS e Android. Também há um IPA de integração para iOS.</p>
+    </header>
+    <div class="grid two">
+      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Portable-Apollo-Beta-1.2-win-x64.exe">Baixar portátil</a></div></article>
+      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
+      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs desta beta ainda aguardam notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-x64.dmg">Intel</a></div></article>
+      <article class="card"><h2>Android</h2><p>O APK da Apollo Beta 1.2 requer Android 8.0 ou posterior, com WebView atualizado. A loja e o primeiro carregamento do emulador podem precisar de internet.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a></article>
+      <article class="card"><h2>iOS · integração</h2><p>O app passou no simulador. O IPA de integração exige assinatura e perfil de provisionamento Apple para instalar em um iPhone físico.</p><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-iOS-unsigned.ipa">Baixar IPA sem assinatura</a></article>
+    </div>
+<p class="doc-note"><strong>Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar nesta beta. A correção completa do N64 fica para uma atualização futura.</p>
+    <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
+
+    </section>
+    <section id="dados" class="site-view" data-view hidden>
   <header class="page-heading"><h1>Dados do PortStack</h1><p>Formatos documentados, opções de download e disponibilidade das métricas de uso.</p></header>
   <div class="data-grid">
     <figure class="data-panel"><figcaption>Formatos de importação</figcaption><div class="data-donut donut-formats" aria-hidden="true"><span>16</span></div><p>16 extensões documentadas para os consoles abaixo.</p><ul class="data-legend"><li>Super Nintendo <b>4</b></li><li>Nintendo 64, Mega Drive e NES <b>3 cada</b></li><li>Game Boy e Game Boy Color <b>2</b></li><li>Game Boy Advance <b>1</b></li></ul></figure>
@@ -281,17 +297,8 @@
     <figure class="data-panel"><figcaption>Acesso de usuários</figcaption><div class="data-donut donut-empty" aria-hidden="true"><span>—</span></div><p>Sem dados públicos para visitas, usuários ativos ou logins no período. O painel será preenchido quando houver uma fonte agregada disponível.</p></figure>
   </div>
 </section>
-<section id="extensoes" class="site-view" data-view hidden>
-<header class="page-heading"><h1>Extensões</h1><p>Na seção Extensões do app, cada ficha explica o que a ferramenta faz e abre o recurso correspondente. As opções listadas fazem parte da edição de teste que prepara esse catálogo. A disponibilidade depende da versão instalada.</p></header>
-<div class="info-list">
-<section><h2>Interface e controles</h2><dl><dt>Temas Essenciais</dt><dd>Altera tema, fonte e contraste da interface.</dd><dt>Layouts de Controle</dt><dd>Mostra comandos e ajustes do HUD, como tamanho e transparência no celular.</dd><dt>Perfis de Áudio</dt><dd>Ajusta o volume do player e os sons do menu.</dd><dt>Acessibilidade</dt><dd>Reúne ajustes de fonte, tema e redução de animações.</dd></dl></section>
-<section><h2>Biblioteca e partidas</h2><dl><dt>Organizador de Coleção</dt><dd>Filtra e ordena jogos por plataforma, gênero e data.</dd><dt>Galeria de Capturas</dt><dd>Abre as imagens disponíveis na ficha de cada jogo.</dd><dt>Notas de Jogo</dt><dd>Guarda observações da partida no aparelho.</dd><dt>Gerenciador de Saves</dt><dd>Abre recursos de gravação e retomada nos núcleos compatíveis.</dd><dt>Perfil N64</dt><dd>Leva aos ajustes de resolução e desempenho do Nintendo 64.</dd></dl></section>
-<section><h2>Comunidade</h2><dl><dt>Curadoria Comunitária</dt><dd>Abre o compartilhamento para enviar uma sugestão de jogo para análise da equipe.</dd></dl><p>O catálogo reúne ferramentas da equipe PortStack. A edição atual não aceita instalação de código de terceiros.</p></section>
-</div><p><a class="button primary" href="#downloads">Baixar o app</a></p></section>
 <section id="enterprise" class="site-view" data-view hidden><header class="page-heading"><h1>Equipe PortStack</h1><p>A equipe mantém o launcher, o catálogo, os pacotes e o site. Escolha abaixo o canal que melhor atende seu caso.</p></header>
 <div class="info-list"><section><h2>Suporte técnico</h2><p>Informe a versão do app, o sistema do aparelho, a etapa em que houve o erro e a mensagem exibida.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/issues">Abrir um relato no GitHub</a></section><section><h2>Parcerias e imprensa</h2><p>Envie uma descrição da proposta e seu meio de contato.</p><a href="mailto:portstack.official@gmail.com?subject=Parceria%20PortStack">portstack.official@gmail.com</a></section><section><h2>Privacidade e direitos autorais</h2><p>Use o contato oficial para pedidos sobre dados pessoais ou para informar a origem de uma arte ou licença.</p><a href="#privacidade">Consultar a política de privacidade</a></section></div></section>
-<section id="privacidade" class="site-view" data-view hidden><h1>Privacidade e preferências</h1><h2>Conta e aparelho</h2><p>O serviço usa os dados da conta, como nome e e-mail cadastrado, e registros de aparelhos e sessões para identificação, recuperação e controle de acesso. Recursos da conta online podem sincronizar metadados da biblioteca e salvamentos.</p><h2>Armazenamento no navegador</h2><p>O navegador guarda a escolha de tema, o aceite dos termos e as preferências. O site não mantém uma sessão da conta PortStack. Você pode limpar os dados pelos controles do navegador.</p><button class="button" type="button" data-storage-open>Gerenciar armazenamento</button><h2>Direitos e contato</h2><p>A equipe PortStack Brasil atende pedidos sobre dados, direitos autorais e licenças em <a href="mailto:portstack.official@gmail.com">portstack.official@gmail.com</a>. Consulte os <a href="TERCEIROS.md">créditos e licenças</a> dos componentes de terceiros e as <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">orientações da ANPD para titulares</a>.</p></section>
-<section id="creditos" class="site-view" data-view hidden><h1>Créditos e licenças</h1><p>PortStack Brasil mantém o projeto. O app usa Electron no computador e EmulatorJS em sistemas compatíveis. O site usa IBM Plex Mono e DM Sans.</p><p>O arquivo de créditos identifica componentes, licenças e fontes de imagens. As artes dos jogos pertencem aos titulares de seus direitos.</p><p><a href="TERCEIROS.md">Ler os créditos completos</a> · <a href="mailto:portstack.official@gmail.com">Contato sobre créditos e direitos autorais</a></p></section>
 <section id="nao-encontrado" class="site-view" data-view hidden><h1>Página não encontrada</h1><p>Este endereço não corresponde a uma seção do PortStack.</p><a class="button primary" href="#inicio">Voltar ao início</a></section>
   </main>
   <footer class="wrap site-footer">

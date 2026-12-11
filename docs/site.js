@@ -9,6 +9,12 @@
   const key = 'portstack-site-terms';
   const fallback = document.getElementById('terms-fallback');
 
+  function updateTitle() {
+    const heading = views.find(section => !section.hidden)?.querySelector('h1');
+    if (heading) document.title = heading.textContent.trim() + ' · PortStack';
+  }
+  addEventListener('portstack:language-change', updateTitle);
+
   function renderRoute() {
     const hash = location.hash.slice(1);
     const target = document.getElementById(aliases[hash] || hash);
@@ -21,7 +27,7 @@
       if (link.hash === '#' + view.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    document.title = (view.id === 'inicio' ? 'Sua biblioteca de jogos' : view.querySelector('h1').textContent) + ' · PortStack';
+    updateTitle();
     if (target && target !== view) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
