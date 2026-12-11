@@ -1,5 +1,6 @@
 window.PortStackTranslations = {
   "en-US": {
+    "Navegação entre tópicos": "Browse documentation topics",
     "Como os jogos são escolhidos?": "How are games chosen?",
     "A recepção da comunidade vem primeiro. Avaliações públicas, como as do Metacritic, e a memória afetiva dos jogadores ajudam a orientar a seleção.": "Community reception comes first. Public evaluations, such as those on Metacritic, and the affective memories of the players help guide the selection.",
     "Como são as atualizações?": "What are the updates like?",
@@ -345,6 +346,7 @@ window.PortStackTranslations = {
     "Ler política": "Read politics"
   },
   "es-ES": {
+    "Navegação entre tópicos": "Navegar por los temas",
     "O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.": "El instalador de Windows actualiza la identidad y los términos de PortStack. Windows y Android instalados comprueban si hay nuevas versiones al abrir. La edición de Android conserva el menú vertical y la salida horizontal con el HUD táctil.",
     "Projeto atual": "Proyecto actual",
     "O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.": "El proyecto adopta el nombre PortStack, un nuevo símbolo y el azul como color de acento. La biblioteca de escritorio obtuvo selección de múltiples archivos y revisión de importación por lotes. El inicio de sesión por correo electrónico y la sincronización del título del catálogo están pendientes de activación del servicio.",
@@ -690,6 +692,7 @@ window.PortStackTranslations = {
     "Ler política": "leer politica"
   },
   "pt-PT": {
+    "Navegação entre tópicos": "Navegação entre tópicos",
     "Windows usa o assistente do EXE. Linux pode instalar pelo DEB ou executar o AppImage após dar permissão de execução. No macOS, abra o DMG que corresponda ao processador e siga as instruções na janela. No Android, abra o APK no próprio aparelho.": "O Windows utiliza o assistente do EXE. O Linux pode instalar pelo DEB ou executar o AppImage após dar permissão de execução. No macOS, abra o DMG que corresponde ao processador e siga as instruções na janela. No Android, abra o APK no próprio dispositivo.",
     "Na primeira abertura, entre com sua conta PortStack, crie uma nova conta ou escolha continuar como visitante.": "Na primeira abertura, entre com a sua conta PortStack, crie uma nova conta ou escolha continuar como visitante.",
     "No Android, mantenha o WebView atualizado. O APK usa a mesma identidade e assinatura da série pública. O IPA de integração precisa de assinatura e provisionamento Apple para ser instalado no iPhone.": "No Android, mantenha o WebView atualizado. O APK utiliza a mesma identidade e assinatura da série pública. O IPA de integração necessita de subscrição e aprovisionamento Apple para ser instalado no iPhone.",

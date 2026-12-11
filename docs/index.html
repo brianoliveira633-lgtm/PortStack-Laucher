@@ -12,10 +12,10 @@
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
 
-  <link rel="stylesheet" href="studio.css?v=2">
+  <link rel="stylesheet" href="studio.css?v=3">
   <title>PortStack · Apollo Beta 1.2</title>
-  <script src="translations.js" defer></script><script src="site.js?v=2" defer></script>
-  <script src="studio.js?v=2" defer></script>
+  <script src="translations.js?v=3" defer></script><script src="site.js?v=3" defer></script>
+  <script src="studio.js?v=3" defer></script>
 
 
 </head>
@@ -132,18 +132,15 @@
     <nav class="docs-tabs" aria-label="Atalhos da documentação">
       <a href="#documentacao">Visão geral</a><a href="#instalacao">Instalação</a><a href="#importar">Importação</a><a href="#controle">Controles</a>
     </nav>
-    <header class="page-heading">
-      <h1>Documentação</h1>
-      <p>Encontre o passo a passo para instalar, importar jogos e entender onde ficam sua conta, sua biblioteca e seus arquivos.</p>
-    </header>
     <div class="docs-layout">
       <aside aria-label="Nesta página">
+        <details class="docs-index" open>
+        <summary>Sumário</summary>
         <form class="docs-search" role="search" aria-label="Buscar na documentação">
           <label for="docs-query">Buscar na documentação</label>
           <input id="docs-query" type="search" autocomplete="off" placeholder="Ex.: Android">
         </form>
         <p class="docs-search-status" role="status" hidden>Nenhum tópico encontrado.</p>
-        <strong>Nesta página</strong>
         <nav aria-label="Sumário">
           <a href="#instalacao">Instalação</a>
           <a href="#importar">Importar jogos</a>
@@ -152,8 +149,19 @@
           <a href="#salvamentos">Salvamentos</a>
           <a href="#integridade">Verificar os pacotes</a><a href="#instrucoes-privacidade">Privacidade e LGPD</a><a href="#recursos">Recursos</a><a href="#extensoes">Extensões</a><a href="#dispositivos">Meus dispositivos</a><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade</a><a href="#creditos">Créditos e licenças</a>
         </nav>
+        </details>
       </aside>
       <div class="docs-content">
+        <header class="page-heading" data-doc-overview>
+          <h1>Documentação</h1>
+          <p>Encontre o passo a passo para instalar, importar jogos e entender onde ficam sua conta, sua biblioteca e seus arquivos.</p>
+          <div class="docs-entry-links">
+            <a href="#instalacao">Instalação</a>
+            <a href="#importar">Importar jogos</a>
+            <a href="#contas">Contas e biblioteca</a>
+            <a href="#extensoes">Extensões</a>
+          </div>
+        </header>
         <section class="section" id="instalacao">
           <h2>Instalação</h2>
           <p>Windows requer o pacote x64. No Android, use a versão 8.0 ou posterior com WebView atualizado. No iOS, a edição de integração exige assinatura Apple.</p>
@@ -270,6 +278,10 @@
 <section id="privacidade" class="section"><h2>Privacidade e preferências</h2><h2>Conta e aparelho</h2><p>O serviço usa os dados da conta, como nome e e-mail cadastrado, e registros de aparelhos e sessões para identificação, recuperação e controle de acesso. Recursos da conta online podem sincronizar metadados da biblioteca e salvamentos.</p><h2>Armazenamento no navegador</h2><p>O navegador guarda a escolha de tema, o aceite dos termos e as preferências. O site não mantém uma sessão da conta PortStack. Você pode limpar os dados pelos controles do navegador.</p><button class="button" type="button" data-storage-open>Gerenciar armazenamento</button><h2>Direitos e contato</h2><p>A equipe PortStack Brasil atende pedidos sobre dados, direitos autorais e licenças em <a href="mailto:portstack.official@gmail.com">portstack.official@gmail.com</a>. Consulte os <a href="TERCEIROS.md">créditos e licenças</a> dos componentes de terceiros e as <a href="https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd">orientações da ANPD para titulares</a>.</p></section>
 <section id="creditos" class="section"><h2>Créditos e licenças</h2><p>PortStack Brasil mantém o projeto. O app usa Electron no computador e EmulatorJS em sistemas compatíveis. O site usa IBM Plex Mono e DM Sans.</p><p>O arquivo de créditos identifica componentes, licenças e fontes de imagens. As artes dos jogos pertencem aos titulares de seus direitos.</p><p><a href="TERCEIROS.md">Ler os créditos completos</a> · <a href="mailto:portstack.official@gmail.com">Contato sobre créditos e direitos autorais</a></p></section>
 
+        <nav class="docs-pagination" aria-label="Navegação entre tópicos" hidden>
+          <a data-doc-prev href="#documentacao"><span aria-hidden="true">←</span> <strong></strong></a>
+          <a data-doc-next href="#instalacao"><strong></strong> <span aria-hidden="true">→</span></a>
+        </nav>
       </div>
     </div>
 

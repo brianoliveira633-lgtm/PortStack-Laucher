@@ -112,15 +112,6 @@
     event.preventDefault();
     topics.find(link => !link.hidden)?.click();
   });
-  function updateTopic() {
-    for (const link of topics) {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  updateTopic();
-  addEventListener('hashchange', updateTopic);
-
   const wordmark = document.querySelector('.footer-brand strong');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const reveal = new IntersectionObserver(([entry]) => {

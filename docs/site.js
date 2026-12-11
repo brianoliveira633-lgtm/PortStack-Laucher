@@ -8,12 +8,57 @@
   const termsVersion = 'apollo-beta-12-2026-12-04';
   const key = 'portstack-site-terms';
   const fallback = document.getElementById('terms-fallback');
+  const docs = document.getElementById('documentacao');
+  const overview = docs.querySelector('[data-doc-overview]');
+  const topics = [...docs.querySelectorAll('.docs-content > section[id]')];
+  const topicsById = new Map(topics.map(topic => [topic.id, topic]));
+  const index = docs.querySelector('.docs-index');
+  const links = [...index.querySelectorAll('nav a')];
+  const pagination = docs.querySelector('.docs-pagination');
+  const previous = pagination.querySelector('[data-doc-prev]');
+  const next = pagination.querySelector('[data-doc-next]');
+  const compactDocs = matchMedia('(max-width: 650px)');
+  let activeTopic = null;
+
+  function updatePagination() {
+    const current = links.findIndex(link => link.hash === '#' + activeTopic?.id);
+    const back = current > 0 ? links[current - 1] : docs.querySelector('.docs-tabs a');
+    const forward = links[current + 1];
+    previous.href = back.hash;
+    previous.querySelector('strong').textContent = back.textContent.trim();
+    next.hidden = !forward;
+    if (forward) {
+      next.href = forward.hash;
+      next.querySelector('strong').textContent = forward.textContent.trim();
+    }
+    pagination.hidden = !activeTopic;
+  }
+
+  function showDocs(target, keepTopic) {
+    if (!keepTopic) activeTopic = topicsById.get(target?.closest('.docs-content > section[id]')?.id) ?? null;
+    overview.hidden = Boolean(activeTopic);
+    for (const topic of topics) topic.hidden = topic !== activeTopic;
+    for (const link of [...links, ...docs.querySelectorAll('.docs-tabs a')]) {
+      if (link.hash === '#' + (activeTopic?.id ?? docs.id)) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (!keepTopic) index.open = !compactDocs.matches || !activeTopic;
+    updatePagination();
+  }
+
+  compactDocs.addEventListener('change', () => {
+    index.open = !compactDocs.matches || !activeTopic;
+  });
 
   function updateTitle() {
-    const heading = views.find(section => !section.hidden)?.querySelector('h1');
+    const view = views.find(section => !section.hidden);
+    const heading = view === docs && activeTopic ? activeTopic.querySelector('h2') : view?.querySelector('h1');
     if (heading) document.title = heading.textContent.trim() + ' · PortStack';
   }
-  addEventListener('portstack:language-change', updateTitle);
+  addEventListener('portstack:language-change', () => {
+    updateTitle();
+    updatePagination();
+  });
 
   function renderRoute() {
     const hash = location.hash.slice(1);
@@ -23,13 +68,15 @@
         hash ? document.getElementById('nao-encontrado') : views[0]);
 
     for (const section of views) section.hidden = section !== view;
+    if (view === docs) showDocs(target, hash === 'conteudo');
     for (const link of nav) {
       if (link.hash === '#' + view.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     updateTitle();
-    if (target && target !== view) target.scrollIntoView();
+    if (target && target !== view && target !== activeTopic) target.scrollIntoView();
     else window.scrollTo(0, 0);
+    return view === docs && activeTopic ? activeTopic.querySelector('h2') : target;
   }
 
   function accept() {
@@ -37,8 +84,7 @@
     fallback.hidden = true;
     renderRoute();
     addEventListener('hashchange', () => {
-      renderRoute();
-      const target = document.getElementById(location.hash.slice(1));
+      const target = renderRoute();
       const focusTarget = target?.closest('[data-view]') ? target : main;
       focusTarget.tabIndex = -1;
       focusTarget.focus({ preventScroll: true });
