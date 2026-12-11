@@ -1,6 +1,6 @@
 # Termos de uso do PortStack
 
-**Apollo · Termos atualizados em 2 de dezembro de 2026**
+**Apollo · Termos atualizados em 4 de dezembro de 2026**
 
 Ao instalar ou utilizar o PortStack, você concorda com estes termos. Se não concordar, não instale nem utilize o aplicativo.
 
@@ -24,11 +24,11 @@ Ao abrir o aplicativo, a checagem de atualizações pode consultar um canal HTTP
 
 ## 4. Contas e dados
 
-O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail opcional usado para entrar, o resumo criptográfico da senha, o nome e a foto de perfil que você fornece, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho.
+O PortStack mantém as preferências e os arquivos de jogos no dispositivo. Na conta online, o PortStack usa o Postgres hospedado pelo Neon para guardar seu nome de usuário, o e-mail obrigatório ao criar uma conta nova, o resumo criptográfico da senha, o nome e a foto de perfil que você fornece, a biblioteca e os favoritos do catálogo. Quando o recurso estiver habilitado, também pode guardar estados criptografados de jogos compatíveis. Os arquivos dos jogos e seus caminhos permanecem no aparelho. A conta e o gerenciamento de dispositivos ficam no aplicativo.
 
 As amizades online usam seu nome de usuário, nome de perfil e uma prévia da foto quando disponível. Outras contas autenticadas podem encontrar esse perfil ao buscar seu nome de usuário exato. O serviço registra a data do convite e do aceite. As duas contas envolvidas podem ver a amizade e removê-la a qualquer momento.
 
-O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. O nome do aparelho pode ser preenchido automaticamente com informações do sistema ou navegador, como “PC Windows 11” ou o modelo Android quando disponível. Você pode editar esse nome. O PortStack não usa GPS para identificá-lo. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. As chaves de acesso e de dispositivos expiram em cinco minutos. O site pode reconhecer o navegador por até 30 dias usando uma chave privada armazenada nele. Sair ou desconectar o aparelho invalida esse acesso salvo. A lista de dispositivos registra bloqueios e datas de acesso. O PIN opcional é protegido por um hash no servidor e se aplica ao aparelho autorizado. O aplicativo guarda o nome de usuário para exibir o atalho de entrada. Guarde sua chave de recuperação em um local privado. O uso dessa chave redefine o PIN e encerra as sessões anteriores.
+O serviço guarda o nome, a plataforma, o tipo de aparelho, a permissão, as datas de autorização e último acesso e a identificação criptográfica dos dispositivos autorizados. O nome do aparelho pode ser preenchido automaticamente com informações do sistema ou navegador, como “PC Windows 11” ou o modelo Android quando disponível. Você pode editar esse nome. O PortStack não usa GPS para identificá-lo. Usa esses dados para exibir os acessos, confirmar novos aparelhos e encerrar sessões revogadas. As chaves de acesso e de dispositivos expiram em cinco minutos. O site pode reconhecer o navegador por até 30 dias usando uma chave privada armazenada nele. Sair ou desconectar o aparelho invalida esse acesso salvo. A lista de dispositivos registra bloqueios e datas de acesso. O PIN opcional é protegido por um hash no servidor e se aplica ao aparelho autorizado. A recuperação exige o e-mail cadastrado e a chave de recuperação. Esta versão não envia códigos por e-mail nem confirma a posse da caixa postal; a troca do e-mail exige senha e o dispositivo principal. Contas antigas sem e-mail devem atualizá-lo enquanto ainda têm acesso ao dispositivo principal. O uso da chave redefine o PIN e encerra as sessões anteriores.
 
 Para solicitar acesso, correção ou exclusão dos dados da conta online, escreva para portstack.official@gmail.com. O aplicativo pode acessar os arquivos e as pastas que você seleciona para jogos, capas e salvamentos.
 

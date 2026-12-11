@@ -4,7 +4,7 @@
   const main = document.getElementById('conteudo');
   const views = [...main.querySelectorAll('[data-view]')];
   const nav = [...document.querySelectorAll('.site-header nav a')];
-  const aliases = { versao: 'atualizacoes', arquivos: 'downloads' };
+  const aliases = { versao: 'atualizacoes', arquivos: 'downloads', conta: 'dispositivos' };
   const termsVersion = 'apollo-beta-12-2026-12-04';
   const key = 'portstack-site-terms';
   const fallback = document.getElementById('terms-fallback');
@@ -13,7 +13,8 @@
     const hash = location.hash.slice(1);
     const target = document.getElementById(aliases[hash] || hash);
     const view = target?.closest('[data-view]') ||
-      (hash === 'conteudo' ? views.find(section => !section.hidden) : views[0]);
+      (hash === 'conteudo' ? views.find(section => !section.hidden) :
+        hash ? document.getElementById('nao-encontrado') : views[0]);
 
     for (const section of views) section.hidden = section !== view;
     for (const link of nav) {

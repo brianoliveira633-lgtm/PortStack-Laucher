@@ -113,7 +113,6 @@ p, ol { color: var(--muted); }
   background: #000;
 }
 .brand-cover img, .guide-figure img { width: 100%; }
-.brand-cover { box-shadow: 0 18px 70px #0009, 0 0 42px #2b6cc525; }
 .actions { flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
 .button {
   display: inline-block;

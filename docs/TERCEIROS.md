@@ -33,3 +33,7 @@ As fichas corrigidas usam também [Nagano Winter Olympics ’98](https://en.wiki
 ## Super Bomberman (Super Nintendo / Super Famicom)
 
 As capas, capturas de jogo e telas de título de Super Bomberman 1–5 em `assets/images/covers/snes/` foram organizadas e convertidas de WebP a partir dos diretórios `Named_Boxarts`, `Named_Snaps` e `Named_Titles` do [repositório libretro-thumbnails para Super Nintendo](https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System). Os nomes e regiões seguem os arquivos locais: versões USA de 1 e 2, Europe de 3 e Japan de 4 e 5. A documentação do repositório descreve essas categorias como capas, capturas de jogo e telas de título. Os direitos das artes permanecem com seus titulares. Os arquivos dos jogos e o BIOS devem ser fornecidos pelo usuário.
+
+## Tipografia do site
+
+IBM Plex Mono é distribuída sob a SIL Open Font License 1.1. A licença acompanha a fonte em assets/ibm-plex-mono-OFL.txt.
