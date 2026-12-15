@@ -1,28 +1,36 @@
-# PortStack · Apollo Beta 1.2
+# PortStack · Apollo 2.3
 
-PortStack reúne jogos de PC e console em uma biblioteca e abre sistemas compatíveis pelo emulador integrado. A mesma conta funciona no app e no site.
+Apollo 2.3 está em preparação. O lançamento público e os pacotes finais ainda não foram publicados.
 
-[Site do PortStack](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) · [Pacotes da Apollo Beta 1.2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-beta-1.2-publico) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao)
+O PortStack organiza jogos em uma biblioteca no PC e no celular, com importação de arquivos, player de emulação, configurações e extensões.
 
-![Identidade visual do PortStack](docs/assets/portstack-cover.png)
+[Site](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao) · [Downloads](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads) · [Versões](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases)
 
-## Novidades
+## Novidades da Apollo 2.3
 
-- Temas azuis, fundos em vídeo e controles móveis com ajustes individuais.
-- Amizades online por nome de usuário, com convites e aceite dos dois lados.
-- Contas salvas no aparelho confirmadas pelo serviço de contas. Sessão lembrada no site e chaves separadas para entrar e gerenciar dispositivos.
-- Salvamento completo do Nintendo 64 nas pausas e na saída para reduzir engasgos.
+- Rust no núcleo compartilhado de dados, compilado para WebAssembly.
+- Carregamento dos catálogos de N64 e SNES, busca e filtros no módulo Rust.
+- Classificação dos jogos considerando favoritos, avaliações e variedade.
+- Avaliações lidas em lote e comparações antes de gravar mudanças na biblioteca.
+- Índices reutilizados para localizar jogos e metadados.
+- Biblioteca do visitante vazia, sem dados de contas anteriores.
 
-**Nintendo 64.** Alguns jogos ainda podem engasgar ou travar. Uma revisão dedicada a resolver os travamentos será lançada depois.
+A interface continua em HTML, CSS e JavaScript. A migração para Rust é parcial.
 
-## Pacotes de teste
+## Instalação
 
-| Plataforma | Modelos |
-| --- | --- |
-| Windows x64 | Instalador e portátil |
-| Linux x64 | DEB e AppImage |
-| macOS | DMG para Intel e Apple Silicon, com notarização pendente |
-| Android | APK assinado para Android 8.0 ou posterior |
-| iOS | IPA sem assinatura para integração. A instalação em iPhone físico exige assinatura e provisionamento Apple. |
+Windows recebe instalador e portátil. Android recebe APK. Linux e macOS precisam de pacotes próprios. O IPA para iOS exige assinatura e provisionamento da Apple.
 
-[Somas SHA-256](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256SUMS.txt) · [Guia da pasta Jogos](Jogos/README.md) · [Termos de uso](Termos.md) · [Créditos](TERCEIROS.md)
+Os pacotes Apollo 2.3 ainda precisam ser gerados e validados. Os links serão liberados na página Downloads quando os arquivos estiverem publicados. A atualização automática continua apontando para o canal publicado até essa liberação.
+
+O instalador deve incluir o aplicativo, os termos de uso e a pasta Jogos. Jogos comerciais exigem arquivos que o usuário pode usar. O catálogo não inclui autorização para baixar ROMs comerciais.
+
+## Testes e compatibilidade
+
+O núcleo passou nos testes de busca, filtros, favoritos, isolamento de biblioteca e comparação de sincronização. O Electron abriu o catálogo e entrou no modo visitante no teste automatizado.
+
+A preparação mobile carregou o mesmo núcleo Rust. O teste em celulares físicos e dos novos instaladores ainda está pendente. O Nintendo 64 continua experimental e pode apresentar travamentos.
+
+[Termos](Termos.md) · [Créditos](TERCEIROS.md) · [Relatar problema](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/issues)
+
+Contato do projeto — portstack.official@gmail.com

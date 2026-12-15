@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Organize seus jogos de PC e console em uma biblioteca local com o PortStack.">
+  <meta name="description" content="Conheça o PortStack Apollo 2.3. Biblioteca, extensões e um novo núcleo de dados em Rust para PC e celular.">
   <meta name="theme-color" content="#111212">
-  <meta property="og:title" content="PortStack · Sua biblioteca de jogos">
+  <meta property="og:title" content="PortStack · Apollo 2.3">
   <meta property="og:description" content="Organize seus jogos e abra suas partidas pelo PortStack. Veja os downloads e a documentação.">
   <meta property="og:image" content="https://brianoliveira633-lgtm.github.io/PortStack-Laucher/assets/portstack-cover.png">
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
 
-  <link rel="stylesheet" href="studio.css?v=3">
-  <title>PortStack · Apollo Beta 1.2</title>
-  <script src="translations.js?v=3" defer></script><script src="site.js?v=3" defer></script>
-  <script src="studio.js?v=3" defer></script>
+  <link rel="stylesheet" href="studio.css?v=23">
+  <title>PortStack · Apollo 2.3</title>
+  <script src="translations.js?v=23" defer></script><script src="site.js?v=23" defer></script>
+  <script src="studio.js?v=23" defer></script>
 
 
 </head>
@@ -54,10 +54,11 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
 
+        <p class="tag">Apollo 2.3 · Em preparação</p>
         <h1 id="home-title">Seu acervo.<br>Sua próxima partida.</h1>
         <p>Reúna jogos de PC e consoles em uma biblioteca. Importe seus arquivos e encontre a próxima partida pela capa no computador ou no celular.</p>
         <div class="actions">
-          <a class="button primary" href="#downloads">Baixar PortStack</a>
+          <a class="button primary" href="#downloads">Instalação do Apollo 2.3</a>
           <a class="button" href="#documentacao">Ler documentação</a>
         </div>
       </div>
@@ -68,13 +69,13 @@
     <div class="showcase-face showcase-default"><img src="assets/interface.webp" alt="" decoding="async"><span>Configurações no PC</span></div>
     <div class="showcase-face showcase-alt"><img src="assets/portstack-projection.png" alt="" decoding="async"><span>Biblioteca em camadas</span></div>
   </div><button class="showcase-switch" type="button" aria-pressed="false" aria-label="Alternar a apresentação de Computador">Trocar vista</button>
-</figure><h2>Computador</h2><p>Organize sua biblioteca e ajuste como cada jogo abre no PC.</p><div class="showcase-actions"><a class="showcase-download" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe">Baixar para Windows</a><a class="showcase-more" href="#downloads">Outros sistemas</a></div></article>
+</figure><h2>Computador</h2><p>Organize sua biblioteca e ajuste como cada jogo abre no PC.</p><div class="showcase-actions"><a class="showcase-download" href="#downloads">Windows · Apollo 2.3</a><a class="showcase-more" href="#downloads">Outros sistemas</a></div></article>
 <article class="showcase-card"><figure class="showcase-preview preview-mobile">
   <div class="showcase-stage" aria-hidden="true">
     <div class="showcase-face showcase-default"><img src="assets/android-menu.webp" alt="" decoding="async"><span>Menu no Android</span></div>
     <div class="showcase-face showcase-alt"><img src="assets/android-hud.webp" alt="" decoding="async"><span>Ajustes do controle virtual</span></div>
   </div><button class="showcase-switch" type="button" aria-pressed="false" aria-label="Alternar a apresentação de Celular">Trocar vista</button>
-</figure><h2>Celular</h2><p>Navegue com toque e ajuste os botões sobre a partida.</p><div class="showcase-actions"><a class="showcase-download" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a><a class="showcase-more" href="#instalacao">Requisitos</a></div></article>
+</figure><h2>Celular</h2><p>Navegue com toque e ajuste os botões sobre a partida.</p><div class="showcase-actions"><a class="showcase-download" href="#downloads">Android · Apollo 2.3</a><a class="showcase-more" href="#instalacao">Requisitos</a></div></article>
 <article class="showcase-card"><figure class="showcase-preview preview-library">
   <div class="showcase-stage" aria-hidden="true">
     <div class="showcase-face showcase-default"><img src="assets/android-catalogo.webp" alt="" decoding="async"><span>Seleção no catálogo</span></div>
@@ -119,8 +120,22 @@
       <h1>Atualizações</h1>
       <p>Acompanhe as mudanças do projeto e consulte os pacotes de teste disponíveis.</p>
     </header>
-    <div class="timeline">
-      <article class="card"><p class="tag">4 de dezembro de 2026</p><h2>Apollo Beta 1.2</h2><ul><li>Temas azuis, dois fundos animados e HUD móvel ajustável por botão.</li><li>Amizades online por nome de usuário com convites e aceite.</li><li>Atalhos de conta sincronizados com a autorização do aparelho, sessão lembrada no site e chaves separadas para login e gerenciamento.</li><li>Salvamento do Nintendo 64 nas pausas e na saída para reduzir engasgos, além do primeiro IPA de integração.</li></ul><p><strong>Status do Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar. A revisão dedicada a corrigir esses travamentos será lançada depois.</p><a href="#downloads">Ver pacotes da Beta 1.2</a></article>
+    <section class="section" aria-labelledby="trailer-title">
+  <h2 id="trailer-title">Trailer do Apollo 2.3</h2>
+  <video controls playsinline preload="none" poster="assets/apollo-2.3.jpg" width="960" height="540" class="apollo-trailer">
+    <source src="assets/apollo-2.3.mp4" type="video/mp4">
+    <track src="assets/apollo-2.3.vtt" kind="captions" srclang="pt-BR" label="Português (Brasil)">
+  </video>
+  <p class="section-link">Imagens da Terra pela NASA. Logo do Rust pela Rust Foundation, recolorida sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+<div class="timeline">
+<article class="card"><p class="tag">Apollo 2.3 · Em preparação</p><h2>Uma nova etapa para sua biblioteca</h2>
+<p>O PortStack ganha um núcleo de dados em Rust, compartilhado pelo computador e pelo celular.</p>
+<ul><li>Catálogos de Nintendo 64 e SNES carregados pelo módulo Rust.</li><li>Busca, filtros por console e classificação de jogos no novo núcleo.</li><li>Leitura das avaliações em lote para reduzir consultas ao SQLite.</li><li>Sincronização compara os dados antes de gravar mudanças na biblioteca.</li><li>Os dados do visitante são limpos ao encerrar a sessão.</li></ul>
+<p>O teste de inicialização do Electron e os testes do núcleo passaram. A validação em celulares físicos e dos pacotes de instalação ainda está pendente.</p>
+<p>O Nintendo 64 continua experimental e pode apresentar travamentos.</p>
+<a href="#downloads">Acompanhar os instaladores</a></article>
+      <article class="card"><p class="tag">4 de dezembro de 2026</p><h2>Apollo Beta 1.2</h2><ul><li>Temas azuis, dois fundos animados e HUD móvel ajustável por botão.</li><li>Amizades online por nome de usuário com convites e aceite.</li><li>Atalhos de conta sincronizados com a autorização do aparelho, sessão lembrada no site e chaves separadas para login e gerenciamento.</li><li>Salvamento do Nintendo 64 nas pausas e na saída para reduzir engasgos, além do primeiro IPA de integração.</li></ul><p><strong>Status do Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar. A revisão dedicada a corrigir esses travamentos será lançada depois.</p><a href="#downloads">Ver disponibilidade atual</a></article>
       <article class="card"><p class="tag">3 de dezembro de 2026</p><h2>Apollo Beta 1.1</h2><p>O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.</p><a href="#downloads">Baixar PortStack</a></article>
       <article class="card"><p class="tag">Projeto atual</p><h2>PortStack</h2><p>O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.</p><a href="#documentacao">Consultar a documentação</a></article>
       <article class="card"><p class="tag">Atualização Android</p><h2>PortStack 1.4 Beta 5</h2><p>O menu abre na vertical e responde ao toque direto. Ao iniciar uma partida, o player vira para a horizontal e mostra o HUD ajustável.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-android-beta.5">Ver a versão Android</a></article>
@@ -216,7 +231,7 @@
           <p>No Windows, abra o PowerShell na pasta do download e execute o comando abaixo, trocando o nome pelo arquivo baixado.</p>
 <pre><code>Get-FileHash -Algorithm SHA256 ".\PortStack-Setup.exe"</code></pre>
 <p>Compare o resultado com a soma publicada para o mesmo arquivo. SHA-256 verifica integridade. A análise antimalware do pacote é uma verificação separada.</p>
-          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256SUMS.txt">Somas de todas as plataformas</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/SHA256-Android.txt">Soma do APK</a></p>
+          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="#downloads">Somas de todas as plataformas</a> · <a href="#downloads">Soma do APK</a></p>
           <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
         </section>
 
@@ -287,21 +302,16 @@
 
     </section>
     <section id="downloads" class="site-view" data-view hidden>
-    <header class="page-heading">
-      <h1>Downloads</h1>
-      <p>Apollo Beta 1.2 está disponível para teste em Windows, Linux, macOS e Android. Também há um IPA de integração para iOS.</p>
-    </header>
-    <div class="grid two">
-      <article class="card"><h2>Windows x64</h2><p>Use o instalador com assistente ou abra a versão portátil diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Portable-Apollo-Beta-1.2-win-x64.exe">Baixar portátil</a></div></article>
-      <article class="card"><h2>Linux x64</h2><p>Escolha DEB para distribuições compatíveis ou AppImage para executar diretamente.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-amd64.deb">Baixar DEB</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-linux-x86_64.AppImage">Baixar AppImage</a></div></article>
-      <article class="card"><h2>macOS</h2><p>Escolha o DMG pelo processador do Mac. Os DMGs desta beta ainda aguardam notarização da Apple.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-arm64.dmg">Apple Silicon</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-macOS-x64.dmg">Intel</a></div></article>
-      <article class="card"><h2>Android</h2><p>O APK da Apollo Beta 1.2 requer Android 8.0 ou posterior, com WebView atualizado. A loja e o primeiro carregamento do emulador podem precisar de internet.</p><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk">Baixar APK</a></article>
-      <article class="card"><h2>iOS · integração</h2><p>O app passou no simulador. O IPA de integração exige assinatura e perfil de provisionamento Apple para instalar em um iPhone físico.</p><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-iOS-unsigned.ipa">Baixar IPA sem assinatura</a></article>
-    </div>
-<p class="doc-note"><strong>Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar nesta beta. A correção completa do N64 fica para uma atualização futura.</p>
-    <p class="section-link"><a href="#integridade">Como verificar a integridade do download</a></p>
-
-    </section>
+<header class="page-heading"><h1>Downloads · Apollo 2.3</h1><p>Os novos instaladores estão em preparação. Os downloads serão liberados após a geração e a conferência dos pacotes.</p></header>
+<div class="grid two">
+<article class="card"><h2>Windows x64</h2><p>Instalador com assistente e versão portátil. A instalação inclui o aplicativo, os termos e a pasta Jogos para arquivos da sua coleção.</p><div class="actions"><button class="button" disabled>Instalador · Em preparação</button><button class="button" disabled>Portátil · Em preparação</button></div></article>
+<article class="card"><h2>Android</h2><p>APK para Android 8.0 ou posterior. Menu vertical, partida horizontal e controles de toque ajustáveis. A versão 2.3 ainda precisa ser testada em aparelho físico.</p><button class="button" disabled>APK · Em preparação</button></article>
+<article class="card"><h2>Linux e macOS</h2><p>Os pacotes DEB, AppImage e DMG precisam ser gerados e validados para a Apollo 2.3.</p><button class="button" disabled>Pacotes · Em preparação</button></article>
+<article class="card"><h2>iOS</h2><p>O IPA precisa ser gerado e validado. A instalação em um iPhone exige assinatura e provisionamento da Apple.</p><button class="button" disabled>IPA · Em preparação</button></article>
+</div>
+<p class="doc-note">O catálogo apresenta os jogos. Para jogar títulos comerciais, importe arquivos que você pode usar. O Nintendo 64 continua experimental.</p>
+<p><a href="#instalacao">Como instalar</a> · <a href="#integridade">Conferir a integridade</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases">Versões no GitHub</a></p>
+</section>
     <section id="dados" class="site-view" data-view hidden>
   <header class="page-heading"><h1>Dados do PortStack</h1><p>Formatos documentados, opções de download e disponibilidade das métricas de uso.</p></header>
   <div class="data-grid">
