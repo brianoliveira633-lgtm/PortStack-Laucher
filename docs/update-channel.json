@@ -8,9 +8,9 @@
   "description": "Apollo 2.3 com núcleo Rust para busca e catálogo, extensões aprimoradas e novas fichas de SNES.",
   "releaseNotes": "Faça uma cópia dos saves antes de atualizar. Nintendo 64 continua experimental. A instalação solicita confirmação.",
   "android": {
-    "releaseName": "Apollo 2.3",
-    "versionCode": 2030001,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-3a6fb4581cf45aa02dda/PortStack-Apollo-2.3-Android.apk",
-    "sha256": "42637211f85950aeb7ecf482053f6b9ce1d893906b519a97790bbe10152a9e23"
+    "releaseName": "Apollo 2.3.1",
+    "versionCode": 2030002,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-0accf1350da6c644680a/PortStack-Apollo-2.3.1-Android.apk",
+    "sha256": "ff7ce11034f0ecf2dc0e35a9ad7f39481043e9802d8d11f6ee692d30251efd11"
   }
 }

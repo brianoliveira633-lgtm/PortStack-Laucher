@@ -6,6 +6,10 @@ O PortStack organiza jogos em uma biblioteca no PC e no celular, com importaçã
 
 [Site](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/) · [Documentação](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#documentacao) · [Downloads](https://brianoliveira633-lgtm.github.io/PortStack-Laucher/#downloads) · [Versões](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases)
 
+## Correção móvel 2.3.1
+
+Melhorias durante a partida e amizades online com busca, convite e mensagens. [Notas da Apollo 2.3.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3.1).
+
 ## Novidades da Apollo 2.3
 
 - Rust no núcleo compartilhado de dados, compilado para WebAssembly.
@@ -22,11 +26,11 @@ A interface continua em HTML, CSS e JavaScript. A migração para Rust é parcia
 
 [Baixar instalador](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Setup-Apollo-2.3-win-x64.exe) · [Baixar portátil](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Portable-Apollo-2.3-win-x64.exe)
 
-[Android APK](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-Android.apk) · [AppImage](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-x86_64.AppImage) · [DEB](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-amd64.deb) · [Intel · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-x64.dmg) · [Apple Silicon · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-arm64.dmg)
+[Android APK 2.3.1](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.1/PortStack-Apollo-2.3.1-Android.apk) · [AppImage](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-x86_64.AppImage) · [DEB](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-amd64.deb) · [Intel · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-x64.dmg) · [Apple Silicon · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-arm64.dmg)
 
 No Windows, use o instalador para atualizar o aplicativo. Antes de atualizar, faça uma cópia dos jogos e salvamentos.
 
-Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura. O [IPA sem assinatura](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-local-iOS-unsigned.ipa) está disponível para integração. Exige assinatura e provisionamento da Apple antes da instalação em um iPhone.
+Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura. O [IPA 2.3.1 sem assinatura](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.1/PortStack-Apollo-2.3.1-local-iOS-unsigned.ipa) está disponível para integração. Exige assinatura e provisionamento da Apple antes da instalação em um iPhone.
 
 O instalador inclui o aplicativo, os termos de uso e a pasta Jogos. Jogos comerciais exigem arquivos que o usuário pode usar. O catálogo não inclui autorização para baixar ROMs comerciais.
 
