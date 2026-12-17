@@ -1,16 +1,16 @@
 {
-  "releaseName": "PortStack · Apollo 2.3",
+  "releaseName": "PortStack · Apollo Beta 2.3.2",
   "availableFrom": "2026-12-17T00:00:00-03:00",
-  "version": "2.3.0",
-  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-3a6fb4581cf45aa02dda/PortStack-Setup-Apollo-2.3-win-x64.exe",
-  "sha256": "a6ae5c1aaade33d85800b5786629daa5a66cfa16cc050f1aef48959410e74f4b",
+  "version": "2.3.2",
+  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Setup-Apollo-Beta-2.3.2-win-x64.exe",
+  "sha256": "049c8a3d61a3b7ae476c1ca8306824f17cfef6dff93d912216b7e27a8b1dfb5b",
   "mandatory": false,
-  "description": "Apollo 2.3 com núcleo Rust para busca e catálogo, extensões aprimoradas e novas fichas de SNES.",
-  "releaseNotes": "Faça uma cópia dos saves antes de atualizar. Nintendo 64 continua experimental. A instalação solicita confirmação.",
+  "description": "Amigos e conversas pela internet entre PC e celular. A lista aberta verifica convites automaticamente.",
+  "releaseNotes": "Atualização beta opcional. Faça backup dos saves. N64 continua experimental.",
   "android": {
-    "releaseName": "Apollo 2.3.1",
-    "versionCode": 2030002,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-0accf1350da6c644680a/PortStack-Apollo-2.3.1-Android.apk",
-    "sha256": "ff7ce11034f0ecf2dc0e35a9ad7f39481043e9802d8d11f6ee692d30251efd11"
+    "releaseName": "Apollo Beta 2.3.2",
+    "versionCode": 2030003,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-Android.apk",
+    "sha256": "ed8e887bd7fa03b67aa8e4d99e0f493b39f759a720e4ec25dce693016b566b2b"
   }
 }
