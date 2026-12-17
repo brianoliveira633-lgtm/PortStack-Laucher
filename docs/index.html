@@ -12,9 +12,9 @@
   <link rel="icon" href="assets/portstack-mark.png">
   <link rel="stylesheet" href="site.css">
 
-  <link rel="stylesheet" href="studio.css?v=23">
+  <link rel="stylesheet" href="studio.css?v=231">
   <title>PortStack · Apollo 2.3</title>
-  <script src="translations.js?v=23" defer></script><script src="site.js?v=23" defer></script>
+  <script src="translations.js?v=231" defer></script><script src="site.js?v=23" defer></script>
   <script src="studio.js?v=23" defer></script>
 
 
@@ -54,11 +54,11 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
 
-        <p class="tag">Apollo 2.3 · Em preparação</p>
+        <p class="tag">Apollo 2.3 · Windows, Android, Linux &amp; macOS</p>
         <h1 id="home-title">Seu acervo.<br>Sua próxima partida.</h1>
         <p>Reúna jogos de PC e consoles em uma biblioteca. Importe seus arquivos e encontre a próxima partida pela capa no computador ou no celular.</p>
         <div class="actions">
-          <a class="button primary" href="#downloads">Instalação do Apollo 2.3</a>
+          <a class="button primary" href="#downloads">Baixar Apollo 2.3</a>
           <a class="button" href="#documentacao">Ler documentação</a>
         </div>
       </div>
@@ -129,15 +129,15 @@
   <p class="section-link">Imagens da Terra pela NASA. Logo do Rust pela Rust Foundation, recolorida sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </section>
 <div class="timeline">
-<article class="card"><p class="tag">Apollo 2.3 · Em preparação</p><h2>Uma nova etapa para sua biblioteca</h2>
+<article class="card"><p class="tag">Apollo 2.3 · Windows, Android, Linux &amp; macOS</p><h2>Uma nova etapa para sua biblioteca</h2>
 <p>O PortStack ganha um núcleo de dados em Rust, compartilhado pelo computador e pelo celular.</p>
 <ul><li>Catálogos de Nintendo 64 e SNES carregados pelo módulo Rust.</li><li>Busca, filtros por console e classificação de jogos no novo núcleo.</li><li>Leitura das avaliações em lote para reduzir consultas ao SQLite.</li><li>Sincronização compara os dados antes de gravar mudanças na biblioteca.</li><li>Os dados do visitante são limpos ao encerrar a sessão.</li></ul>
-<p>O teste de inicialização do Electron e os testes do núcleo passaram. A validação em celulares físicos e dos pacotes de instalação ainda está pendente.</p>
+<p>O catálogo no Neon tem 308 fichas de SNES, incluindo 298 novas. Para jogar, importe seus próprios arquivos. As fichas não incluem ROMs.</p>
 <p>O Nintendo 64 continua experimental e pode apresentar travamentos.</p>
-<a href="#downloads">Acompanhar os instaladores</a></article>
+<a href="#downloads">Baixar Apollo 2.3</a></article>
       <article class="card"><p class="tag">4 de dezembro de 2026</p><h2>Apollo Beta 1.2</h2><ul><li>Temas azuis, dois fundos animados e HUD móvel ajustável por botão.</li><li>Amizades online por nome de usuário com convites e aceite.</li><li>Atalhos de conta sincronizados com a autorização do aparelho, sessão lembrada no site e chaves separadas para login e gerenciamento.</li><li>Salvamento do Nintendo 64 nas pausas e na saída para reduzir engasgos, além do primeiro IPA de integração.</li></ul><p><strong>Status do Nintendo 64.</strong> Alguns jogos ainda podem engasgar ou travar. A revisão dedicada a corrigir esses travamentos será lançada depois.</p><a href="#downloads">Ver disponibilidade atual</a></article>
       <article class="card"><p class="tag">3 de dezembro de 2026</p><h2>Apollo Beta 1.1</h2><p>O instalador do Windows traz a identidade do PortStack e os termos atualizados. O Windows instalado e o Android verificam novas versões ao abrir. A edição Android mantém o menu vertical e a partida horizontal com o HUD de toque.</p><a href="#downloads">Baixar PortStack</a></article>
-      <article class="card"><p class="tag">Projeto atual</p><h2>PortStack</h2><p>O projeto adota o nome PortStack, um novo símbolo e azul como cor de destaque. A biblioteca desktop ganhou seleção de vários arquivos e revisão da importação em lote. O login por e-mail e a sincronização de títulos do catálogo aguardam ativação do serviço.</p><a href="#documentacao">Consultar a documentação</a></article>
+
       <article class="card"><p class="tag">Atualização Android</p><h2>PortStack 1.4 Beta 5</h2><p>O menu abre na vertical e responde ao toque direto. Ao iniciar uma partida, o player vira para a horizontal e mostra o HUD ajustável.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-1.4.0-android-beta.5">Ver a versão Android</a></article>
       <article class="card"><p class="tag">Compilação anterior</p><h2>Git Laucher 1.4 Beta 1 · Desktop</h2><p>Distribuições de teste para Windows x64, Linux x64 e macOS, com termos e pasta Jogos para importar a coleção.</p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/v1.4.0-beta.1">Ver a versão desktop</a></article>
     </div>
@@ -186,7 +186,7 @@
             <li>Na primeira abertura, entre com sua conta PortStack, crie uma nova conta ou escolha continuar como visitante.</li>
           </ol>
 
-          <p class="doc-note">No Android, mantenha o WebView atualizado. O APK usa a mesma identidade e assinatura da série pública. O IPA de integração precisa de assinatura e provisionamento Apple para ser instalado no iPhone.</p>
+          <p class="doc-note">No Android, mantenha o WebView atualizado. O IPA de integração precisa de assinatura e provisionamento Apple para ser instalado no iPhone.</p>
           <p>O APK padrão consulta o catálogo pela internet e abre arquivos compatíveis selecionados no aparelho. O visitante pode abrir um jogo sem criar uma biblioteca.</p>
         </section>
         <section class="section" id="importar">
@@ -229,9 +229,9 @@
         <section id="instrucoes-privacidade" class="section"><h2>Privacidade e LGPD</h2><p>A política explica o uso de dados da conta. O painel de armazenamento descreve as escolhas guardadas no navegador. O canal de privacidade recebe pedidos de acesso, correção e exclusão.</p><p><a href="#privacidade">Consultar política e contato</a></p></section><section class="section" id="integridade">
           <h2>Verificar os pacotes</h2>
           <p>No Windows, abra o PowerShell na pasta do download e execute o comando abaixo, trocando o nome pelo arquivo baixado.</p>
-<pre><code>Get-FileHash -Algorithm SHA256 ".\PortStack-Setup.exe"</code></pre>
+<pre><code>Get-FileHash -Algorithm SHA256 ".\PortStack-Setup-Apollo-2.3-win-x64.exe"</code></pre>
 <p>Compare o resultado com a soma publicada para o mesmo arquivo. SHA-256 verifica integridade. A análise antimalware do pacote é uma verificação separada.</p>
-          <p>Compare o SHA-256 do arquivo baixado com o valor publicado para o mesmo nome de arquivo. <a href="#downloads">Somas de todas as plataformas</a> · <a href="#downloads">Soma do APK</a></p>
+          <p><a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3">Consultar SHA-256 no GitHub</a></p>
           <p>No PowerShell use <code>Get-FileHash -Algorithm SHA256 -LiteralPath "arquivo.exe"</code>. No Linux use <code>sha256sum arquivo</code>. No macOS use <code>shasum -a 256 arquivo</code>.</p>
         </section>
 
@@ -284,7 +284,7 @@
 
     </section>
 <section id="extensoes" class="section">
-<header class="docs-subheading"><h2>Extensões</h2><p>Na seção Extensões do app, cada ficha explica o que a ferramenta faz e abre o recurso correspondente. As opções listadas fazem parte da edição de teste que prepara esse catálogo. A disponibilidade depende da versão instalada.</p></header>
+<header class="docs-subheading"><h2>Extensões</h2><p>Na seção Extensões do app, cada ficha explica o que a ferramenta faz e abre o recurso correspondente. A disponibilidade depende da versão instalada.</p></header>
 <div class="info-list">
 <section><h2>Interface e controles</h2><dl><dt>Temas Essenciais</dt><dd>Altera tema, fonte e contraste da interface.</dd><dt>Layouts de Controle</dt><dd>Mostra comandos e ajustes do HUD, como tamanho e transparência no celular.</dd><dt>Perfis de Áudio</dt><dd>Ajusta o volume do player e os sons do menu.</dd><dt>Acessibilidade</dt><dd>Reúne ajustes de fonte, tema e redução de animações.</dd></dl></section>
 <section><h2>Biblioteca e partidas</h2><dl><dt>Organizador de Coleção</dt><dd>Filtra e ordena jogos por plataforma, gênero e data.</dd><dt>Galeria de Capturas</dt><dd>Abre as imagens disponíveis na ficha de cada jogo.</dd><dt>Notas de Jogo</dt><dd>Guarda observações da partida no aparelho.</dd><dt>Gerenciador de Saves</dt><dd>Abre recursos de gravação e retomada nos núcleos compatíveis.</dd><dt>Perfil N64</dt><dd>Leva aos ajustes de resolução e desempenho do Nintendo 64.</dd></dl></section>
@@ -302,12 +302,13 @@
 
     </section>
     <section id="downloads" class="site-view" data-view hidden>
-<header class="page-heading"><h1>Downloads · Apollo 2.3</h1><p>Os novos instaladores estão em preparação. Os downloads serão liberados após a geração e a conferência dos pacotes.</p></header>
+<header class="page-heading"><h1>Downloads · Apollo 2.3</h1><p>Selecione seu sistema. Antes de atualizar, faça uma cópia dos jogos e salvamentos.</p></header>
 <div class="grid two">
-<article class="card"><h2>Windows x64</h2><p>Instalador com assistente e versão portátil. A instalação inclui o aplicativo, os termos e a pasta Jogos para arquivos da sua coleção.</p><div class="actions"><button class="button" disabled>Instalador · Em preparação</button><button class="button" disabled>Portátil · Em preparação</button></div></article>
-<article class="card"><h2>Android</h2><p>APK para Android 8.0 ou posterior. Menu vertical, partida horizontal e controles de toque ajustáveis. A versão 2.3 ainda precisa ser testada em aparelho físico.</p><button class="button" disabled>APK · Em preparação</button></article>
-<article class="card"><h2>Linux e macOS</h2><p>Os pacotes DEB, AppImage e DMG precisam ser gerados e validados para a Apollo 2.3.</p><button class="button" disabled>Pacotes · Em preparação</button></article>
-<article class="card"><h2>iOS</h2><p>O IPA precisa ser gerado e validado. A instalação em um iPhone exige assinatura e provisionamento da Apple.</p><button class="button" disabled>IPA · Em preparação</button></article>
+<article class="card"><h2>Windows x64</h2><p>Instalador com assistente e versão portátil. A instalação inclui o aplicativo, os termos e a pasta Jogos para arquivos da sua coleção.</p><div class="actions"><a class="button primary" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Setup-Apollo-2.3-win-x64.exe">Baixar instalador</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Portable-Apollo-2.3-win-x64.exe">Baixar portátil</a></div></article>
+<article class="card"><h2>Android</h2><p>APK para Android 8.0 ou posterior. Menu vertical, partida horizontal e controles de toque ajustáveis. A versão 2.3 ainda precisa ser testada em aparelho físico.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-Android.apk">Android APK</a></div></article>
+<article class="card"><h2>Linux x64</h2><p>Use o DEB no Debian ou Ubuntu. Para executar sem instalar, escolha o AppImage.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-x86_64.AppImage">AppImage</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-amd64.deb">DEB</a></div></article>
+<article class="card"><h2>macOS</h2><p>Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura.</p><div class="actions"><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-x64.dmg">Intel · DMG</a><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-arm64.dmg">Apple Silicon · DMG</a></div></article>
+<article class="card"><h2>iOS</h2><p>Pacote de integração sem assinatura. Para instalar em um iPhone, é preciso assinar com um certificado e provisionamento da Apple.</p><a class="button" href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-local-iOS-unsigned.ipa">IPA de integração · sem assinatura</a></article>
 </div>
 <p class="doc-note">O catálogo apresenta os jogos. Para jogar títulos comerciais, importe arquivos que você pode usar. O Nintendo 64 continua experimental.</p>
 <p><a href="#instalacao">Como instalar</a> · <a href="#integridade">Conferir a integridade</a> · <a href="https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases">Versões no GitHub</a></p>
@@ -316,7 +317,7 @@
   <header class="page-heading"><h1>Dados do PortStack</h1><p>Formatos documentados, opções de download e disponibilidade das métricas de uso.</p></header>
   <div class="data-grid">
     <figure class="data-panel"><figcaption>Formatos de importação</figcaption><div class="data-donut donut-formats" aria-hidden="true"><span>16</span></div><p>16 extensões documentadas para os consoles abaixo.</p><ul class="data-legend"><li>Super Nintendo <b>4</b></li><li>Nintendo 64, Mega Drive e NES <b>3 cada</b></li><li>Game Boy e Game Boy Color <b>2</b></li><li>Game Boy Advance <b>1</b></li></ul></figure>
-    <figure class="data-panel"><figcaption>Pacotes listados</figcaption><div class="data-donut donut-packages" aria-hidden="true"><span>8</span></div><p>8 links de pacote na seção Downloads.</p><ul class="data-legend"><li>Windows, Linux e macOS <b>2 cada</b></li><li>Android e iOS <b>1 cada</b></li></ul><p>O IPA listado é de integração e requer assinatura.</p></figure>
+    <figure class="data-panel"><figcaption>Pacotes listados</figcaption><div class="data-donut donut-packages" aria-hidden="true"><span>7</span></div><p>Apollo 2.3</p><ul class="data-legend"><li>Windows <b>2</b></li><li>Linux <b>2</b></li><li>macOS <b>2</b></li><li>Android <b>1</b></li></ul></figure>
     <figure class="data-panel"><figcaption>Acesso de usuários</figcaption><div class="data-donut donut-empty" aria-hidden="true"><span>—</span></div><p>Sem dados públicos para visitas, usuários ativos ou logins no período. O painel será preenchido quando houver uma fonte agregada disponível.</p></figure>
   </div>
 </section>

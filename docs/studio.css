@@ -222,7 +222,7 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.035em; }
 .data-donut { width: min(155px,100%); aspect-ratio: 1; margin: 1.05rem auto; border-radius: 50%; display: grid; place-items: center; }
 .data-donut span { display: grid; place-items: center; width: 72%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); font: 1.55rem var(--mono); }
 .donut-formats { background: conic-gradient(#fafafa 25%,#d2d2d2 25% 43.75%,#a8a8a8 43.75% 62.5%,#858585 62.5% 81.25%,#626262 81.25% 93.75%,#484848 93.75%); }
-.donut-packages { background: conic-gradient(#fafafa 25%,#c1c1c1 25% 50%,#939393 50% 75%,#696969 75% 87.5%,#444 87.5%); }
+.donut-packages { background: conic-gradient(#fafafa 28.57%,#bbb 28.57% 57.14%,#888 57.14% 85.71%,#555 85.71%); }
 .donut-empty { background: var(--line); }
 .data-legend { list-style: none; padding: 0; font-size: .9rem; }
 .data-legend li { display: flex; justify-content: space-between; gap: .6rem; border-top: 1px solid var(--line); padding-block: .35rem; }

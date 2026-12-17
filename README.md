@@ -1,6 +1,6 @@
 # PortStack · Apollo 2.3
 
-Apollo 2.3 está em preparação. O lançamento público e os pacotes finais ainda não foram publicados.
+Apollo 2.3 disponível para Windows x64, Android, Linux e macOS. [Notas e integridade dos arquivos](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3).
 
 O PortStack organiza jogos em uma biblioteca no PC e no celular, com importação de arquivos, player de emulação, configurações e extensões.
 
@@ -13,23 +13,28 @@ O PortStack organiza jogos em uma biblioteca no PC e no celular, com importaçã
 - Classificação dos jogos considerando favoritos, avaliações e variedade.
 - Avaliações lidas em lote e comparações antes de gravar mudanças na biblioteca.
 - Índices reutilizados para localizar jogos e metadados.
+- O catálogo no Neon tem 308 fichas de SNES, incluindo 298 novas. Para jogar, importe seus próprios arquivos. As fichas não incluem ROMs.
 - Biblioteca do visitante vazia, sem dados de contas anteriores.
 
 A interface continua em HTML, CSS e JavaScript. A migração para Rust é parcial.
 
 ## Instalação
 
-Windows recebe instalador e portátil. Android recebe APK. Linux e macOS precisam de pacotes próprios. O IPA para iOS exige assinatura e provisionamento da Apple.
+[Baixar instalador](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Setup-Apollo-2.3-win-x64.exe) · [Baixar portátil](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Portable-Apollo-2.3-win-x64.exe)
 
-Os pacotes Apollo 2.3 ainda precisam ser gerados e validados. Os links serão liberados na página Downloads quando os arquivos estiverem publicados. A atualização automática continua apontando para o canal publicado até essa liberação.
+[Android APK](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-Android.apk) · [AppImage](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-x86_64.AppImage) · [DEB](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-linux-amd64.deb) · [Intel · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-x64.dmg) · [Apple Silicon · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-macOS-arm64.dmg)
 
-O instalador deve incluir o aplicativo, os termos de uso e a pasta Jogos. Jogos comerciais exigem arquivos que o usuário pode usar. O catálogo não inclui autorização para baixar ROMs comerciais.
+No Windows, use o instalador para atualizar o aplicativo. Antes de atualizar, faça uma cópia dos jogos e salvamentos.
+
+Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura. O [IPA sem assinatura](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3/PortStack-Apollo-2.3-local-iOS-unsigned.ipa) está disponível para integração. Exige assinatura e provisionamento da Apple antes da instalação em um iPhone.
+
+O instalador inclui o aplicativo, os termos de uso e a pasta Jogos. Jogos comerciais exigem arquivos que o usuário pode usar. O catálogo não inclui autorização para baixar ROMs comerciais.
 
 ## Testes e compatibilidade
 
 O núcleo passou nos testes de busca, filtros, favoritos, isolamento de biblioteca e comparação de sincronização. O Electron abriu o catálogo e entrou no modo visitante no teste automatizado.
 
-A preparação mobile carregou o mesmo núcleo Rust. O teste em celulares físicos e dos novos instaladores ainda está pendente. O Nintendo 64 continua experimental e pode apresentar travamentos.
+A preparação mobile carregou o mesmo núcleo Rust. O teste em celulares físicos continua pendente. O Nintendo 64 continua experimental e pode apresentar travamentos.
 
 [Termos](Termos.md) · [Créditos](TERCEIROS.md) · [Relatar problema](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/issues)
 

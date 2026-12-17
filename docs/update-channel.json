@@ -1,16 +1,16 @@
 {
-  "releaseName": "PortStack · Apollo Beta 1.2",
-  "availableFrom": "2026-12-04T00:00:00-03:00",
-  "version": "1.5.0",
-  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Setup-Apollo-Beta-1.2-win-x64.exe",
-  "sha256": "87ef04eb8b6f81d3225c1c7d900dedae8268e6ad6984d0e146c3d4e3e9cf7b7a",
+  "releaseName": "PortStack · Apollo 2.3",
+  "availableFrom": "2026-12-17T00:00:00-03:00",
+  "version": "2.3.0",
+  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-3a6fb4581cf45aa02dda/PortStack-Setup-Apollo-2.3-win-x64.exe",
+  "sha256": "a6ae5c1aaade33d85800b5786629daa5a66cfa16cc050f1aef48959410e74f4b",
   "mandatory": false,
-  "description": "A Apollo Beta 1.2 está disponível com amizades online, contas salvas validadas e ajustes no HUD.",
-  "releaseNotes": "O Nintendo 64 ainda pode engasgar ou travar. A revisão dedicada a corrigir esses travamentos será lançada depois.",
+  "description": "Apollo 2.3 com núcleo Rust para busca e catálogo, extensões aprimoradas e novas fichas de SNES.",
+  "releaseNotes": "Faça uma cópia dos saves antes de atualizar. Nintendo 64 continua experimental. A instalação solicita confirmação.",
   "android": {
-    "releaseName": "Apollo Beta 1.2",
-    "versionCode": 1050001,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-beta-1.2-publico/PortStack-Apollo-Beta-1.2-Android.apk",
-    "sha256": "245ccaa331b21465d742e69228c7ee72c3d1bcb6abcb28195432caf2df2a7c72"
+    "releaseName": "Apollo 2.3",
+    "versionCode": 2030001,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/untagged-3a6fb4581cf45aa02dda/PortStack-Apollo-2.3-Android.apk",
+    "sha256": "42637211f85950aeb7ecf482053f6b9ce1d893906b519a97790bbe10152a9e23"
   }
 }
