@@ -1,5 +1,7 @@
 window.PortStackTranslations = {
   "en-US": {
+    "O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.": "Nintendo 64 games can freeze frequently on mobile. For the best performance, we recommend playing on PC.",
+    "Apollo 2.7.6 · Edição final · Atividades encerradas": "Apollo 2.7.6 · Final release · Development has ended",
     "Selecione seu sistema. Antes de atualizar, faça uma cópia dos jogos e salvamentos.": "Choose your platform. Back up your games and saves before updating.",
     "Use o DEB no Debian ou Ubuntu. Para executar sem instalar, escolha o AppImage.": "Use the DEB on Debian or Ubuntu. Choose AppImage to run without installing.",
     "Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura.": "Choose your Mac processor. These packages are unsigned and not notarized by Apple. macOS may prevent them from opening.",
@@ -373,6 +375,8 @@ window.PortStackTranslations = {
     "Ler política": "Read politics"
   },
   "es-ES": {
+    "O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.": "Los juegos de Nintendo 64 pueden bloquearse con frecuencia en el móvil. Para obtener el mejor rendimiento, recomendamos jugar en PC.",
+    "Apollo 2.7.6 · Edição final · Atividades encerradas": "Apollo 2.7.6 · Versión final · Fin del desarrollo",
     "Selecione seu sistema. Antes de atualizar, faça uma cópia dos jogos e salvamentos.": "Elige tu sistema. Haz una copia de tus juegos y partidas guardadas antes de actualizar.",
     "Use o DEB no Debian ou Ubuntu. Para executar sem instalar, escolha o AppImage.": "Usa el DEB en Debian o Ubuntu. Elige AppImage para ejecutar sin instalar.",
     "Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura.": "Elige el procesador de tu Mac. Los paquetes no están firmados ni notarizados por Apple. macOS puede impedir su apertura.",
@@ -746,6 +750,8 @@ window.PortStackTranslations = {
     "Ler política": "leer politica"
   },
   "pt-PT": {
+    "O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.": "Os jogos da Nintendo 64 podem bloquear frequentemente no telemóvel. Para obter o melhor desempenho, recomendamos jogar no PC.",
+    "Apollo 2.7.6 · Edição final · Atividades encerradas": "Apollo 2.7.6 · Versão final · Atividades encerradas",
     "Selecione seu sistema. Antes de atualizar, faça uma cópia dos jogos e salvamentos.": "Escolha o seu sistema. Antes de atualizar, faça uma cópia dos jogos e do progresso guardado.",
     "Use o DEB no Debian ou Ubuntu. Para executar sem instalar, escolha o AppImage.": "Use o DEB no Debian ou Ubuntu. Para executar sem instalar, escolha o AppImage.",
     "Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura.": "Escolha o processador do seu Mac. Os pacotes não têm assinatura nem notarização da Apple. O macOS pode impedir a abertura.",

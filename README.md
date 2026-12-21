@@ -1,4 +1,9 @@
-# PortStack · Apollo Beta 2.3.2
+# PortStack · Apollo 2.7.6 — Edição final
+
+> [!WARNING]
+> **O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.**
+
+[Baixar a edição final para Windows, Android e Linux](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.7.6)
 
 ## Atividades encerradas
 
@@ -11,7 +16,7 @@ Guarde uma cópia dos seus jogos e salvamentos. As instruções abaixo documenta
 ---
 
 
-Apollo Beta 2.3.2 disponível para Windows x64, Android, Linux e macOS. [Notas e integridade dos arquivos](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3.2).
+Apollo 2.7.6 para Windows x64, Android e Linux x64. [Notas e integridade dos arquivos](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.7.6).
 
 O PortStack organiza jogos em uma biblioteca no PC e no celular, com importação de arquivos, player de emulação, configurações e extensões.
 
@@ -21,7 +26,13 @@ O PortStack organiza jogos em uma biblioteca no PC e no celular, com importaçã
 
 Entre na conta PortStack e procure o @usuário em Amigos. Envie um convite e, após o aceite, escolha Conversar. Funciona em redes diferentes. A lista aberta verifica novos convites a cada 15 segundos. [Notas da Apollo Beta 2.3.2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3.2).
 
-## Novidades da Apollo Beta 2.3.2
+## Edição final
+
+- Projetos com perfis gráficos e exportação dos ajustes em JSON.
+- Importação de pastas e filtro por gênero na biblioteca.
+- Editor adaptado a telas menores e informações de carregamento do emulador.
+
+## Histórico da Apollo Beta 2.3.2
 
 - Rust no núcleo compartilhado de dados, compilado para WebAssembly.
 - Carregamento dos catálogos de N64 e SNES, busca e filtros no módulo Rust.
@@ -35,9 +46,13 @@ A interface continua em HTML, CSS e JavaScript. A migração para Rust é parcia
 
 ## Instalação
 
-[Baixar instalador](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Setup-Apollo-Beta-2.3.2-win-x64.exe) · [Baixar portátil](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Portable-Apollo-Beta-2.3.2-win-x64.exe)
+[Baixar instalador](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Setup-Apollo-Beta-2.7.6-win-x64.exe) · [Baixar portátil](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Portable-Apollo-Beta-2.7.6-win-x64.exe)
 
-[Android APK 2.3.2](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-Android.apk) · [AppImage](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-linux-x86_64.AppImage) · [DEB](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-linux-amd64.deb) · [Intel · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-macOS-x64.dmg) · [Apple Silicon · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-macOS-arm64.dmg)
+[Android APK 2.7.6](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Apollo-Beta-2.7.6-Android.apk) · [AppImage](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Apollo-Beta-2.7.6-linux-x86_64.AppImage) · [DEB](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Apollo-Beta-2.7.6-linux-amd64.deb)
+
+### Versões anteriores para macOS e iOS · 2.3.2
+
+[Intel · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-macOS-x64.dmg) · [Apple Silicon · DMG](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-macOS-arm64.dmg)
 
 No Windows, use o instalador para atualizar o aplicativo. Antes de atualizar, faça uma cópia dos jogos e salvamentos.
 

@@ -1,16 +1,16 @@
 {
-  "releaseName": "PortStack · Apollo Beta 2.3.2",
-  "availableFrom": "2026-12-17T00:00:00-03:00",
-  "version": "2.3.2",
-  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Setup-Apollo-Beta-2.3.2-win-x64.exe",
-  "sha256": "049c8a3d61a3b7ae476c1ca8306824f17cfef6dff93d912216b7e27a8b1dfb5b",
+  "releaseName": "PortStack · Apollo Beta 2.7.6",
+  "availableFrom": "2026-12-21T00:00:00-03:00",
+  "version": "2.7.6",
+  "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Setup-Apollo-Beta-2.7.6-win-x64.exe",
+  "sha256": "738f3d4a2f7a7c0d9845ba99c696d980e55e45e859c205c00e8c75b07ccb16b8",
   "mandatory": false,
-  "description": "Amigos e conversas pela internet entre PC e celular. A lista aberta verifica convites automaticamente.",
-  "releaseNotes": "Atualização beta opcional. Faça backup dos saves. N64 continua experimental.",
+  "description": "O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.",
+  "releaseNotes": "Edição final. Faça uma cópia dos jogos e salvamentos antes de atualizar. O Nintendo 64 pode travar muito no celular. Para obter o melhor desempenho, recomendamos jogar no PC.",
   "android": {
-    "releaseName": "Apollo Beta 2.3.2",
-    "versionCode": 2030003,
-    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.3.2/PortStack-Apollo-Beta-2.3.2-Android.apk",
-    "sha256": "ed8e887bd7fa03b67aa8e4d99e0f493b39f759a720e4ec25dce693016b566b2b"
+    "releaseName": "Apollo Beta 2.7.6",
+    "versionCode": 2070006,
+    "downloadUrl": "https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/download/portstack-apollo-2.7.6/PortStack-Apollo-Beta-2.7.6-Android.apk",
+    "sha256": "0277b39eeee4af5783a06a2b0b03c9d5c07de1334ed9cc2317085c6089d585d9"
   }
 }
