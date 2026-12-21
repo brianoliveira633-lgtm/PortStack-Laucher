@@ -1,5 +1,16 @@
 # PortStack · Apollo Beta 2.3.2
 
+## Atividades encerradas
+
+Obrigado a todas as pessoas que jogaram, testaram e ajudaram a melhorar o PortStack.
+
+O desenvolvimento e o suporte técnico foram encerrados. Não estão previstas novas atualizações nem correções de segurança. As versões anteriores continuam disponíveis para consulta e download. Os recursos online dependem da disponibilidade dos serviços.
+
+Guarde uma cópia dos seus jogos e salvamentos. As instruções abaixo documentam o funcionamento das versões lançadas.
+
+---
+
+
 Apollo Beta 2.3.2 disponível para Windows x64, Android, Linux e macOS. [Notas e integridade dos arquivos](https://github.com/brianoliveira633-lgtm/PortStack-Laucher/releases/tag/portstack-apollo-2.3.2).
 
 O PortStack organiza jogos em uma biblioteca no PC e no celular, com importação de arquivos, player de emulação, configurações e extensões.
